@@ -134,7 +134,7 @@ check(await page.locator('#side-create').isVisible() && !(await page.locator('#e
 check((await page.locator('#out svg g.n').count()) > 5 && (await page.locator('#out svg line').count()) === 11, 'Create KG draws the graph: one link per triple')
 check((await page.locator('#d-ed pre .t-pn').count()) > 5, 'the Turtle is coloured too')
 await shot('lab-create')
-check(!(await shown('#d-card')) && !(await shown('#d-download')) && !(await shown('#d-example')) && !(await shown('#fmt')) && !(await shown('#my-name')) && await shown('#d-example-ttl') && await shown('#combine') && await shown('#d-query'), 'Create KG shows beginners the example, Combine with and Query this graph, not the rarer tools')
+check(!(await shown('#d-card')) && !(await shown('#d-download')) && !(await shown('#d-example')) && !(await shown('#fmt')) && !(await shown('#my-name')) && await shown('#d-example-ttl') && await shown('#d-course') && await shown('#combine') && await shown('#d-query'), 'Create KG shows beginners the examples, Combine with and Query this graph, not the rarer tools')
 await page.locator('#all-opts').check()
 check(await shown('#d-card') && await shown('#d-download') && await shown('#fmt') && await shown('#csv'), 'All options shows the rest')
 await page.locator('#views [data-view=table]').click()
@@ -148,6 +148,16 @@ await page.locator('#views [data-view=graph]').click()
 await page.locator('#d').fill('@prefix ex: <http://example.org/> .\nex:a ex:b')
 await settled('d-status', 'err')
 check((await status('d-status')).includes('not valid Turtle'), 'broken Turtle is reported while typing')
+
+await page.locator('#d-course').click()
+await page.waitForFunction(() => /^807 triples/.test(document.querySelector('#d-status .txt').textContent), null, { timeout: 15000 }).catch(() => {})
+const course = await page.locator('#out .byclass section').evaluateAll((all) => all.map((sec) => ({ name: sec.querySelector('h3').textContent, rows: sec.querySelectorAll('tbody tr').length })))
+const recipes = course.find((c) => c.name.startsWith('schema:Recipe'))
+const courseStatus = await status('d-status')
+check(courseStatus.includes('valid Turtle') && courseStatus.includes('807 triples'), 'the course recipe graph loads into Create KG with all 807 triples', courseStatus)
+check((await page.locator('#views [data-view=classes]').getAttribute('aria-selected')) === 'true' && recipes?.rows === 11 && course.length > 10, 'and opens as one table per class, the 11 recipes among them', JSON.stringify(course.slice(0, 5)))
+await shot('lab-course')
+await page.locator('#views [data-view=graph]').click()
 
 await page.locator('#d-example-ttl').click()
 await settled('d-status', 'ok')
@@ -355,6 +365,14 @@ await page.locator('#url').fill(reteUrl)
 await page.locator('#url-form button').click()
 await page.waitForFunction(() => (document.querySelector('#datasets li.on small') || {}).textContent?.includes('URL'), null, { timeout: 10000 }).catch(() => {})
 check((await page.locator('#datasets li.on small').innerText()).includes('URL'), 'a .rete file opens from a URL and becomes the queried graph', await page.locator('#add-msg').innerText())
+
+// with All options on, every sidebar fits its width and scrolls only vertically
+const sides = []
+for (const mode of ['create', 'validate', 'query']) {
+  await page.locator(`#mode-${mode}`).click()
+  sides.push(await page.locator('.side').evaluate((s, m) => ({ m, fits: s.scrollWidth <= s.clientWidth, x: getComputedStyle(s).overflowX, w: `${s.scrollWidth}/${s.clientWidth}` }), mode))
+}
+check(sides.every((s) => s.fits && s.x === 'hidden'), 'every sidebar fits its width, with no horizontal scrolling', JSON.stringify(sides))
 
 await page.goto('about:blank')
 await page.goto(`${pathToFileURL(join(root, 'docs/index.html')).href}#view=cards&q=${encodeURIComponent('ASK { ?s ?p ?o }')}`)
