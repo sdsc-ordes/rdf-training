@@ -1,0 +1,193 @@
+---
+theme: default
+title: Knowledge Graphs in Two Afternoons, part 1
+info: Two-afternoon course on RDF knowledge graphs, part 1. RDF, modelling, SHACL and LLMs.
+footer: Knowledge graphs · 2×3 h course, part 1
+layout: cover
+colorSchema: light
+routerMode: hash
+fonts:
+  sans: Switzer
+  serif: Switzer
+  mono: Fira Code
+  provider: none
+exportFilename: kg-two-afternoons-1
+---
+
+<img class="sdsc-cover-logo" src="/SDSC_logo_horizontal_rgb_white.png" alt="Swiss Data Science Center" />
+
+# Knowledge Graphs in Two Afternoons
+
+Part 1: RDF, modelling, SHACL and LLMs
+
+<div class="sdsc-meta">Robin Franken · Swiss Data Science Center · 2×3 h course, part 1</div>
+
+---
+minutes: 2
+---
+
+# Agenda — part 1
+
+<table class="agenda">
+  <thead><tr><th>Time</th><th>Session</th><th>Format</th></tr></thead>
+  <tbody>
+    <tr class="pause"><td>13:30–13:40</td><td>Welcome and introduction</td><td></td></tr>
+    <tr><td>13:40–14:00</td><td><b>Building blocks: nodes, edges, triples and IRIs</b><small>How facts become subject–predicate–object statements, and why global identifiers matter.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>14:00–14:25</td><td><b>RDF and property graphs</b><small>The W3C stack (RDF, RDFS, OWL, SKOS, SHACL, SPARQL) and when a property graph suits the data better.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>14:25–14:50</td><td><b>Modelling a domain: from questions to classes and properties</b><small>Competency questions, schema design, SKOS lists and reuse of existing vocabularies.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr class="pause"><td>14:50–15:05</td><td>Coffee break</td><td></td></tr>
+    <tr><td>15:05–15:35</td><td><b>Hands-on 1: model the recipe domain</b><small>Turn five competency questions into classes and properties, then compare the groups' models.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
+    <tr><td>15:35–16:05</td><td><b>Validating data with SHACL</b><small>Shapes and constraints that catch inconsistent data before it reaches applications.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>16:05–16:25</td><td><b>How LLMs can help build knowledge graphs</b><small>Ontology drafting, entity and relation extraction, triple generation and validation in the loop.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr class="pause"><td>16:25–16:30</td><td>Questions and outlook on part 2</td><td></td></tr>
+  </tbody>
+</table>
+
+<!--
+Times are rough estimates per session; adjust them per event.
+One running example in both parts: a recipe knowledge graph.
+Everything hands-on runs in the browser; the worksheets are on the course site.
+-->
+
+---
+minutes: 5
+---
+
+# Who's here?
+
+Hands up if you have…
+
+- written a SQL query
+- used an LLM this week
+- heard of RDF before today
+- had to combine data from multiple sources
+
+<!--
+Use the answers to pitch the day: many SQL users → lean on comparisons; many LLM users → tease module 5 and 8.
+-->
+
+---
+src: ./modules/m00-why-now/full.md
+---
+
+---
+layout: section
+---
+
+<div class="sdsc-section-num">01</div>
+
+# Building blocks
+
+Nodes, edges, triples and IRIs
+
+---
+src: ./modules/m01-building-blocks/full.md
+---
+
+---
+layout: section
+---
+
+<div class="sdsc-section-num">02</div>
+
+# RDF and property graphs
+
+The W3C stack and labelled property graphs
+
+---
+src: ./modules/m02-stack-vs-lpg/full.md
+---
+
+---
+layout: section
+---
+
+<div class="sdsc-section-num">03</div>
+
+# Modelling a domain
+
+Competency questions, classes and properties
+
+---
+src: ./modules/m03-modelling/full.md
+---
+
+---
+layout: section
+minutes: 15
+---
+
+# Coffee break
+
+Back at 15:05 for hands-on 1
+
+---
+src: ./modules/h1-model/full.md
+---
+
+---
+layout: section
+---
+
+<div class="sdsc-section-num">04</div>
+
+# Validating data
+
+SHACL
+
+---
+src: ./modules/m04-shacl/full.md
+---
+
+---
+layout: section
+---
+
+<div class="sdsc-section-num">05</div>
+
+# LLMs build graphs
+
+Generate, validate, repair
+
+---
+src: ./modules/m05-llm-construction/full.md
+---
+
+---
+minutes: 2
+---
+
+# What you can do now
+
+- Read and write triples in Turtle, and choose between RDF and a property graph
+- Model a domain from questions, and validate data with SHACL
+- Describe how an LLM drafts data and how SHACL checks it
+
+<div class="exercise-meta">
+  <span>Part 2: hands-on 2 with an LLM, SPARQL, architectures, graph RAG, use cases</span>
+</div>
+
+---
+layout: cover
+minutes: 3
+---
+
+<img class="sdsc-cover-logo" src="/SDSC_logo_horizontal_rgb_white.png" alt="Swiss Data Science Center" />
+
+# Questions?
+
+<div class="sdsc-contact">
+  <p class="sdsc-contact-name">Robin Franken</p>
+  <p>datascience.ch</p>
+  <p>github.com/sdsc-ordes/rdf-training</p>
+</div>
+
+<div class="sdsc-partners">
+  <img src="/partners/ETH_Zurich_logo_white.png" alt="ETH Zürich" />
+  <img src="/partners/EPFL_logo_white.png" alt="EPFL" />
+  <img src="/partners/PSI_logo_white.png" alt="PSI" />
+</div>
+
+---
+src: ./references/two-afternoons-1.md
+---
