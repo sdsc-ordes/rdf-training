@@ -1,7 +1,7 @@
 ---
 theme: default
-title: Knowledge Graphs in Two Afternoons, part 1
-info: Two-afternoon course on RDF knowledge graphs, part 1. RDF, modelling, SHACL and LLMs.
+title: Knowledge Graphs in Two Parts, part 1
+info: Two-part course on RDF knowledge graphs, part 1. RDF, modelling, SHACL and LLMs.
 footer: Knowledge graphs · 2×3 h course, part 1
 layout: cover
 colorSchema: light
@@ -11,12 +11,12 @@ fonts:
   serif: Switzer
   mono: Fira Code
   provider: none
-exportFilename: kg-two-afternoons-1
+exportFilename: kg-two-parts-1
 ---
 
 <img class="sdsc-cover-logo" src="/SDSC_logo_horizontal_rgb_white.png" alt="Swiss Data Science Center" />
 
-# Knowledge Graphs in Two Afternoons
+# Knowledge Graphs in Two Parts
 
 Part 1: RDF, modelling, SHACL and LLMs
 
@@ -189,5 +189,5 @@ minutes: 3
 </div>
 
 ---
-src: ./references/two-afternoons-1.md
+src: ./references/two-parts-1.md
 ---

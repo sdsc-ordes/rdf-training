@@ -1,7 +1,7 @@
 # Course design brief
 
 Audience: mixed (incl. non-coders). Domain: food/recipes. Hands-on: browser first, notebooks optional.
-Formats: 6 h day, 2×3 h afternoons, 2 h workshop — all built from the same modules.
+Formats: 6 h day, 2×3 h in two parts, 2 h workshop — all built from the same modules.
 
 ## Principles
 

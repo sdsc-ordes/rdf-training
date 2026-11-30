@@ -1,7 +1,7 @@
 ---
 theme: default
-title: Knowledge Graphs in Two Afternoons, part 2
-info: Two-afternoon course on RDF knowledge graphs, part 2. LLM-built data, SPARQL and graph RAG.
+title: Knowledge Graphs in Two Parts, part 2
+info: Two-part course on RDF knowledge graphs, part 2. LLM-built data, SPARQL and graph RAG.
 footer: Knowledge graphs · 2×3 h course, part 2
 layout: cover
 colorSchema: light
@@ -11,12 +11,12 @@ fonts:
   serif: Switzer
   mono: Fira Code
   provider: none
-exportFilename: kg-two-afternoons-2
+exportFilename: kg-two-parts-2
 ---
 
 <img class="sdsc-cover-logo" src="/SDSC_logo_horizontal_rgb_white.png" alt="Swiss Data Science Center" />
 
-# Knowledge Graphs in Two Afternoons
+# Knowledge Graphs in Two Parts
 
 Part 2: LLM-built data, SPARQL and graph RAG
 
@@ -172,5 +172,5 @@ minutes: 10
 </div>
 
 ---
-src: ./references/two-afternoons-2.md
+src: ./references/two-parts-2.md
 ---
