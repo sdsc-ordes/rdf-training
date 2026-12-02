@@ -22,7 +22,7 @@ def test_prompt_example_is_not_in_the_graph():
     assert example and not example & set(rdf.kg().subjects(RDF.type, SCHEMA.Recipe))
 
 
-def test_prompt_placeholders_are_filled_by_the_site():
-    loader = (rdf.SITE / "hands-on" / "h2.data.ts").read_text()
+def test_prompt_placeholders_are_filled_by_the_lab():
+    loader = (rdf.ROOT / "src" / "rete" / "build-lab.mjs").read_text()
     for name in set(re.findall(r"\{\{(\w+)\}\}", PROMPT)):
         assert f".replace('{{{{{name}}}}}'" in loader, name
