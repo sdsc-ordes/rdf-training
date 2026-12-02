@@ -39,8 +39,8 @@ Once the checks on `main` pass, `.github/workflows/pages.yml` publishes `_site/`
 | Path | Contents |
 |---|---|
 | `src/slides/` | Slidev decks (one `.md` per format, one per part for 2×3 h) and `modules/` |
-| `src/site/` | VitePress course hub with the hands-on worksheets |
-| `src/hands-on/` | exercise files: starter model, buggy data, queries |
+| `src/site/` | VitePress course hub: links to the decks and the RETE lab |
+| `src/hands-on/` | exercise files: starter model, LLM prompts, buggy data, queries |
 | `src/data/` | `ontology/` (classes and properties, SKOS value lists, SHACL Core shapes), `instances.ttl` (countries, units, foods, people, recipes), `shacl-advanced.ttl` (SHACL-SPARQL and rules) |
 | `src/kgcourse/` | Python helpers behind the tests and generators |
 | `tests/` | checks for data, shapes, queries, slide code and bibliographies |
