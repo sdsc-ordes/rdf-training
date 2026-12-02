@@ -2,7 +2,7 @@
 minutes: 6
 ---
 
-# Hands-on 2 · Merge the class graph
+# Hands-on 3 · Merge the class graph
 
 1. Paste your **valid** Turtle into the shared pad
 2. The instructor merges everything into one graph

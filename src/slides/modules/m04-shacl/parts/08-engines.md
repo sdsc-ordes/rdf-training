@@ -20,5 +20,7 @@ minutes: 2
 
 <!--
 Engines differ on SHACL-SPARQL support and on edge cases; our repo cross-checks pySHACL against the
-engine behind the Zazuko playground so the hands-on gives the same answers as the tests.
+engine behind the Zazuko playground so the slides give the same answers as the tests.
+The RETE lab of the hands-on validates SHACL Core with rete; check-lab.mjs compares it with the expected results of the broken files.
+rete 0.7.8 does not report sh:not on the values of a path, so the diet rule does not fire there.
 -->

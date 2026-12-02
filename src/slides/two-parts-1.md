@@ -32,11 +32,11 @@ minutes: 2
   <thead><tr><th>Time</th><th>Session</th><th>Format</th></tr></thead>
   <tbody>
     <tr class="pause"><td>13:30–13:40</td><td>Welcome and introduction</td><td></td></tr>
-    <tr><td>13:40–14:00</td><td><b>Building blocks: nodes, edges, triples and IRIs</b><small>How facts become subject–predicate–object statements, and why global identifiers matter.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>13:40–14:00</td><td><b>Building blocks: nodes, edges, triples and IRIs</b><small>How facts become subject–predicate–object statements, and why global identifiers matter. Hands-on 1: three sentences as triples.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
     <tr><td>14:00–14:25</td><td><b>RDF and property graphs</b><small>The W3C stack (RDF, RDFS, OWL, SKOS, SHACL, SPARQL) and when a property graph suits the data better.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
     <tr><td>14:25–14:50</td><td><b>Modelling a domain: from questions to classes and properties</b><small>Competency questions, schema design, SKOS lists and reuse of existing vocabularies.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
     <tr class="pause"><td>14:50–15:05</td><td>Coffee break</td><td></td></tr>
-    <tr><td>15:05–15:35</td><td><b>Hands-on 1: model the recipe domain</b><small>Turn five competency questions into classes and properties, then compare the groups' models.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
+    <tr><td>15:05–15:35</td><td><b>Hands-on 2: model the recipe domain</b><small>Turn five competency questions into classes and properties, then compare the groups' models.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
     <tr><td>15:35–16:05</td><td><b>Validating data with SHACL</b><small>Shapes and constraints that catch inconsistent data before it reaches applications.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
     <tr><td>16:05–16:25</td><td><b>How LLMs can help build knowledge graphs</b><small>Ontology drafting, entity and relation extraction, triple generation and validation in the loop.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
     <tr class="pause"><td>16:25–16:30</td><td>Questions and outlook on part 2</td><td></td></tr>
@@ -46,7 +46,7 @@ minutes: 2
 <!--
 Times are rough estimates per session; adjust them per event.
 One running example in both parts: a recipe knowledge graph.
-Everything hands-on runs in the browser; the worksheets are on the course site.
+All four hands-on run in the RETE lab, sdsc-ordes.github.io/rdf-training/lab. The steps are on the hands-on slides and in the lab's Guide tab.
 -->
 
 ---
@@ -119,7 +119,7 @@ minutes: 15
 
 # Coffee break
 
-Back at 15:05 for hands-on 1
+Back at 15:05 for hands-on 2
 
 ---
 src: ./modules/h1-model/full.md
@@ -164,7 +164,7 @@ minutes: 2
 - Describe how an LLM drafts data and how SHACL checks it
 
 <div class="exercise-meta">
-  <span>Part 2: hands-on 2 with an LLM, SPARQL, architectures, graph RAG, use cases</span>
+  <span>Part 2: hands-on 3 with an LLM, SPARQL, architectures, graph RAG, use cases</span>
 </div>
 
 ---

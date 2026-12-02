@@ -31,7 +31,7 @@ These are competency questions: the graph is done when it can answer them.
 Each click marks one kind of term. Not every word becomes a term: "What can I cook" means recipes, and "guest" needs no class.
 Discuss: in our model, cuisines are a fixed list (SKOS) rather than a class; "fish" in question 4 is an allergen.
 Question 4 also needs what products contain: Worcestershire sauce contains anchovies.
-They also become the SPARQL queries in hands-on 3.
+They also become the SPARQL queries in hands-on 4.
 -->
 
 ---

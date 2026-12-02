@@ -2,7 +2,7 @@
 minutes: 4
 ---
 
-# Sentences to triples
+# Hands-on 1 · Sentences to triples
 
 > Robin is a data engineer who loves apples, especially Fuji.
 >
@@ -13,12 +13,13 @@ minutes: 4
 <div class="mini-example">Example: "Rösti comes from Switzerland." <Triple s="Rösti" p="comes from" o="Switzerland" /></div>
 
 <div class="exercise-meta">
-  <span><b>Pairs · 4 min</b> · write your triples in any text editor</span>
+  <span><b>Pairs · 4 min</b> · <b>RETE lab</b> at sdsc-ordes.github.io/rdf-training/lab<br />Create KG → <b>Hands-on 1</b> under Start from: write your triples below the example</span>
 </div>
 
 <div v-click class="sdsc-takeaway"><b>New sentence:</b> Robin also likes pears, grown in Valais. What changes in your triples? What would change in a traditional relational database?</div>
 
 <!--
+First time in the lab: everyone opens sdsc-ordes.github.io/rdf-training/lab, Create KG, Hands-on 1. The starter holds the prefixes, the three sentences as comments and the Rösti triple; the drawing grows as they type.
 Reveal the new sentence after about 3 minutes.
 Longer formats: let half the pairs design database tables instead of triples, then reveal the new sentence.
 Table designs typically break twice: a favourite_food column can't hold a second food,

@@ -129,6 +129,8 @@ html.dark .fn.bb { outline-color: #E57373; }
 /* Exercise slides: timer + link line. */
 .exercise-meta { display: flex; gap: 2rem; align-items: center; margin-top: 1.2rem; font-size: 0.9rem; }
 .exercise-meta img { height: 7rem; }
+/* The lab address, typed by participants: large enough to read from the back. */
+.slidev-layout .lab-url { margin: 0.2rem 0 0.8rem; font-size: 1.5rem; font-weight: 700; color: var(--sdsc-primary); opacity: 1; } /* the default theme fades an h1 + p */
 
 /* Compact tables. */
 .slidev-layout table.compact { font-size: 0.8rem; }
