@@ -2,18 +2,17 @@
 minutes: 10
 ---
 
-# Hands-on 3 · Ask the recipe graph
+# Hands-on 4 · Ask the recipe graph
 
-1. Run **q04**: recipes under 30 minutes
+1. In Query KG, pick **q04** in the sidebar and press Run: recipes under 30 minutes
 2. Run **q09**: what can a vegetarian, gluten-free guest eat? Predict first!
 3. Change one filter: a different time, diet or allergen
 
 <div class="exercise-meta">
-  <span><b>Pairs · 10 min</b><br /><b>RETE</b> (link to follow): one HTML file with the recipe data and a SPARQL endpoint. Open it in any browser, nothing to install.</span>
+  <span><b>Pairs · 10 min</b> · <b>RETE lab</b> at sdsc-ordes.github.io/rdf-training/lab<br />The recipe graph is built into the page; queries run in your browser.</span>
 </div>
 
 <!--
-RETE is a placeholder: the HTML file with the data, the queries and a SPARQL endpoint is not built yet.
 q09 surprises people: Caesar salad and Pad Thai drop out because of what is inside their sauces.
-Stretch: q05 (hidden dairy), q07 (per cuisine), q11 (Wikidata federation).
+Stretch: q05 (hidden dairy), q07 (per cuisine), q20 (where the ingredients grow, on a map).
 -->

@@ -11,7 +11,7 @@ minutes: 2
 - `sh:class` follows `rdfs:subClassOf` only if the vocabulary is in the **data** graph: validation does not infer
 
 <!--
-Hands-on 2 stretch: remove the vocabulary from the data graph and watch the rule stop firing.
+To show it: in pySHACL or the Zazuko SHACL Playground, remove the vocabulary from the data graph and watch the rule stop firing. The RETE lab does not report this rule at all (rete 0.7.8 skips sh:not on the values of a path).
 That is the difference between inference (adding facts) and validation (checking facts).
 -->
 

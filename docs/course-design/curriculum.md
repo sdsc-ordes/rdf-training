@@ -1,6 +1,7 @@
 # Course design brief
 
-Audience: mixed (incl. non-coders). Domain: food/recipes. Hands-on: browser first, notebooks optional.
+Audience: mixed (incl. non-coders). Domain: food/recipes. Hands-on: all four in the RETE lab (`src/rete/`, one browser page), notebooks optional.
+Participants see hands-on 1 to 4: the M01 warm-up (sentences to triples) is hands-on 1, H1 to H3 below are hands-on 2 to 4.
 Formats: 6 h day, 2×3 h in two parts, 2 h workshop — all built from the same modules.
 
 ## Principles
@@ -33,7 +34,7 @@ Minutes = core / full. In the full day M09 runs before M08, so the day closes wi
 ### M01 KG building blocks (15 / 20)
 - Core: what a KG is; the triple; IRIs vs literals; prefixes; Turtle; warm-up (apples sentences → triples) with a Turtle answer; "where KGs run today" teaser
 - Ext: history (corrected); Linked Data principles + live Wikidata dereference; blank nodes; datatypes and language tags; merging graphs
-- Interaction: pairs write triples in a text editor; "same sentence, different triples?"
+- Interaction (hands-on 1): pairs write triples in the RETE lab, Create KG → Hands-on 1; "same sentence, different triples?"
 - Takeaway: *A KG is a set of simple statements with global identifiers — that's what makes data mergeable.*
 
 ### M02 W3C stack vs property graphs (10 / 25)
@@ -49,9 +50,9 @@ Minutes = core / full. In the full day M09 runs before M08, so the day closes wi
 - Interaction: sort Fuji, apple, vegan, "30 minutes", Spain, contains, Rösti, gluten, Robin, grams into class/property/individual/literal
 - Takeaway: *Start from your questions, reuse before you invent, turn queryable strings into things.*
 
-### H1 Model the recipe domain (15 / 35)
-- Core: pairs add 2 classes + 3 properties to a starter canvas for CQ2/CQ3; reveal reference model
-- Full: underline nouns/verbs (5) → group canvas + schema.org lookup (15) → optional LLM class table, compare (bridge to M05) → reveal + discuss (10)
+### H1 Model the recipe domain (15 / 35) · hands-on 2
+- Core: pairs write two CQs and add classes + properties to the starter model (RETE lab, Create KG → Hands-on 2); reveal reference model
+- Full: underline nouns/verbs (5) → groups write the model in the RETE lab + schema.org lookup (15) → optional LLM class table, compare (bridge to M05) → reveal + discuss (10)
 - Checkpoint: everyone continues with the reference vocabulary + shapes
 - Takeaway: *There's no single right model, but there is one that answers your questions.*
 
@@ -83,9 +84,9 @@ Minutes = core / full. In the full day M09 runs before M08, so the day closes wi
 | 13 | content | Review + provenance: named graph per batch, `prov:wasGeneratedBy`, privacy |
 | 14 | content | Tools: any chat LLM, OntoGPT, LinkML, OpenRefine, pySHACL, Zazuko; Text2KGBench |
 
-### H2 Generate → validate → repair → populate (20 / 35)
+### H2 Generate → validate → repair → populate (20 / 35) · hands-on 3
 1. Paste prompt pack (vocabulary + shapes + allowed food IRIs + assigned cuisine) into own LLM → 5 recipes in Turtle (8)
-2. Validate in Zazuko (8)
+2. Validate in the RETE lab: Create KG with Combine with Recipes, then Validate KG (8). The lab does not report the diet rule (rete skips `sh:not` on path values).
 3. Paste report back, "fix only the violations", max 3 rounds; log error types on shared board (10)
 4. Debrief: map the error tally onto the M05 failure modes, "would you load this?" (3)
 5. Submit to shared pad; instructor merges the class graph; IRI clashes become visible (6)
@@ -97,7 +98,7 @@ Minutes = core / full. In the full day M09 runs before M08, so the day closes wi
 - Ext: fixed Alice/Bob/Charlie (predict the rows); syntax cheat sheet; OPTIONAL, FILTER/NOT EXISTS, property paths, GROUP BY/HAVING, VALUES/BIND/COALESCE; SERVICE to Wikidata via QLever; CONSTRUCT/ASK/DESCRIBE/Update; endpoints; SPARQL 1.2 (Working Draft); check LLM-written queries
 - Takeaway: *A query is a graph pattern with holes; you get every way it fits the data.*
 
-### H3 Ask the recipe graph (10 / 30)
+### H3 Ask the recipe graph (10 / 30) · hands-on 4
 - L1 list recipes · L2 under 30 min sorted (CQ1) · L3 ingredients grown in Spain (CQ3) · L4 vegetarian + gluten-free via NOT EXISTS + path (CQ2, exposes Worcestershire/soy) · L5 vegan count per cuisine (CQ5) · L6 bonus federation
 - Core: run L2 + L4, change one filter
 - Takeaway: *Model for your questions and the queries almost write themselves.*
@@ -194,7 +195,7 @@ Decision guide: single-hop doc lookups → vector RAG · joins/counts/constraint
 | Risk | Mitigation |
 |---|---|
 | Unequal LLM access | Mixed pairs; prompt pack < 2k tokens, tested on common assistants; buggy fallback files; toy data only |
-| Tool outage | Primary + fallback per step; one worksheet page with all links; offline Oxigraph |
+| Tool outage | All hands-on in one self-contained page (RETE lab) that also runs saved to disk; offline Oxigraph |
 | Demo failure | Record/replay LLM cache; local embeddings; static export; screenshots for federation |
 | Time overrun | Timers; minimum vs stretch steps; checkpoints; breaks after H3 |
 | Pace gap | Fill-in vs from-scratch tasks; notebooks; glossary; parking lot |

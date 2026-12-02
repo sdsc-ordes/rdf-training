@@ -19,5 +19,5 @@ problems and return the complete corrected Turtle, nothing else.
 - Watch for "fixes" that delete the problem instead of solving it
 
 <!--
-These are real messages from our shapes, for the buggy file b11 in hands-on 2.
+These are real messages from our shapes, for the buggy file b11 in hands-on 3.
 -->

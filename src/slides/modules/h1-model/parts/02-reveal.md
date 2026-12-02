@@ -38,8 +38,8 @@ graph LR
 
 <!--
 Other models can work too; check yours against the five competency questions.
-Question 2: Recipe -> rec:hasIngredient -> Food (and rec:containsIngredient for products) -> rec:hasAllergen gluten; meat and fish are food types (subclasses). Hands-on 3 query q09.
-Question 3: Recipe -> rec:hasIngredient -> Food -> rec:grownIn -> wd:Q29. Hands-on 3 query q06.
+Question 2: Recipe -> rec:hasIngredient -> Food (and rec:containsIngredient for products) -> rec:hasAllergen gluten; meat and fish are food types (subclasses). Hands-on 4 query q09.
+Question 3: Recipe -> rec:hasIngredient -> Food -> rec:grownIn -> wd:Q29. Hands-on 4 query q06.
 The same model also answers questions 4 (fish) and 5 (cuisines, diets); question 1 needs schema:totalTime, which the diagram leaves out.
 Boxes are classes; rounded nodes are fixed lists of values, shown with an example IRI.
 SKOS is not a source but a vocabulary for writing such lists (concepts, labels, broader/narrower).

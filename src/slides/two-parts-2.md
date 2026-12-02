@@ -32,9 +32,9 @@ minutes: 2
   <thead><tr><th>Time</th><th>Session</th><th>Format</th></tr></thead>
   <tbody>
     <tr class="pause"><td>13:30–13:40</td><td>Welcome back and recap of part 1</td><td></td></tr>
-    <tr><td>13:40–14:15</td><td><b>Hands-on 2: generate, validate, repair</b><small>Validate LLM-written recipe data with SHACL and send the report back, at most three rounds.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
+    <tr><td>13:40–14:15</td><td><b>Hands-on 3: generate, validate, repair</b><small>Validate LLM-written recipe data with SHACL and send the report back, at most three rounds.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
     <tr><td>14:15–14:35</td><td><b>Asking questions with SPARQL</b><small>Graph patterns, filters, aggregates and queries across federated endpoints.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr><td>14:35–15:00</td><td><b>Hands-on 3: query the recipe graph</b><small>Run and change the SPARQL queries that answer the competency questions.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
+    <tr><td>14:35–15:00</td><td><b>Hands-on 4: query the recipe graph</b><small>Run and change the SPARQL queries that answer the competency questions.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
     <tr class="pause"><td>15:00–15:15</td><td>Coffee break</td><td></td></tr>
     <tr><td>15:15–15:30</td><td><b>Knowledge graph architectures: from sources to applications</b><small>Mapping and ETL, triplestores, federated SPARQL endpoints and ways to serve the graph.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
     <tr><td>15:30–16:00</td><td><b>Graph RAG: grounding LLMs in knowledge graphs</b><small>Retrieval over entities and relations to give LLM answers context and traceable sources.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
@@ -46,7 +46,7 @@ minutes: 2
 <!--
 Times are rough estimates per session; adjust them per event.
 One running example in both parts: a recipe knowledge graph.
-Everything hands-on runs in the browser; the worksheets are on the course site.
+All four hands-on run in the RETE lab, sdsc-ordes.github.io/rdf-training/lab. The steps are on the hands-on slides and in the lab's Guide tab.
 -->
 
 ---
@@ -147,7 +147,7 @@ minutes: 5
 - Judge when a graph helps an LLM, and when it doesn't
 
 <div class="exercise-meta">
-  <span>Slides, worksheets and data: <b>github.com/sdsc-ordes/rdf-training</b></span>
+  <span>Slides and data: <b>github.com/sdsc-ordes/rdf-training</b> · RETE lab: <b>sdsc-ordes.github.io/rdf-training/lab</b></span>
 </div>
 
 ---

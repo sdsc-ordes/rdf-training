@@ -15,7 +15,7 @@ minutes: 3
 
 <!--
 Typical problems in drafts: domain and range used as if they were constraints, duplicate classes,
-no n-ary pattern for quantities, missing language tags. Compare with your hands-on 1 model.
+no n-ary pattern for quantities, missing language tags. Compare with your hands-on 2 model.
 -->
 
 ---
@@ -35,7 +35,7 @@ Facts from a source text, such as a recipe blog. Every fact should point back to
 
 ## Generation
 
-Plausible, invented data for tests and teaching, like hands-on 2. Always label it as synthetic.
+Plausible, invented data for tests and teaching, like hands-on 3. Always label it as synthetic.
 
 <!--
 Both use the same validation loop. Extraction errors are worse: they look like real facts.

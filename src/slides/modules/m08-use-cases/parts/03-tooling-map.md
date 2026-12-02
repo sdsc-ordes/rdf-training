@@ -17,5 +17,5 @@ minutes: 6
 </table>
 
 <!--
-Everything in the no-code column was used or mentioned in the hands-on. Links are on the course site.
+The hands-on ran in the RETE lab (rete in the browser). The no-code column lists tools for the same steps on larger projects; most were mentioned during the day.
 -->

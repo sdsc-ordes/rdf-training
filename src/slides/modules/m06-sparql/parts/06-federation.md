@@ -15,5 +15,5 @@ minutes: 2
 
 <!--
 Try Wikidata-scale queries at qlever.dev. Check the endpoint URL before each course: the migration may change it.
-This is query q11; it runs in the Comunica web client from hands-on 3.
+This is query q11. The RETE lab leaves it out because the page sends nothing over the network; run it in query.comunica.dev.
 -->

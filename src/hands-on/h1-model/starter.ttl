@@ -3,8 +3,15 @@
 @prefix schema: <https://schema.org/> .
 @prefix rec:    <https://sdsc-ordes.github.io/rdf-training/vocab/recipes#> .
 
-# Starter model. Extend it until it answers the competency questions.
-# Reference solution: src/data/ontology/ontology.ttl
+# Hands-on 2: model the recipe domain.
+# Competency questions the model must answer:
+# 1. ...
+# 2. ...
+
+# Classes and properties that answer them, in the
+# pattern below. Reuse terms from schema.org or
+# Wikidata where they fit (schema:Recipe is one);
+# invent rec: terms for the rest.
 
 rec:Food a rdfs:Class ;
     rdfs:label "Food"@en .
@@ -13,8 +20,3 @@ rec:hasIngredient a rdf:Property ;
     rdfs:label "has ingredient"@en ;
     rdfs:domain schema:Recipe ;
     rdfs:range rec:Food .
-
-# TODO: which foods are animal products? (CQ2)
-# TODO: where is a food grown? (CQ3)
-# TODO: which allergens does a food carry? (CQ4)
-# TODO: which cuisine does a recipe belong to? (CQ5)

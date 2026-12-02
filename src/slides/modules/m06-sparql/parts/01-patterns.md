@@ -54,5 +54,5 @@ minutes: 3
 
 <!--
 Step through: pattern, language filter, time filter, sort. Typed literals make the comparison work.
-This is query q04 from hands-on 3; it answers competency question 1 from the modelling module.
+This is query q04 from hands-on 4; it answers competency question 1 from the modelling module.
 -->

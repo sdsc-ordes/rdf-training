@@ -2,18 +2,19 @@
 minutes: 26
 ---
 
-# Hands-on 2 · Generate, validate, repair
+# Hands-on 3 · Generate, validate, repair
 
-1. **Generate · 8 min:** paste the prompt into your LLM, with your group's cuisine
-2. **Validate · 8 min:** paste the Turtle into the pre-filled validator
-3. **Repair · 10 min:** send the errors back, at most 3 rounds; note each error type
+1. **Generate · 8 min:** paste the prompt from the lab's Guide into your LLM, with your group's cuisine
+2. **Validate · 8 min:** in Create KG, set Combine with to *Recipes* and paste the Turtle; in Validate KG, validate **My graph + Recipes** with the course shapes
+3. **Repair · 10 min:** send the errors back with the repair prompt, at most 3 rounds; note each error type
 
 <div class="exercise-meta">
-  <span><b>Pairs · 26 min</b><br /><b>Worksheet</b> (link to follow): the prompt, a validator with the shapes filled in, and an LLM's first attempt to fix by hand if you have no LLM.</span>
+  <span><b>Pairs · 26 min</b> · <b>RETE lab</b> at sdsc-ordes.github.io/rdf-training/lab: both prompts are in its Guide<br />No LLM? In Validate KG, open Broken data to try and fix <code>b11</code>, an LLM's first attempt.</span>
 </div>
 
 <!--
 Assign cuisines: Swiss, Italian, French, Thai, Indian, American.
-The worksheet link is a placeholder: the course site is not published yet. Share the link in the event chat.
-Tally error types and rounds on the board as groups go. Stretch tasks are on the worksheet.
+Combine with Recipes joins the course graph, so the shapes find the cuisines, courses and foods the prompt lists.
+Tally error types and rounds on the board as groups go.
+The lab does not report the diet rule: rete 0.7.8 skips sh:not on the values of a path, so a vegan claim with butter passes there. If a group hits it, show it in pySHACL or the Zazuko SHACL Playground.
 -->

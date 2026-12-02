@@ -7,7 +7,7 @@ minutes: 2
 <table class="compact">
   <thead><tr><th>Tool</th><th>For</th></tr></thead>
   <tbody>
-    <tr><td>Any chat LLM</td><td>Drafting, extraction and repair, as in hands-on 2</td></tr>
+    <tr><td>Any chat LLM</td><td>Drafting, extraction and repair, as in hands-on 3</td></tr>
     <tr><td>OntoGPT (SPIRES)</td><td>Extracting facts from text with a LinkML schema</td></tr>
     <tr><td>LinkML</td><td>One schema for JSON Schema, SHACL and RDF</td></tr>
     <tr><td>OpenRefine</td><td>Reconciling names against Wikidata</td></tr>

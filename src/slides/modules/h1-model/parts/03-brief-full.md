@@ -2,10 +2,10 @@
 minutes: 25
 ---
 
-# Hands-on 1 · Model the recipe domain
+# Hands-on 2 · Model the recipe domain
 
 1. **Alone · 5 min:** underline the nouns and verbs in the five questions
-2. **Groups of 3–4 · 15 min:** list classes and properties, each with an example and where you reused it from; check [schema.org/Recipe](https://schema.org/Recipe)
+2. **Groups of 3–4 · 15 min:** write the classes and properties in Create KG, starting from **Hands-on 2**; reuse terms from [schema.org/Recipe](https://schema.org/Recipe) where they fit
 3. **Optional · 5 min:** ask an LLM for a class and property table for the same questions, and compare
 
 <div class="cq-box">
@@ -19,7 +19,7 @@ minutes: 25
 </div>
 
 <div class="exercise-meta">
-  <span><b>25 min</b> · Coders: write it in Turtle, starting from <code>src/hands-on/h1-model/starter.ttl</code></span>
+  <span><b>25 min</b> · <b>RETE lab</b> at sdsc-ordes.github.io/rdf-training/lab<br />Create KG → <b>Hands-on 2</b> under Start from: a starter model in Turtle</span>
 </div>
 
 <!--
