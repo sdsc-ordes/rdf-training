@@ -246,6 +246,9 @@ table.report td:nth-child(3) { min-width: 250px; }
 .guide li { margin: 4px 0; }
 .guide pre { font: 12.5px/1.5 var(--mono); background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .guide pre code { background: none; padding: 0; }
+.guide .prompt { position: relative; max-width: 76ch; margin: 6px 0 10px; }
+.guide .prompt pre { margin: 0; padding-right: 72px; }
+.guide .prompt .copy { position: absolute; top: 6px; right: 6px; padding: 3px 10px; font-size: 12.5px; border: 1px solid var(--border); border-radius: 5px; background: var(--bg); color: var(--primary); font-weight: 600; }
 .guide .note { border-left: 4px solid var(--primary); background: var(--bg-alt); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; max-width: 76ch; }
 .guide table { width: auto; margin: 8px 0; }
 .guide th { position: static; }
@@ -352,6 +355,8 @@ a.iri:hover { text-decoration: underline; }
 
       <h2>Start from</h2>
       <div class="acts">
+        <button class="btn" id="d-h1" type="button" title="Hands-on 1: prefixes, the three sentences and one example triple">Hands-on 1</button>
+        <button class="btn" id="d-h2" type="button" title="Hands-on 2: a starter model with one class and one property">Hands-on 2</button>
         <button class="btn" id="d-new" type="button">New empty graph</button>
         <button class="btn" id="d-example-ttl" type="button" title="Replace the text with a recipe in Turtle">Turtle example</button>
         <button class="btn" id="d-course" type="button" title="Replace the text with the whole recipe graph of the course: ontology, value lists and instance data">Course recipe graph</button>
@@ -429,6 +434,7 @@ a.iri:hover { text-decoration: underline; }
     <div class="home-in">
       <h1>Knowledge Graphs playground</h1>
       <p class="lead">Write RDF, check it with SHACL and ask it questions with SPARQL. Everything runs in this page; nothing is sent to a server.</p>
+      <p>The four hands-on of the course run here. Their steps are on the slides and in the <a href="#tab=guide" data-go="guide">Guide</a>.</p>
       <div class="modes">
         <article>
           <h2>Create KG</h2>
@@ -442,7 +448,7 @@ a.iri:hover { text-decoration: underline; }
         </article>
         <article>
           <h2>Query KG</h2>
-          <p>Ask the recipe graph questions in <b>SPARQL</b>, starting from the worksheet queries.</p>
+          <p>Ask the recipe graph questions in <b>SPARQL</b>, starting from the course queries.</p>
           <button class="go" id="go-query" type="button">Query the recipe graph →</button>
         </article>
       </div>
@@ -458,51 +464,81 @@ a.iri:hover { text-decoration: underline; }
   <section class="pane home guide" id="guide" aria-label="Guide" hidden>
     <div class="home-in">
 <h1>Guide</h1>
-<p class="lead">Exercises for the hands-on parts of the course.</p>
+<p class="lead">The four hands-on of the course, step by step, and more exercises for afterwards.</p>
 
 <div class="adv">
 <h2>What it is</h2>
 <p>
   <a href="https://github.com/caviri/rete">rete</a> stores a whole RDF graph in one immutable <code>.rete</code> file: the terms,
-  the sorted triple indexes and a dataset card. This page embeds the rete engine (WebAssembly) and <code>recipes.rete</code>, the course graph of 807 triples in 48 KB. It is one HTML file: save it and it works from disk, offline. It supports the hands-on
-  parts of the course: writing your own data (H1), validating it with SHACL (H2) and querying (H3).
+  the sorted triple indexes and a dataset card. This page embeds the rete engine (WebAssembly) and <code>recipes.rete</code>, the course graph of 807 triples in 48 KB. It is one HTML file: save it and it works from disk, offline. All four
+  hands-on of the course run in it: writing triples, modelling, validating LLM output with SHACL and querying.
 </p>
 </div>
-<h2>Exercises</h2>
 
-<h3>1 · Query the recipe graph <span class="time">10 min</span> <button class="go" data-go="query" type="button">Query KG →</button></h3>
+<h2>Hands-on</h2>
+<p>The same steps are on the hands-on slides. Work in pairs. What you write in Create KG is kept in this browser, so hands-on 3 can start from your model of hands-on 2, even after a reload.</p>
+
+<h3>Hands-on 1 · Sentences to triples <button class="go" data-go="create" type="button">Create KG →</button></h3>
 <ol>
-  <li>Go to <b>Query KG</b> and pick <code>q04</code> in the sidebar. Predict the answer, then press <b>Run</b> (or Ctrl+Enter) to read it.</li>
-  <li>Change <code>PT30M</code> to <code>PT45M</code>. The old answer is dimmed until you run the query again.</li>
-  <li>Delete the last <code>}</code> and run it. The status line says where the query stops being valid, the line is marked in the margin, and the last good answer stays on screen, dimmed.</li>
-  <li>Open <code>q09</code>, add a third diet or remove one, and run it. Switch the answer to <b>Cards</b>.</li>
+  <li>In <b>Create KG</b>, press <b>Hands-on 1</b> under <b>Start from</b>. The editor holds the prefixes, the three sentences and one example triple, and the right pane draws the example.</li>
+  <li>Write the sentences as triples below the example. The drawing grows as you type; the status line says when the Turtle is not valid, and where.</li>
 </ol>
-<h3>2 · Put an answer on a map <span class="time">5 min</span> <button class="go" data-go="query" type="button">Query KG →</button></h3>
+
+<h3>Hands-on 2 · Model the recipe domain <button class="go" data-go="create" type="button">Create KG →</button></h3>
+<ol>
+  <li>In <b>Create KG</b>, press <b>Hands-on 2</b> under <b>Start from</b>: a starter model with one class and one property.</li>
+  <li>Write two competency questions for a recipe site in the comments at the top.</li>
+  <li>Add the classes and properties the graph needs to answer them, following the pattern of the starter. Look for terms to reuse on <a href="https://schema.org/Recipe" target="_blank" rel="noopener">schema.org</a>, <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> or another resource.</li>
+  <li>The drawing shows your model. <b>By class</b> lists your classes and properties as tables.</li>
+</ol>
+
+<h3>Hands-on 3 · Generate, validate, repair <button class="go" data-go="validate" type="button">Validate KG →</button></h3>
+<ol>
+  <li><b>Generate.</b> Copy your text from Create KG (your questions and your model) into an LLM chat, with this prompt:
+    <div class="prompt"><pre id="p-own"></pre><button class="btn copy" type="button" data-copy="p-own">Copy</button></div></li>
+  <li><b>Validate.</b> Paste the LLM's data below your model in <b>Create KG</b>. In <b>Validate KG</b>, replace the course shapes in the editor with the LLM's shapes, choose <i>My graph</i> under <b>Graph to validate</b> and press <b>Validate</b>.</li>
+  <li><b>Repair.</b> Send the results back to the LLM with this prompt, at most three rounds. Was the data wrong, or the shape?
+    <div class="prompt"><pre id="p-fix"></pre><button class="btn copy" type="button" data-copy="p-fix">Copy</button></div></li>
+</ol>
+<p>No LLM? Write two recipes and one shape by hand. Or, in Validate KG, open <b>Broken data to try</b>, pick <code>b11</code> (an LLM's first attempt), validate it against the course shapes and fix it.</p>
+<p>In the 1-day and two-part courses every group uses the course model and a cuisine of its own. In Create KG, set <b>Combine with</b> to <i>Recipes</i> before you paste the LLM's Turtle; validate <i>My graph + Recipes</i> with the course shapes. The prompt:</p>
+<div class="prompt"><pre id="p-generate"></pre><button class="btn copy" type="button" data-copy="p-generate">Copy</button></div>
+
+<h3>Hands-on 4 · Ask the recipe graph <button class="go" data-go="query" type="button">Query KG →</button></h3>
+<ol>
+  <li>In <b>Query KG</b>, pick <code>q04</code> in the sidebar: recipes under 30 minutes. Predict the answer, then press <b>Run</b> (or Ctrl+Enter).</li>
+  <li>Pick <code>q09</code>: what can a vegetarian, gluten-free guest eat? Predict first, then run it.</li>
+  <li>Change one filter, for example <code>PT30M</code> to <code>PT45M</code> in <code>q04</code>, or another diet in <code>q09</code>, and run the query again. The old answer is dimmed until you do.</li>
+  <li>More: <code>q05</code> hidden dairy, <code>q07</code> recipes per cuisine, <code>q20</code> on a map. In the 1-day and two-part courses, work through <code>q01</code> to <code>q19</code>.</li>
+</ol>
+
+<h2>More exercises</h2>
+
+<h3>Put an answer on a map <span class="time">5 min</span> <button class="go" data-go="query" type="button">Query KG →</button></h3>
 <ol>
   <li>Open <code>q20</code> and run it: where do the ingredients grow? The lab draws a map when a query returns <code>?lat</code> and <code>?long</code> (or a WKT <code>POINT</code>).</li>
   <li>A numeric variable sets the size of each point, another one its label. Change the query to count recipes per country instead of foods.</li>
 </ol>
-<h3>3 · Write your own recipe <span class="time">15 min</span> <button class="go" data-go="create" type="button">Create KG →</button></h3>
+<h3>Add a recipe to the course graph <span class="time">15 min</span> <button class="go" data-go="create" type="button">Create KG →</button></h3>
 <ol>
-  <li>Switch to <b>Create KG</b> in the top bar. A starter recipe is there; the status line tells you whether it is valid, and the right pane draws the graph as you type. <b>By class</b> shows it as one table per class, <b>Triples</b> as a plain list.</li>
-  <li>Replace it with a recipe of your own. Reuse the <code>food:</code>, <code>cuisine:</code> and <code>course:</code> IRIs of the course; <b>Turtle example</b> in the sidebar brings the starter back.</li>
+  <li>In <b>Create KG</b>, press <b>Turtle example</b>: a recipe written with the IRIs of the course. The right pane draws the graph as you type. <b>By class</b> shows it as one table per class, <b>Triples</b> as a plain list.</li>
+  <li>Replace it with a recipe of your own. Reuse the <code>food:</code>, <code>cuisine:</code> and <code>course:</code> IRIs of the course; <b>Course recipe graph</b> shows them all.</li>
   <li class="adv">Open <b>Dataset card…</b> and say what your graph is: title, description, licence, creators. Add as many creators, organizations and example queries as you need; keywords are added with Enter. The right side shows the card as a reader will see it. <b>YAML</b> holds the same card as text, and the two stay in step. The engine checks the fields, and the card is stored in the <code>.rete</code> file.</li>
   <li>Set <b>Combine with</b> to <i>Recipes</i>. Your triples and the course graph become one <code>.rete</code> file, held in memory.</li>
   <li>Press <b>Query this graph</b> (it takes you to <b>Query KG</b>) and run <code>q01</code>, <code>q04</code> and <code>q09</code> again. Does your recipe show up where you expect it?</li>
   <li class="adv">Write a query of your own and press <b>+ Add as example</b>. It is listed under “Your examples” and written into the card of your graph.</li>
   <li class="adv">Back in <b>Create KG</b>, the download buttons save the graph as a <code>.rete</code> file, as Turtle or as JSON-LD. Send the <code>.rete</code> to your neighbour, who opens it in Query KG with <b>Open file…</b> and reads its <b>card</b>. Every graph in the Query KG sidebar has the same three downloads.</li>
 </ol>
-<h3>4 · Validate a graph <span class="time">10 min</span> <button class="go" data-go="validate" type="button">Validate KG →</button></h3>
+<h3>Validate the broken files <span class="time">10 min</span> <button class="go" data-go="validate" type="button">Validate KG →</button></h3>
 <ol>
-  <li>Switch to <b>Validate KG</b>. The SHACL shapes of the course are in the editor. Press <b>Validate</b>: the recipe graph conforms to them.</li>
+  <li>Switch to <b>Validate KG</b>. The SHACL shapes of the course are in the editor (<b>Course shapes</b> brings them back). Choose <i>Recipes</i> under <b>Graph to validate</b> and press <b>Validate</b>: the recipe graph conforms to them.</li>
   <li>Open <b>Broken data to try</b>, pick <code>b01</code> and press <b>Validate</b>. The shape it breaks is highlighted in the editor, with the cursor on it. Which node breaks it, and what does the message ask for? Try <code>b08</code> and <code>b11</code>; click a row of the report to jump to its shape.</li>
   <li>Change a shape, for example raise <code>sh:minCount</code> of the ingredients to 3, choose <i>Recipes</i> under <b>Graph to validate</b> and validate again.</li>
-  <li>Choose the graph you created under <b>Graph to validate</b> and validate it. Does your recipe conform? Repair it in Create KG until it does.</li>
 </ol>
-<div class="note">This page validates SHACL Core with the rete engine. rete 0.7.8 does not report <code>sh:not</code> applied to the values of a path, which the diet rules of the course shapes use: a vegan recipe with butter (<code>b05</code>) passes here. That file is left out of the list; use the validator of the H2 worksheet for those rules.</div>
+<div class="note">This page validates SHACL Core with the rete engine. rete 0.7.8 does not report <code>sh:not</code> applied to the values of a path, which the diet rules of the course shapes use: a vegan recipe with butter (<code>b05</code>) passes here. That file is left out of the list; validate it with pySHACL or the <a href="https://shacl-playground.zazuko.com" target="_blank" rel="noopener">Zazuko SHACL Playground</a> to see those rules fire.</div>
 
 <div class="adv">
-<h3>5 · Open a graph from the web <span class="time">5 min</span> <button class="go" data-go="query" type="button">Query KG →</button></h3>
+<h3>Open a graph from the web <span class="time">5 min</span> <button class="go" data-go="query" type="button">Query KG →</button></h3>
 <ol>
   <li>In <b>Query KG</b>, paste <code>https://caviri.github.io/rete/docs/plaza/data/linked-jazz.rete</code> under <b>Add a graph</b> and press <b>Open</b>.</li>
   <li>You know nothing about this graph. Find its predicates first:
@@ -540,7 +576,7 @@ a.iri:hover { text-decoration: underline; }
 node src/rete/check-lab.mjs   # drive the page in a browser                  (or: just check-rete)</code></pre>
 <ul>
   <li><code>build-rete.sh</code> concatenates the ontology, the SKOS value lists and the instance data from <code>src/data/</code> and runs <code>rete build</code>. It uses the rete command-line tool at the version pinned in the script and downloads the release binary, checked against its SHA-256 sum, when that version is not installed.</li>
-  <li><code>build-lab.mjs</code> inlines the engine (<code>rete-graph</code> from npm, same version), the <code>.rete</code> file, the worksheet queries, the course shapes, the broken files of the H2 worksheet and a world outline into the template <code>src/rete/lab.html</code> and writes <code>docs/index.html</code>, this page.</li>
+  <li><code>build-lab.mjs</code> inlines the engine (<code>rete-graph</code> from npm, same version), the <code>.rete</code> file, the course queries, the course shapes, the broken files in <code>src/hands-on/h2-validate/buggy/</code>, the starters and prompts of the hands-on and a world outline into the template <code>src/rete/lab.html</code> and writes <code>docs/index.html</code>, this page.</li>
   <li>The file format is not stable before rete 1.0: the command-line tool and the engine in the page must be the same version. Rebuild after changing the data, the queries or either version.</li>
 </ul>
 </div>
@@ -549,11 +585,13 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
 <p>
   This page, its build and check scripts and the map query <code>q20</code> were written with an AI coding assistant:
   <b>Claude Fable 5.2</b> (<code>claude-fable-5-2</code>, Anthropic) running in Claude Code, directed by a course maintainer.
+  The hands-on section of this guide, the Hands-on 1 and 2 starters and the saving of the Create KG text were added later with
+  <b>Claude Opus 5.5</b> (<code>claude-opus-5-5</code>, Anthropic), also in Claude Code.
 </p>
 <ul>
   <li><b>Strategy.</b> Two sub-agents worked in parallel before any code was written: one read the rete repository (file format, command-line tool, JavaScript API, hosting rules), the other mapped this repository (site, hands-on files, tests, build). The main agent then wrote the code and the text from their reports.</li>
-  <li><b>Checks.</b> The claims above were tested, not assumed: the Python test suite, the JavaScript cross-check, and <code>check-lab.mjs</code>, which runs every worksheet query in the built page and compares the row counts with the course snapshots, and validates the broken files of the H2 worksheet against their expected results. The screenshots in the repository (<code>docs/img/</code>) are written by that script.</li>
-  <li><b>Human part.</b> The requirements, the layout of the page and the choice to keep the map coordinates in the course data came from the maintainer. The course data, ontology and worksheet queries <code>q01</code> to <code>q19</code> are not AI-generated by this change.</li>
+  <li><b>Checks.</b> The claims above were tested, not assumed: the Python test suite, the JavaScript cross-check, and <code>check-lab.mjs</code>, which runs every course query in the built page and compares the row counts with the course snapshots, and validates the broken files against their expected results. The screenshots in the repository (<code>docs/img/</code>) are written by that script.</li>
+  <li><b>Human part.</b> The requirements, the layout of the page and the choice to keep the map coordinates in the course data came from the maintainer. The course data, ontology and course queries <code>q01</code> to <code>q19</code> are not AI-generated by this change.</li>
   <li><b>Not AI.</b> Nothing in this page calls a language model. Queries run in the rete engine inside the page.</li>
 </ul>
 
@@ -886,7 +924,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     list.replaceChildren(...state.datasets.map((ds) =>
       el("li", { class: ds.id === state.active ? "on" : "" },
         el("button", { class: "pick", title: ds.url || ds.origin, "aria-pressed": String(ds.id === state.active), onclick: () => { state.active = ds.id; renderDatasets(); if (!(state.mode in MODES)) setMode("query"); outdated("query"); syncHash(); } },
-          el("b", {}, ds.name), el("small", {}, `${fmtInt(ds.quads)} triples · ${fmtSize(ds.bytes.length)} · ${ds.origin}`)),
+          el("b", {}, ds.name), el("small", {}, `${fmtInt(ds.quads)} ${ds.quads === 1 ? "triple" : "triples"} · ${fmtSize(ds.bytes.length)} · ${ds.origin}`)),
         ds.id === "builtin" ? el("span") : el("button", { class: "icon adv", title: "Remove from memory", "aria-label": `Remove ${ds.name}`, onclick: () => removeDataset(ds.id) }, "✕"),
         el("div", { class: "dl adv" }, "⬇", [["rete", ".rete"], ["ttl", "Turtle"], ["jsonld", "JSON-LD"]].map(([as, label]) =>
           el("button", { "data-as": as, title: `Download ${ds.name} as ${label}`, onclick: () => download(ds, as) }, label)),
@@ -1102,8 +1140,11 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     return tag ? text.replace(/(^|\s)_:([A-Za-z0-9]+)/gm, `$1_:${tag}$2`) : text;
   }
   let buildNo = 0;
+  // The Create KG text is kept in this browser, so hands-on 3 can start from the model of hands-on 2 after a reload.
+  const DATA_KEY = "rete-lab-data";
   async function buildData() {
     const text = $("d").value, mine = ++buildNo;
+    try { localStorage.setItem(DATA_KEY, text); } catch { /* storage blocked or full: the editor still works */ }
     if (!text.trim()) {
       setStatus("d-status", "", "empty", "Write Turtle or JSON-LD: it is parsed as you type.");
       if (state.scratch) removeDataset("scratch");
@@ -1124,8 +1165,9 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
       if (mine !== buildNo) return; // a newer edit is already being built
       const ds = await addDataset(`${state.card.title || "My graph"}${base ? ` + ${base.name}` : ""}`, "built here", bytes, { id: "scratch" });
       state.scratch = ds;
-      state.own = { kind: "select", vars: triples.vars, px: {}, rows: triples.rows.map((r) => Object.fromEntries(triples.vars.map((v) => [v, parseTerm(r[v])]))) };
-      setStatus("d-status", "ok", `✓ valid ${label}`, `${fmtInt(own)} triples${base ? ` + ${fmtInt(base.quads)} from ${base.name} = ${fmtInt(ds.quads)}` : ""} · .rete ${fmtSize(bytes.length)}, in memory`);
+      const px = fmt === "ttl" ? Object.fromEntries([...text.matchAll(/^\s*@?prefix\s+([\w-]*):\s*<([^>]*)>/gim)].map((m) => [m[1], m[2]])) : {};
+      state.own = { kind: "select", vars: triples.vars, px, rows: triples.rows.map((r) => Object.fromEntries(triples.vars.map((v) => [v, parseTerm(r[v])]))) };
+      setStatus("d-status", "ok", `✓ valid ${label}`, `${fmtInt(own)} ${own === 1 ? "triple" : "triples"}${base ? ` + ${fmtInt(base.quads)} from ${base.name} = ${fmtInt(ds.quads)}` : ""} · .rete ${fmtSize(bytes.length)}, in memory`);
       mineInfo();
       if (state.active === "scratch") outdated("query");
       if ($("v-target").value === "scratch") outdated("validate");
@@ -1560,7 +1602,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   function mineInfo() {
     const ds = state.scratch && state.datasets.includes(state.scratch) ? state.scratch : null;
     $("my-name").textContent = ds ? ds.name : state.card.title || "My graph";
-    $("my-meta").textContent = ds ? `${fmtInt(ds.quads)} triples · ${fmtSize(ds.bytes.length)} · in memory` : "Not built yet.";
+    $("my-meta").textContent = ds ? `${fmtInt(ds.quads)} ${ds.quads === 1 ? "triple" : "triples"} · ${fmtSize(ds.bytes.length)} · in memory` : "Not built yet.";
     const filled = Object.keys(state.card).length, ex = state.userExamples.length;
     $("card-meta").textContent = filled || ex
       ? `${filled} of ${CARD_FIELDS.length} fields filled${ex ? ` · ${ex} example ${ex === 1 ? "query" : "queries"}` : ""}`
@@ -1584,7 +1626,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
         el("button", { class: "rm", title: "Remove this example", "aria-label": `Remove ${ex.title}`, onclick: () => dropExample(ex.id) }, "✕"))),
       ...(fromCard.length ? [el("li", { class: "sub" }, `From the card of ${ds.name}`)] : []),
       ...fromCard.map((ex) => el("li", {}, item(ex))),
-      ...(state.userExamples.length || fromCard.length ? [el("li", { class: "sub" }, "Course worksheet")] : []),
+      ...(state.userExamples.length || fromCard.length ? [el("li", { class: "sub" }, "Course queries")] : []),
       ...LAB.examples.map((ex) => el("li", {}, item(ex, ex.id))));
   }
 
@@ -1757,6 +1799,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   let allOptions = false;
   try { allOptions = localStorage.getItem(OPTS_KEY) === "1"; } catch { /* storage blocked */ }
   setAllOptions(allOptions);
+  try { $("d").value = localStorage.getItem(DATA_KEY) ?? ""; } catch { /* storage blocked */ }
   $("all-opts").onchange = (e) => { setAllOptions(e.target.checked); syncScroll(); };
   renderExamples();
   $("q").addEventListener("input", () => { state.example = null; for (const b of $("examples").querySelectorAll("button.on")) b.classList.remove("on"); });
@@ -1842,13 +1885,39 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   $("combine").onchange = buildData;
   $("prefixes").onclick = () => { $("q").value = `${prefixBlock}\n\n${$("q").value}`; outdated("query"); syncHash(); };
   const loadData = (text) => { $("d").value = text; $("fmt").value = "auto"; $("d").scrollTop = 0; buildData(); };
-  $("d-example").onclick = () => loadData(LAB.starterJsonld);
-  $("d-example-ttl").onclick = () => loadData(LAB.starterTurtle);
+  let confirmed = null;
+  function ask(title, text, ok, then) {
+    $("confirm-h").textContent = title; $("confirm-p").textContent = text; $("confirm-ok").textContent = ok;
+    confirmed = then;
+    $("confirm-dlg").showModal();
+  }
+  $("confirm-ok").onclick = () => { $("confirm-dlg").close(); const then = confirmed; confirmed = null; then?.(); };
+  // A starter replaces an empty editor or another starter at once; text someone wrote is replaced only after asking.
+  const STARTERS = [LAB.handsOn1, LAB.handsOn2, LAB.starterTurtle, LAB.starterJsonld, LAB.courseTurtle];
+  function startFrom(text, before) {
+    const go = () => { before?.(); loadData(text); };
+    const cur = $("d").value;
+    if (!cur.trim() || STARTERS.includes(cur)) go();
+    else ask("Replace your text?", "The text in the editor is replaced. Graphs already in memory are kept.", "Replace", go);
+  }
+  $("d-h1").onclick = () => startFrom(LAB.handsOn1, () => setView("graph"));
+  $("d-h2").onclick = () => startFrom(LAB.handsOn2, () => setView("graph"));
+  $("d-example").onclick = () => startFrom(LAB.starterJsonld);
+  $("d-example-ttl").onclick = () => startFrom(LAB.starterTurtle);
   // the drawing shows only the first triples of a graph this size: open it as one table per class
-  $("d-course").onclick = () => { setView("classes"); loadData(LAB.courseTurtle); };
+  $("d-course").onclick = () => startFrom(LAB.courseTurtle, () => setView("classes"));
   $("d-open").onclick = () => $("file").click();
-  $("d-new").onclick = () => { if ($("d").value.trim() || cardJson()) $("confirm-dlg").showModal(); else loadData(""); };
-  $("confirm-ok").onclick = () => { state.card = {}; $("confirm-dlg").close(); loadData(""); };
+  $("d-new").onclick = () => {
+    if (!$("d").value.trim() && !cardJson()) { loadData(""); return; }
+    ask("Start a new graph?", "The text in the editor and the dataset card are cleared. Graphs already in memory are kept.", "New empty graph", () => { state.card = {}; loadData(""); });
+  };
+  // Guide: the prompts of hands-on 3, each with a button that copies it
+  for (const [id, text] of [["p-own", LAB.promptOwnModel], ["p-fix", LAB.promptFix], ["p-generate", LAB.promptGenerate]]) $(id).textContent = text;
+  for (const b of document.querySelectorAll("[data-copy]")) b.onclick = async () => {
+    const pre = $(b.dataset.copy);
+    try { await navigator.clipboard.writeText(pre.textContent); b.textContent = "Copied"; } catch { getSelection().selectAllChildren(pre); b.textContent = "Press Ctrl+C"; }
+    setTimeout(() => { b.textContent = "Copy"; }, 1500);
+  };
   $("d-card").onclick = openCard;
   // YAML that parses updates the preview as it is typed; while it does not, the last good card stays
   $("card-yaml").addEventListener("input", () => {
@@ -1903,6 +1972,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
       setStatus("q-status", "err", "engine error", shortError(e));
       return;
     }
+    if ($("d").value.trim()) buildData(); // text kept from an earlier visit: My graph is there to validate and query
     const p = new URLSearchParams(location.hash.slice(1));
     const first = LAB.examples[0];
     $("q").value = p.get("q") ?? first.query;

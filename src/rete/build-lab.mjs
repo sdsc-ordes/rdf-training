@@ -1,5 +1,6 @@
 // Assemble docs/index.html: the template src/rete/lab.html with the rete engine, the recipe graph,
-// the course queries and a world outline inlined, so the page works from any host or from disk.
+// the course queries, the starters and prompts of the hands-on and a world outline inlined, so the page
+// works from any host or from disk.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { feature } from 'topojson-client'
@@ -85,12 +86,44 @@ const starterJsonld = `${JSON.stringify({
   ingredients: ['food:tomato', 'food:olive-oil', 'food:basil', 'food:salt'],
 }, null, 2)}\n`
 
+// The starters behind the Hands-on 1 and Hands-on 2 buttons of Create KG.
+const handsOn1 = `@prefix ex:     <http://example.org/> .
+@prefix schema: <https://schema.org/> .
+@prefix wd:     <${prefixes.wd}> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# Hands-on 1: write these sentences as triples.
+# 1. Robin is a data engineer who loves apples,
+#    especially Fuji.
+# 2. Fuji apples are grown in Spain and France,
+#    both countries in Europe.
+# 3. Robin teaches an RDF course in Zurich on
+#    12 March 2025.
+
+# Example: "Rösti comes from Switzerland."
+ex:rosti ex:comesFrom ex:switzerland .
+`
+const handsOn2 = read('src/hands-on/h1-model/starter.ttl')
+
+// The prompts of hands-on 3, shown in the Guide. The 1-day prompt lists the IRIs an LLM may use.
+const h2 = 'src/hands-on/h2-validate'
+const iris = (file, prefix, type) =>
+  [...read('src/data', file).matchAll(new RegExp(`^(${prefix}:[\\w-]+) +a ${type}[ ;]`, 'gm'))].map((m) => m[1]).join(', ')
+const promptGenerate = read(h2, 'prompt-generate.md')
+  .replace('{{cuisines}}', iris('ontology/enumerations.ttl', 'cuisine', 'skos:Concept'))
+  .replace('{{courses}}', iris('ontology/enumerations.ttl', 'course', 'skos:Concept'))
+  .replace('{{people}}', iris('instances.ttl', 'person', 'schema:Person'))
+  .replace('{{foods}}', iris('instances.ttl', 'food', 'rec:\\w+'))
+  .replace('{{recipes}}', iris('instances.ttl', 'recipe', 'schema:Recipe'))
+if (/\{\{\w+\}\}/.test(promptGenerate)) throw new Error(`${h2}/prompt-generate.md has a placeholder build-lab.mjs does not fill`)
+const promptOwnModel = read(h2, 'prompt-own-model.md')
+const promptFix = read(h2, 'prompt-fix.md')
+
 // Validate KG: the course shapes, a short shape to start from, and the files that are broken on purpose.
 // A file is left out when its expected result needs sh:not on the values of a path (the diet rules, sh:or
 // in expected.tsv), which rete 0.7.8 does not report.
 const noRegions = (text) => text.split('\n').filter((line) => !/^# #(end)?region/.test(line)).join('\n') // slide markers
 const shapes = noRegions(read('src/data/ontology/shapes.ttl'))
-const h2 = 'src/hands-on/h2-validate'
 const expected = read(h2, 'expected.tsv').trim().split('\n').slice(1).map((line) => line.split('\t'))
 const buggy = readdirSync(join(root, h2, 'buggy')).filter((f) => f.endsWith('.ttl')).sort().flatMap((file) => {
   const rows = expected.filter((row) => row[0] === file)
@@ -139,6 +172,11 @@ const data = {
   world,
   starterTurtle,
   starterJsonld,
+  handsOn1,
+  handsOn2,
+  promptOwnModel,
+  promptFix,
+  promptGenerate,
   kgName: 'Recipes',
   kg: readFileSync(join(root, 'docs/data/recipes.rete')).toString('base64'),
 }

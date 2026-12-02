@@ -43,7 +43,7 @@ const pill = (id) => page.locator(`#${id} .pill`).innerText()
 const notRun = (id) => page.waitForFunction((i) => document.querySelector(`#${i} .pill`).textContent === 'not run', id, { timeout: 10000 })
 const runQuery = async (kind = 'ok') => { await page.locator('#q-run').click(); await settled('q-status', kind) }
 const shown = (sel) => page.locator(sel).first().isVisible()
-const graphLoaded = () => page.waitForFunction(() => document.querySelectorAll('#datasets li').length === 1, null, { timeout: 10000 })
+const graphLoaded = () => page.waitForFunction(() => document.querySelectorAll('#datasets li').length >= 1, null, { timeout: 10000 })
 
 await page.goto(pathToFileURL(join(root, 'docs/index.html')).href)
 await graphLoaded()
@@ -134,7 +134,7 @@ check(await page.locator('#side-create').isVisible() && !(await page.locator('#e
 check((await page.locator('#out svg g.n').count()) > 5 && (await page.locator('#out svg line').count()) === 11, 'Create KG draws the graph: one link per triple')
 check((await page.locator('#d-ed pre .t-pn').count()) > 5, 'the Turtle is coloured too')
 await shot('lab-create')
-check(!(await shown('#d-card')) && !(await shown('#d-download')) && !(await shown('#d-example')) && !(await shown('#fmt')) && !(await shown('#my-name')) && await shown('#d-example-ttl') && await shown('#d-course') && await shown('#combine') && await shown('#d-query'), 'Create KG shows beginners the examples, Combine with and Query this graph, not the rarer tools')
+check(!(await shown('#d-card')) && !(await shown('#d-download')) && !(await shown('#d-example')) && !(await shown('#fmt')) && !(await shown('#my-name')) && await shown('#d-h1') && await shown('#d-h2') && await shown('#d-example-ttl') && await shown('#d-course') && await shown('#combine') && await shown('#d-query'), 'Create KG shows beginners the hands-on starters, the examples, Combine with and Query this graph, not the rarer tools')
 await page.locator('#all-opts').check()
 check(await shown('#d-card') && await shown('#d-download') && await shown('#fmt') && await shown('#csv'), 'All options shows the rest')
 await page.locator('#views [data-view=table]').click()
@@ -148,6 +148,20 @@ await page.locator('#views [data-view=graph]').click()
 await page.locator('#d').fill('@prefix ex: <http://example.org/> .\nex:a ex:b')
 await settled('d-status', 'err')
 check((await status('d-status')).includes('not valid Turtle'), 'broken Turtle is reported while typing')
+
+// the starters of hands-on 1 and 2; text someone wrote is replaced only after asking
+await page.locator('#d-h1').click()
+check(await page.locator('#confirm-dlg').isVisible() && (await page.locator('#confirm-h').innerText()) === 'Replace your text?', 'a starter asks before replacing text you wrote')
+await page.locator('#confirm-dlg button[value=cancel]').click()
+check((await page.locator('#d').inputValue()).endsWith('ex:a ex:b'), 'and Cancel keeps it')
+await page.locator('#d-h1').click()
+await page.locator('#confirm-ok').click()
+await settled('d-status', 'ok')
+check((await page.locator('#d').inputValue()).includes('Robin teaches an RDF course in Zurich') && (await status('d-status')).includes('1 triple ·') && (await page.locator('#out svg line').count()) === 1, 'Hands-on 1 opens the sentences and draws the one example triple', await status('d-status'))
+await shot('lab-hands-on-1')
+await page.locator('#d-h2').click()
+await page.waitForFunction(() => !document.querySelector('#d-status .txt').textContent.startsWith('1 triple '))
+check(!(await page.locator('#confirm-dlg').isVisible()) && (await page.locator('#d').inputValue()).includes('rdfs:Class') && (await status('d-status')).includes('valid Turtle'), 'Hands-on 2 replaces an unchanged starter at once with the starter model', await status('d-status'))
 
 await page.locator('#d-course').click()
 await page.waitForFunction(() => /^807 triples/.test(document.querySelector('#d-status .txt').textContent), null, { timeout: 15000 }).catch(() => {})
@@ -359,6 +373,27 @@ await page.locator('#s-run').click()
 await page.waitForFunction(() => /result|conforms/.test(document.querySelector('#s-status .pill').textContent))
 check((await page.locator('#s').inputValue()).includes('ex:RecipeShape') && (await page.locator('#out tbody tr').count()) > 0, 'a small example shape finds the missing fields of the broken file', await status('s-status'))
 
+// hands-on 3: data from an LLM below the model in Create KG, its shapes in Validate KG, checked on My graph
+await page.locator('#mode-create').click()
+await page.locator('#combine').selectOption('')
+await page.locator('#d-h2').click()
+const ownData = `${await page.locator('#d').inputValue()}
+@prefix ex: <http://example.org/> .
+ex:salad a schema:Recipe ; rec:hasIngredient ex:tomato .
+ex:tomato a rec:Food .
+`
+await page.locator('#d').fill(ownData)
+await page.waitForFunction(() => /^9 triples/.test(document.querySelector('#d-status .txt').textContent))
+await page.locator('#mode-validate').click()
+await page.locator('#s').fill(`@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+[] a sh:NodeShape ; sh:targetClass schema:Recipe ; sh:property [ sh:path schema:name ; sh:minCount 1 ] .
+`)
+await page.locator('#v-target').selectOption({ label: 'My graph' })
+await page.locator('#s-run').click()
+await page.waitForFunction(() => document.getElementById('on-label').textContent.includes('report on My graph'))
+check((await page.locator('#out tbody tr').count()) === 1 && (await page.locator('#out tbody').innerText()).includes('salad'), 'hands-on 3: shapes pasted into Validate KG check the data written in Create KG', await status('s-status'))
+
 // --- open a .rete by URL ----------------------------------------------------------
 await page.locator('#mode-query').click()
 await page.locator('#url').fill(reteUrl)
@@ -377,15 +412,20 @@ check(sides.every((s) => s.fits && s.x === 'hidden'), 'every sidebar fits its wi
 await page.goto('about:blank')
 await page.goto(`${pathToFileURL(join(root, 'docs/index.html')).href}#view=cards&q=${encodeURIComponent('ASK { ?s ?p ?o }')}`)
 await graphLoaded()
+await page.waitForFunction(() => [...document.getElementById('v-target').options].some((o) => o.textContent === 'My graph'))
+check((await page.locator('#d').inputValue()) === ownData, 'the Create KG text is kept after a reload, and My graph is built from it again')
 check((await page.locator('#q').inputValue()) === 'ASK { ?s ?p ?o }' && (await pill('q-status')) === 'not run', 'a link restores the query without running it')
 check(await page.locator('#all-opts').isChecked() && await shown('#share'), 'All options stays on after a reload')
 await runQuery()
 check((await page.locator('#out .bool').innerText()) === 'true', 'and Run answers it')
 
 await page.locator('#mode-guide').click()
-check(await page.locator('#guide').isVisible() && !(await page.locator('.side').isVisible()) && (await page.locator('#guide h3').count()) === 5 && (await page.locator('#guide #ai').count()) === 1, 'the Guide tab holds the five exercises and the AI disclosure, in the same file')
+const handsOn = await page.locator('#guide h3').allInnerTexts()
+check(await page.locator('#guide').isVisible() && !(await page.locator('.side').isVisible()) && [1, 2, 3, 4].every((n) => handsOn[n - 1].startsWith(`Hands-on ${n} ·`)) && handsOn.length === 8 && (await page.locator('#guide #ai').count()) === 1, 'the Guide tab holds the four hands-on, four more exercises and the AI disclosure, in the same file', JSON.stringify(handsOn))
+const prompts = await page.locator('#guide .prompt pre').allInnerTexts()
+check(prompts.length === 3 && prompts[0].includes('PASTE YOUR TEXT FROM CREATE KG HERE') && prompts[1].includes('PASTE THE ERRORS HERE') && prompts[2].includes('food:anchovy') && !prompts.some((p) => p.includes('{{')), 'the prompts of hands-on 3 are in the Guide, with the IRIs filled in', JSON.stringify(prompts.map((p) => p.slice(0, 40))))
 await shot('lab-guide')
-await page.locator('#guide [data-go=validate]').click()
+await page.locator('#guide [data-go=validate]').first().click()
 check(await page.locator('#s').isVisible(), 'an exercise leads to its tab')
 await page.goto('about:blank')
 await page.goto(`${pathToFileURL(join(root, 'docs/index.html')).href}#tab=guide`)
