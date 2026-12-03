@@ -23,8 +23,7 @@ recsh:RecipeShape a sh:NodeShape ;
     sh:property recsh:Recipe-name, recsh:Recipe-description, recsh:Recipe-author,
         recsh:Recipe-totalTime, recsh:Recipe-cuisine, recsh:Recipe-course, recsh:Recipe-diet,
         recsh:Recipe-hasIngredient, recsh:Recipe-recipeIngredient, recsh:Recipe-usage ;
-    sh:closed true ;
-    sh:ignoredProperties ( rdf:type ) .
+    sh:closed true .
 
 recsh:Recipe-totalTime a sh:PropertyShape ;
     sh:path schema:totalTime ;
@@ -34,6 +33,9 @@ recsh:Recipe-totalTime a sh:PropertyShape ;
     sh:message "Use exactly one totalTime of type xsd:dayTimeDuration, e.g. \"PT30M\"^^xsd:dayTimeDuration."@en,
         "Genau eine totalTime vom Typ xsd:dayTimeDuration, z. B. \"PT30M\"^^xsd:dayTimeDuration."@de .
 # #endregion recipeShapes
+
+# Kept apart from the shape above so the slide that shows it stays short: a closed shape must still allow rdf:type.
+recsh:RecipeShape sh:ignoredProperties ( rdf:type ) .
 
 recsh:Recipe-name a sh:PropertyShape ;
     sh:path schema:name ;
