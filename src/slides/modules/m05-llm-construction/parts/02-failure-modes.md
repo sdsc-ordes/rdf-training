@@ -23,8 +23,11 @@ minutes: 2
   </div>
 </div>
 
+<div class="sdsc-takeaway"><b>LLMs can't think.</b> Vegan is stricter than vegetarian, so vegetarians can eat vegan recipes too. In <code>b11</code>, an LLM's first attempt, the gazpacho is tagged <code>schema:VeganDiet</code> without <code>schema:VegetarianDiet</code>, and a query for the vegetarian tag misses it. <code>q09</code> works the diet out from the ingredients.</div>
+
 <p class="fine">Sources: schema.org</p>
 
 <!--
 Never trust Wikidata IDs an LLM writes from memory: look them up.
+The vegan example is b11 under Broken data to try in the RETE lab (Validate KG). No course shape asks for the vegetarian tag, so validation does not report it.
 -->
