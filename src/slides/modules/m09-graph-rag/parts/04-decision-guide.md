@@ -8,7 +8,6 @@ minutes: 2
 - Joins, counts, hard constraints over data you curate → **KG + SPARQL or MCP tools**
 - Themes across a big pile of text → **LLM-built graph** (GraphRAG, LightRAG)
 - Answers you must audit → **KG with provenance**
-- In practice: a **hybrid**
 
 <p class="fine">Sources: Han et al. 2025</p>
 
