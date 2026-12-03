@@ -40,7 +40,7 @@ minutes: 2
   <div class="sdsc-feature">
     <h3>A · LLM-built graph</h3>
     <p><b>Built by</b> an LLM, from your documents</p>
-    <p><b>Facts found by</b> graph neighbourhoods and community summaries</p>
+    <p><b>Facts found by</b> a clustering algorithm, then an LLM report on each community</p>
     <p class="eg">Microsoft GraphRAG, LightRAG</p>
   </div>
   <div class="sdsc-feature">

@@ -109,10 +109,6 @@ url = "https://doi.org/10.1145/3605764.3623985"
 text = "Z. Guo et al. LightRAG: simple and fast retrieval-augmented generation. arXiv:2410.05779, 2024."
 url = "https://arxiv.org/abs/2410.05779"
 
-["Gutiérrez et al. 2025"]
-text = "B. J. Gutiérrez et al. From RAG to memory: non-parametric continual learning for large language models (HippoRAG 2). arXiv:2502.14802, 2025."
-url = "https://arxiv.org/abs/2502.14802"
-
 ["Han et al. 2025"]
 text = "H. Han et al. RAG vs. GraphRAG: a systematic evaluation and key insights. arXiv:2502.11371, 2025."
 url = "https://arxiv.org/abs/2502.11371"
@@ -208,6 +204,10 @@ url = "https://backend.henrystewartconferences.com/session/events-semantic-data-
 ["metaphactory"]
 text = "metaphacts. metaphactory: visual modelling that produces OWL and SHACL."
 url = "https://metaphactory.com/metaphactory"
+
+["Microsoft GraphRAG docs"]
+text = "Microsoft. GraphRAG documentation: Global Search."
+url = "https://microsoft.github.io/graphrag/query/global_search/"
 
 ["Mihindukulasooriya et al. 2023"]
 text = "N. Mihindukulasooriya et al. Text2KGBench: a benchmark for ontology-driven knowledge graph generation from text. ISWC 2023."
@@ -360,6 +360,10 @@ url = "https://docs.topquadrant.com/9.2/user_guide/guidance_specific_to_asset_co
 ["Touré et al. 2023"]
 text = "V. Touré et al. FAIRification of health-related data using semantic web technologies in the Swiss Personalized Health Network. Scientific Data 10, 2023."
 url = "https://doi.org/10.1038/s41597-023-02028-y"
+
+["Traag et al. 2019"]
+text = "V. A. Traag, L. Waltman, N. J. van Eck. From Louvain to Leiden: guaranteeing well-connected communities. Scientific Reports 9, 5233, 2019."
+url = "https://doi.org/10.1038/s41598-019-41695-z"
 
 ["Tudorache et al. 2013"]
 text = "T. Tudorache, C. Nyulas, N. F. Noy, M. A. Musen. WebProtégé: a collaborative ontology editor and knowledge acquisition tool for the Web. Semantic Web 4(1), 2013."

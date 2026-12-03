@@ -2,7 +2,7 @@
 class: references
 ---
 
-# References (1/4)
+# References (1/5)
 
 <ul class="refs">
   <li><b>Anthropic 2024</b> · Anthropic. Introducing the Model Context Protocol. 25 November 2024. <a href="https://www.anthropic.com/news/model-context-protocol">www.anthropic.com/news/model-context-protocol</a></li>
@@ -13,10 +13,10 @@ class: references
   <li><b>GraphDB</b> · Graphwise. GraphDB documentation: commercial product with a free edition. <a href="https://graphdb.ontotext.com/documentation/">graphdb.ontotext.com/documentation/</a></li>
   <li><b>Green 2013</b> · K. C. Green. On Fire. Gunshow #648, January 2013. The comic behind the &#x27;this is fine&#x27; meme. <a href="https://gunshowcomic.com/648">gunshowcomic.com/648</a></li>
   <li><b>Guo et al. 2024</b> · Z. Guo et al. LightRAG: simple and fast retrieval-augmented generation. arXiv:2410.05779, 2024. <a href="https://arxiv.org/abs/2410.05779">arxiv.org/abs/2410.05779</a></li>
-  <li><b>Gutiérrez et al. 2025</b> · B. J. Gutiérrez et al. From RAG to memory: non-parametric continual learning for large language models (HippoRAG 2). arXiv:2502.14802, 2025. <a href="https://arxiv.org/abs/2502.14802">arxiv.org/abs/2502.14802</a></li>
   <li><b>Han et al. 2025</b> · H. Han et al. RAG vs. GraphRAG: a systematic evaluation and key insights. arXiv:2502.11371, 2025. <a href="https://arxiv.org/abs/2502.11371">arxiv.org/abs/2502.11371</a></li>
   <li><b>Hogan et al. 2021</b> · A. Hogan et al. Knowledge graphs. ACM Computing Surveys 54(4), 2021. <a href="https://doi.org/10.1145/3447772">doi.org/10.1145/3447772</a></li>
   <li><b>ISO GQL 2024</b> · ISO/IEC 39075:2024. Information technology: database languages: GQL. <a href="https://www.iso.org/standard/76120.html">www.iso.org/standard/76120.html</a></li>
+  <li><b>JanusGraph licence</b> · JanusGraph. Apache Software License 2.0. <a href="https://github.com/JanusGraph/janusgraph/blob/HEAD/LICENSE.txt">github.com/JanusGraph/janusgraph/blob/HEAD/LICENSE.txt</a></li>
 </ul>
 
 <!--
@@ -27,14 +27,14 @@ Generated from src/slides/references.toml: just refs
 class: references
 ---
 
-# References (2/4)
+# References (2/5)
 
 <ul class="refs">
-  <li><b>JanusGraph licence</b> · JanusGraph. Apache Software License 2.0. <a href="https://github.com/JanusGraph/janusgraph/blob/HEAD/LICENSE.txt">github.com/JanusGraph/janusgraph/blob/HEAD/LICENSE.txt</a></li>
   <li><b>Jena licence</b> · Apache Software Foundation. Apache Jena, Apache License 2.0. <a href="https://github.com/apache/jena/blob/HEAD/LICENSE">github.com/apache/jena/blob/HEAD/LICENSE</a></li>
   <li><b>LINDAS</b> · Swiss Federal Archives. LINDAS: Linked Data Service of the Swiss federal administration. <a href="https://lindas.admin.ch/">lindas.admin.ch/</a></li>
   <li><b>Lippolis et al. 2025</b> · A. S. Lippolis et al. Ontology generation using large language models. ESWC 2025. arXiv:2503.05388. <a href="https://arxiv.org/abs/2503.05388">arxiv.org/abs/2503.05388</a></li>
   <li><b>Memgraph licence</b> · Memgraph. Source code under the Business Source License 1.1 and the Memgraph Enterprise License. <a href="https://github.com/memgraph/memgraph">github.com/memgraph/memgraph</a></li>
+  <li><b>Microsoft GraphRAG docs</b> · Microsoft. GraphRAG documentation: Global Search. <a href="https://microsoft.github.io/graphrag/query/global_search/">microsoft.github.io/graphrag/query/global_search/</a></li>
   <li><b>NASA 1999</b> · NASA. Mars Climate Orbiter failure board releases report, numerous NASA actions underway in response. Press release 99-134, 10 November 1999. <a href="https://nssdc.gsfc.nasa.gov/planetary/text/mco_pr_19991110.txt">nssdc.gsfc.nasa.gov/planetary/text/mco_pr_19991110.txt</a></li>
   <li><b>Neo4j Cypher 25</b> · Neo4j. Cypher Manual 25: GQL conformance. <a href="https://neo4j.com/docs/cypher-manual/25/appendix/gql-conformance/">neo4j.com/docs/cypher-manual/25/appendix/gql-conformance/</a></li>
   <li><b>Neo4j GDS</b> · Neo4j. Graph Data Science Library manual. <a href="https://neo4j.com/docs/graph-data-science/current/">neo4j.com/docs/graph-data-science/current/</a></li>
@@ -48,7 +48,7 @@ class: references
 class: references
 ---
 
-# References (3/4)
+# References (3/5)
 
 <ul class="refs">
   <li><b>Pan et al. 2024</b> · S. Pan et al. Unifying large language models and knowledge graphs: a roadmap. IEEE TKDE 36(7), 2024. <a href="https://arxiv.org/abs/2306.08302">arxiv.org/abs/2306.08302</a></li>
@@ -61,17 +61,18 @@ class: references
   <li><b>schema.org Recipe</b> · schema.org. Recipe type. <a href="https://schema.org/Recipe">schema.org/Recipe</a></li>
   <li><b>Sequeda et al. 2023</b> · J. Sequeda, D. Allemang, B. Jacob. A benchmark to understand the role of knowledge graphs on large language model&#x27;s accuracy for question answering on enterprise SQL databases. arXiv:2311.07509, 2023. <a href="https://arxiv.org/abs/2311.07509">arxiv.org/abs/2311.07509</a></li>
   <li><b>Touré et al. 2023</b> · V. Touré et al. FAIRification of health-related data using semantic web technologies in the Swiss Personalized Health Network. Scientific Data 10, 2023. <a href="https://doi.org/10.1038/s41597-023-02028-y">doi.org/10.1038/s41597-023-02028-y</a></li>
+  <li><b>Traag et al. 2019</b> · V. A. Traag, L. Waltman, N. J. van Eck. From Louvain to Leiden: guaranteeing well-connected communities. Scientific Reports 9, 5233, 2019. <a href="https://doi.org/10.1038/s41598-019-41695-z">doi.org/10.1038/s41598-019-41695-z</a></li>
   <li><b>Virtuoso licence</b> · OpenLink Software. Virtuoso Open-Source Edition, GNU GPL version 2. <a href="https://github.com/openlink/virtuoso-opensource/blob/HEAD/LICENSE">github.com/openlink/virtuoso-opensource/blob/HEAD/LICENSE</a></li>
-  <li><b>Vrandečić &amp; Krötzsch 2014</b> · D. Vrandečić, M. Krötzsch. Wikidata: a free collaborative knowledgebase. Communications of the ACM 57(10), 2014. <a href="https://doi.org/10.1145/2629489">doi.org/10.1145/2629489</a></li>
 </ul>
 
 ---
 class: references
 ---
 
-# References (4/4)
+# References (4/5)
 
 <ul class="refs">
+  <li><b>Vrandečić &amp; Krötzsch 2014</b> · D. Vrandečić, M. Krötzsch. Wikidata: a free collaborative knowledgebase. Communications of the ACM 57(10), 2014. <a href="https://doi.org/10.1145/2629489">doi.org/10.1145/2629489</a></li>
   <li><b>W3C JSON-LD 1.1</b> · JSON-LD 1.1, and JSON-LD 1.1 Processing Algorithms and API. W3C Recommendations, 2020. <a href="https://www.w3.org/TR/json-ld11/">www.w3.org/TR/json-ld11/</a></li>
   <li><b>W3C OWL 2 Overview</b> · OWL 2 Web Ontology Language document overview (second edition). W3C Recommendation, 2012. <a href="https://www.w3.org/TR/owl2-overview/">www.w3.org/TR/owl2-overview/</a></li>
   <li><b>W3C RDF 1.1 Concepts</b> · RDF 1.1 Concepts and Abstract Syntax. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf11-concepts/">www.w3.org/TR/rdf11-concepts/</a></li>
@@ -83,5 +84,14 @@ class: references
   <li><b>W3C SKOS</b> · SKOS Simple Knowledge Organization System Reference. W3C Recommendation, 2009. <a href="https://www.w3.org/TR/skos-reference/">www.w3.org/TR/skos-reference/</a></li>
   <li><b>W3C SPARQL 1.1</b> · SPARQL 1.1 Query Language, Federated Query and Protocol. W3C Recommendations, 2013. <a href="https://www.w3.org/TR/sparql11-overview/">www.w3.org/TR/sparql11-overview/</a></li>
   <li><b>W3C SPARQL 1.2</b> · SPARQL 1.2 Query Language. W3C Working Draft, 1 November 2026. <a href="https://www.w3.org/TR/sparql12-query/">www.w3.org/TR/sparql12-query/</a></li>
+</ul>
+
+---
+class: references
+---
+
+# References (5/5)
+
+<ul class="refs">
   <li><b>W3C TR</b> · W3C. Standards and drafts: status and history of RDF, RDFS, OWL, SKOS, SPARQL, JSON-LD and SHACL. <a href="https://www.w3.org/TR/">www.w3.org/TR/</a></li>
 </ul>

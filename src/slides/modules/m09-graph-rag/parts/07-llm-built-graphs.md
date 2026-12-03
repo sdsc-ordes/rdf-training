@@ -4,51 +4,23 @@ minutes: 3
 
 # A · LLM-built graph
 
-```mermaid {scale: 0.6}
-graph TB
-  subgraph before [Before any question]
-    direction LR
-    T[Text chunks]:::plain --> X[LLM extracts<br/>entities, relations]:::llmBlackBox
-    X --> G[(Graph)]:::graphStep
-    G --> C[Communities of<br/>related entities]:::graphStep
-    C --> S[LLM summarises<br/>each community]:::llmBlackBox
-  end
-  subgraph each [For each question]
-    direction LR
-    Q[Question]:::plain -- local --> V[Vector search:<br/>nearest entities]:::vecBlackBox
-    V --> N[Graph adds<br/>their neighbours]:::graphStep
-    N --> A[LLM answers]:::llmStep
-    Q -- global --> W[LLM reads the<br/>community summaries]:::llmStep
-    W --> A
-  end
-  before --> each
-  %% step colours mirror .fn-graph, .fn-vec, .fn-llm and .fn.bb in styles/index.css
-  classDef plain fill:#FFFFFF,stroke:#848484,color:#26235C
-  classDef graphStep fill:#E7E8F5,stroke:#4A5598,color:#26235C
-  classDef vecStep fill:#FBEFD9,stroke:#94560A,color:#26235C
-  classDef llmStep fill:#E8F3DC,stroke:#2F6B2A,color:#26235C
-  classDef vecBlackBox fill:#FBEFD9,stroke:#C62828,stroke-width:2px,stroke-dasharray:5 3,color:#26235C
-  classDef llmBlackBox fill:#E8F3DC,stroke:#C62828,stroke-width:2px,stroke-dasharray:5 3,color:#26235C
-```
+A clustering algorithm groups the LLM-built graph into communities of related entities, and an LLM writes a report on each. Global search answers a question from those reports.
 
-<div class="legend">
-  <span class="lg lg-step-graph">graph step</span>
-  <span class="lg lg-step-vec">vector step</span>
-  <span class="lg lg-step-llm">LLM step</span>
-  <span class="lg lg-bb">black box: output varies or cannot be traced</span>
-</div>
+<img class="block mx-auto mt-2 w-[94%]" src="/img/graphrag-global-search.png" alt="Microsoft GraphRAG global search: the user query and conversation history go with shuffled batches of community reports to the LLM, which returns one rated intermediate response per batch; after ranking and filtering, the aggregated intermediate responses give the final response." />
 
-- Answers "what are the main themes?" over a large pile of text
-- Costs many LLM calls to build, and again when the text changes
-
-<p class="fine">Sources: Edge et al. 2024 · Guo et al. 2024 · Gutiérrez et al. 2025</p>
+<p class="fine">Sources: Microsoft GraphRAG docs · Edge et al. 2024 · Traag et al. 2019</p>
 
 <!--
-The LLM builds the graph, so the graph is only as good as the extraction: no shapes, no shared IRIs by default.
-Both LLM steps in the top row are black boxes: another run, or another model, gives a different graph and different summaries.
-Local search starts from the entities whose description vectors are nearest the question's vector (the descriptions are embedded once, when indexing), then adds their relations, neighbours and source text.
-Global search runs over the community summaries without vectors: the LLM answers from each summary, then combines the partial answers.
-GraphRAG: arXiv 2404.16130. LightRAG: arXiv 2410.05779 (dual-level retrieval, incremental updates).
-Examples: Microsoft GraphRAG; LightRAG and HippoRAG 2 are lighter variants.
-HippoRAG: arXiv 2405.14831, HippoRAG 2: arXiv 2502.14802 (personalised PageRank over the graph).
+The diagram is copied unchanged from the GraphRAG documentation (Global Search page); the repository is MIT-licensed.
+Before any question: an LLM extracts entities and relations from text chunks, a clustering algorithm (Leiden) groups the graph into communities at several levels of detail, and an LLM writes a report on each community.
+A community is a group of entities with many relations among them and few to the rest of the graph.
+Reading the diagram: the community reports are shuffled and split into batches. Map: for each batch, the LLM writes an intermediate response, a list of points, each rated for importance (RIR = rated intermediate responses). Reduce: the top-rated points from all batches are ranked, filtered and aggregated, and the LLM writes the final response from them. ".1" and ".2" are only junction points.
+Recipe example: "What dietary problems come up in this cookbook?" One community holds Parmesan, calf rennet and vegetarian; another anchovy, Worcestershire sauce and Caesar dressing. Their reports give the two top points: animal rennet in hard cheeses, fish hidden in sauces. No single passage says this.
+Good for "what are the main themes?" over a large pile of text. Costs many LLM calls to build, again when the text changes, and one call per batch of reports for every question.
+Which community level the reports come from matters: lower levels give more detailed answers and cost more LLM calls.
+For a question about one entity (local search), GraphRAG first finds the nearest entities by vector search and adds their communities, neighbours and source text.
+The LLM builds the graph, so the graph is only as good as the extraction: no shapes, no shared IRIs. "Parmigiano-Reggiano" in one passage and "Parmesan" in another become two entities. Extraction and reports are black boxes: another run, or another model, gives a different graph and different reports.
+Variants: LightRAG (arXiv 2410.05779) matches keywords against entity and relation vectors instead of communities, and adds new text without a rebuild.
+HippoRAG 2 (arXiv 2502.14802) walks the graph with personalised PageRank from the entities that match the question.
+GraphRAG: arXiv 2404.16130. Leiden: Traag et al. 2019. Global search: microsoft.github.io/graphrag/query/global_search/
 -->

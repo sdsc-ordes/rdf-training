@@ -55,7 +55,6 @@ class: references
   <li><b>Green 2013</b> · K. C. Green. On Fire. Gunshow #648, January 2013. The comic behind the &#x27;this is fine&#x27; meme. <a href="https://gunshowcomic.com/648">gunshowcomic.com/648</a></li>
   <li><b>Greshake et al. 2023</b> · K. Greshake et al. Not what you&#x27;ve signed up for: compromising real-world LLM-integrated applications with indirect prompt injection. AISec 2023. <a href="https://doi.org/10.1145/3605764.3623985">doi.org/10.1145/3605764.3623985</a></li>
   <li><b>Guo et al. 2024</b> · Z. Guo et al. LightRAG: simple and fast retrieval-augmented generation. arXiv:2410.05779, 2024. <a href="https://arxiv.org/abs/2410.05779">arxiv.org/abs/2410.05779</a></li>
-  <li><b>Gutiérrez et al. 2025</b> · B. J. Gutiérrez et al. From RAG to memory: non-parametric continual learning for large language models (HippoRAG 2). arXiv:2502.14802, 2025. <a href="https://arxiv.org/abs/2502.14802">arxiv.org/abs/2502.14802</a></li>
   <li><b>Han et al. 2025</b> · H. Han et al. RAG vs. GraphRAG: a systematic evaluation and key insights. arXiv:2502.11371, 2025. <a href="https://arxiv.org/abs/2502.11371">arxiv.org/abs/2502.11371</a></li>
   <li><b>Heyvaert et al. 2018</b> · P. Heyvaert et al. Declarative rules for Linked Data generation at your fingertips! (YARRRML). ESWC 2018 Satellite Events. <a href="https://doi.org/10.1007/978-3-319-98192-5_40">doi.org/10.1007/978-3-319-98192-5_40</a></li>
   <li><b>Hogan et al. 2014</b> · A. Hogan et al. Everything you always wanted to know about blank nodes. Journal of Web Semantics 27-28, 2014. <a href="https://doi.org/10.1016/j.websem.2014.06.004">doi.org/10.1016/j.websem.2014.06.004</a></li>
@@ -63,6 +62,7 @@ class: references
   <li><b>ISO GQL 2024</b> · ISO/IEC 39075:2024. Information technology: database languages: GQL. <a href="https://www.iso.org/standard/76120.html">www.iso.org/standard/76120.html</a></li>
   <li><b>Jacobsen et al. 2022</b> · J. O. B. Jacobsen et al. Phenotype-driven approaches to enhance variant prioritization and diagnosis of rare disease. Human Mutation 43(8), 2022. <a href="https://doi.org/10.1002/humu.24380">doi.org/10.1002/humu.24380</a></li>
   <li><b>JanusGraph licence</b> · JanusGraph. Apache Software License 2.0. <a href="https://github.com/JanusGraph/janusgraph/blob/HEAD/LICENSE.txt">github.com/JanusGraph/janusgraph/blob/HEAD/LICENSE.txt</a></li>
+  <li><b>Jena licence</b> · Apache Software Foundation. Apache Jena, Apache License 2.0. <a href="https://github.com/apache/jena/blob/HEAD/LICENSE">github.com/apache/jena/blob/HEAD/LICENSE</a></li>
 </ul>
 
 ---
@@ -72,7 +72,6 @@ class: references
 # References (4/11)
 
 <ul class="refs">
-  <li><b>Jena licence</b> · Apache Software Foundation. Apache Jena, Apache License 2.0. <a href="https://github.com/apache/jena/blob/HEAD/LICENSE">github.com/apache/jena/blob/HEAD/LICENSE</a></li>
   <li><b>Ji et al. 2023</b> · Z. Ji et al. Survey of hallucination in natural language generation. ACM Computing Surveys 55(12), 2023. <a href="https://doi.org/10.1145/3571730">doi.org/10.1145/3571730</a></li>
   <li><b>JSON Schema</b> · JSON Schema specification. <a href="https://json-schema.org/">json-schema.org/</a></li>
   <li><b>Kari 2018a</b> · K. Kari. The art of ontology. Zalando Engineering blog, March 2018. <a href="https://engineering.zalando.com/posts/2018/03/semantic-web-technologies.html">engineering.zalando.com/posts/2018/03/semantic-web-technologies.html</a></li>
@@ -84,6 +83,7 @@ class: references
   <li><b>Lehmann et al. 2015</b> · J. Lehmann et al. DBpedia: a large-scale, multilingual knowledge base extracted from Wikipedia. Semantic Web 6(2), 2015. <a href="https://doi.org/10.3233/SW-140134">doi.org/10.3233/SW-140134</a></li>
   <li><b>Lewis et al. 2020</b> · P. Lewis et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS 2020. <a href="https://arxiv.org/abs/2005.11401">arxiv.org/abs/2005.11401</a></li>
   <li><b>Lilly 2022</b> · Eli Lilly and Incyte. FDA approves Olumiant (baricitinib) for certain hospitalized patients with COVID-19. Press release, 11 May 2022. <a href="https://www.biospace.com/fda-approves-lilly-and-incyte-s-olumiant-baricitinib-for-the-treatment-of-certain-hospitalized-patients-with-covid-19">www.biospace.com/fda-approves-lilly-and-incyte-s-olumiant-baricitinib-for-the-treatment-of-certain-hospitalized-patients-with-covid-19</a></li>
+  <li><b>LINDAS</b> · Swiss Federal Archives. LINDAS: Linked Data Service of the Swiss federal administration. <a href="https://lindas.admin.ch/">lindas.admin.ch/</a></li>
 </ul>
 
 ---
@@ -93,7 +93,6 @@ class: references
 # References (5/11)
 
 <ul class="refs">
-  <li><b>LINDAS</b> · Swiss Federal Archives. LINDAS: Linked Data Service of the Swiss federal administration. <a href="https://lindas.admin.ch/">lindas.admin.ch/</a></li>
   <li><b>Linked Art</b> · Linked Art: a linked data model for cultural heritage, based on CIDOC-CRM. <a href="https://linked.art/">linked.art/</a></li>
   <li><b>LinkML</b> · LinkML: the Linked Data Modeling Language. <a href="https://linkml.io/">linkml.io/</a></li>
   <li><b>Lippolis et al. 2025</b> · A. S. Lippolis et al. Ontology generation using large language models. ESWC 2025. arXiv:2503.05388. <a href="https://arxiv.org/abs/2503.05388">arxiv.org/abs/2503.05388</a></li>
@@ -101,6 +100,7 @@ class: references
   <li><b>Maignan 2025</b> · C. Maignan. Bridging physical and digital: the IKEA knowledge graph. Semantic Data Europe, June 2025. <a href="https://backend.henrystewartconferences.com/session/events-semantic-data-europe-2025-bridging-physical-and-digital-ikea-knowledge-graph">backend.henrystewartconferences.com/session/events-semantic-data-europe-2025-bridging-physical-and-digital-ikea-knowledge-graph</a></li>
   <li><b>Memgraph licence</b> · Memgraph. Source code under the Business Source License 1.1 and the Memgraph Enterprise License. <a href="https://github.com/memgraph/memgraph">github.com/memgraph/memgraph</a></li>
   <li><b>metaphactory</b> · metaphacts. metaphactory: visual modelling that produces OWL and SHACL. <a href="https://metaphactory.com/metaphactory">metaphactory.com/metaphactory</a></li>
+  <li><b>Microsoft GraphRAG docs</b> · Microsoft. GraphRAG documentation: Global Search. <a href="https://microsoft.github.io/graphrag/query/global_search/">microsoft.github.io/graphrag/query/global_search/</a></li>
   <li><b>Mihindukulasooriya et al. 2023</b> · N. Mihindukulasooriya et al. Text2KGBench: a benchmark for ontology-driven knowledge graph generation from text. ISWC 2023. <a href="https://arxiv.org/abs/2308.02357">arxiv.org/abs/2308.02357</a></li>
   <li><b>Musen 2015</b> · M. A. Musen. The Protégé project: a look back and a look forward. AI Matters 1(4), 2015. <a href="https://doi.org/10.1145/2757001.2757003">doi.org/10.1145/2757001.2757003</a></li>
   <li><b>NASA 1999</b> · NASA. Mars Climate Orbiter failure board releases report, numerous NASA actions underway in response. Press release 99-134, 10 November 1999. <a href="https://nssdc.gsfc.nasa.gov/planetary/text/mco_pr_19991110.txt">nssdc.gsfc.nasa.gov/planetary/text/mco_pr_19991110.txt</a></li>
@@ -178,6 +178,7 @@ class: references
 
 <ul class="refs">
   <li><b>Touré et al. 2023</b> · V. Touré et al. FAIRification of health-related data using semantic web technologies in the Swiss Personalized Health Network. Scientific Data 10, 2023. <a href="https://doi.org/10.1038/s41597-023-02028-y">doi.org/10.1038/s41597-023-02028-y</a></li>
+  <li><b>Traag et al. 2019</b> · V. A. Traag, L. Waltman, N. J. van Eck. From Louvain to Leiden: guaranteeing well-connected communities. Scientific Reports 9, 5233, 2019. <a href="https://doi.org/10.1038/s41598-019-41695-z">doi.org/10.1038/s41598-019-41695-z</a></li>
   <li><b>Tudorache et al. 2013</b> · T. Tudorache, C. Nyulas, N. F. Noy, M. A. Musen. WebProtégé: a collaborative ontology editor and knowledge acquisition tool for the Web. Semantic Web 4(1), 2013. <a href="https://doi.org/10.3233/SW-2012-0057">doi.org/10.3233/SW-2012-0057</a></li>
   <li><b>Virtuoso licence</b> · OpenLink Software. Virtuoso Open-Source Edition, GNU GPL version 2. <a href="https://github.com/openlink/virtuoso-opensource/blob/HEAD/LICENSE">github.com/openlink/virtuoso-opensource/blob/HEAD/LICENSE</a></li>
   <li><b>Vrandečić &amp; Krötzsch 2014</b> · D. Vrandečić, M. Krötzsch. Wikidata: a free collaborative knowledgebase. Communications of the ACM 57(10), 2014. <a href="https://doi.org/10.1145/2629489">doi.org/10.1145/2629489</a></li>
@@ -188,7 +189,6 @@ class: references
   <li><b>W3C OWL 2 Conformance</b> · OWL 2 Web Ontology Language conformance (second edition). W3C Recommendation, 2012. Section 2.1.1: syntactic conformance of OWL 2 DL, EL, QL and RL documents. <a href="https://www.w3.org/TR/owl2-conformance/">www.w3.org/TR/owl2-conformance/</a></li>
   <li><b>W3C OWL 2 Overview</b> · OWL 2 Web Ontology Language document overview (second edition). W3C Recommendation, 2012. <a href="https://www.w3.org/TR/owl2-overview/">www.w3.org/TR/owl2-overview/</a></li>
   <li><b>W3C OWL 2 Profiles</b> · OWL 2 Web Ontology Language Profiles (second edition). W3C Recommendation, 2012. Section 4.3: reasoning in OWL 2 RL using rules. <a href="https://www.w3.org/TR/owl2-profiles/">www.w3.org/TR/owl2-profiles/</a></li>
-  <li><b>W3C PROV-O</b> · PROV-O: the PROV Ontology. W3C Recommendation, 2013. <a href="https://www.w3.org/TR/prov-o/">www.w3.org/TR/prov-o/</a></li>
 </ul>
 
 ---
@@ -198,6 +198,7 @@ class: references
 # References (10/11)
 
 <ul class="refs">
+  <li><b>W3C PROV-O</b> · PROV-O: the PROV Ontology. W3C Recommendation, 2013. <a href="https://www.w3.org/TR/prov-o/">www.w3.org/TR/prov-o/</a></li>
   <li><b>W3C RDF 1.1 Concepts</b> · RDF 1.1 Concepts and Abstract Syntax. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf11-concepts/">www.w3.org/TR/rdf11-concepts/</a></li>
   <li><b>W3C RDF 1.1 Semantics</b> · RDF 1.1 Semantics. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf11-mt/">www.w3.org/TR/rdf11-mt/</a></li>
   <li><b>W3C RDF 1.1 Turtle</b> · RDF 1.1 Turtle. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/turtle/">www.w3.org/TR/turtle/</a></li>
@@ -209,7 +210,6 @@ class: references
   <li><b>W3C SHACL-AF</b> · SHACL Advanced Features (rules, node expressions, functions). W3C Working Group Note, 2017. <a href="https://www.w3.org/TR/shacl-af/">www.w3.org/TR/shacl-af/</a></li>
   <li><b>W3C SKOS</b> · SKOS Simple Knowledge Organization System Reference. W3C Recommendation, 2009. <a href="https://www.w3.org/TR/skos-reference/">www.w3.org/TR/skos-reference/</a></li>
   <li><b>W3C SPARQL 1.1</b> · SPARQL 1.1 Query Language, Federated Query and Protocol. W3C Recommendations, 2013. <a href="https://www.w3.org/TR/sparql11-overview/">www.w3.org/TR/sparql11-overview/</a></li>
-  <li><b>W3C SPARQL 1.2</b> · SPARQL 1.2 Query Language. W3C Working Draft, 1 November 2026. <a href="https://www.w3.org/TR/sparql12-query/">www.w3.org/TR/sparql12-query/</a></li>
 </ul>
 
 ---
@@ -219,6 +219,7 @@ class: references
 # References (11/11)
 
 <ul class="refs">
+  <li><b>W3C SPARQL 1.2</b> · SPARQL 1.2 Query Language. W3C Working Draft, 1 November 2026. <a href="https://www.w3.org/TR/sparql12-query/">www.w3.org/TR/sparql12-query/</a></li>
   <li><b>W3C SPARQL 1.2 RL</b> · SPARQL 1.2 RL: a Datalog-style rules language for RDF. W3C Working Draft, 31 October 2026. <a href="https://www.w3.org/TR/sparql12-rl/">www.w3.org/TR/sparql12-rl/</a></li>
   <li><b>W3C TR</b> · W3C. Standards and drafts: status and history of RDF, RDFS, OWL, SKOS, SPARQL, JSON-LD and SHACL. <a href="https://www.w3.org/TR/">www.w3.org/TR/</a></li>
   <li><b>w3id.org</b> · W3C Permanent Identifier Community Group. w3id.org: permanent identifiers for the web. <a href="https://w3id.org/">w3id.org/</a></li>
