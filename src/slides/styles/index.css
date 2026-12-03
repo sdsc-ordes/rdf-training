@@ -196,6 +196,9 @@ html.dark .fn.bb { outline-color: #E57373; }
 .slidev-layout .refs a { overflow-wrap: anywhere; }
 .slidev-layout table + .fine { margin-top: 0.4rem; }
 .sdsc-feature p.pro, .sdsc-feature p.con { margin-top: 0.5rem; font-size: 0.78rem; }
+/* "Three ways to bring in a graph": one labelled line per card row, then the examples in grey. */
+.ways .sdsc-feature p + p { margin-top: 0.4rem; }
+.ways .sdsc-feature p.eg { font-size: 0.78rem; color: var(--sdsc-text-grey); }
 
 /* Competency-question terms (Term.vue). Shapes follow the diagrams: classes boxed, properties as edges,
    fixed-list values rounded, literals dashed. The legend uses the same classes with .on set. */
