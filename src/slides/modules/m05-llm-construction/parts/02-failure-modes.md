@@ -23,8 +23,17 @@ minutes: 2
   </div>
 </div>
 
+<div class="sdsc-takeaway">
+  <h3>LLMs can't think</h3>
+  <ul>
+    <li><b>Implicit knowledge:</b> vegan is a stricter diet than vegetarian</li>
+    <li><b>Reasoning and logic:</b> so vegetarians can eat vegan recipes too</li>
+  </ul>
+</div>
+
 <p class="fine">Sources: schema.org</p>
 
 <!--
 Never trust Wikidata IDs an LLM writes from memory: look them up.
+The vegan example is b11 under Broken data to try in the RETE lab (Validate KG): an LLM's first attempt tags the gazpacho schema:VeganDiet without schema:VegetarianDiet, so a query for the vegetarian tag misses it. No course shape asks for the vegetarian tag, so validation does not report it; q09 works the diet out from the ingredients.
 -->

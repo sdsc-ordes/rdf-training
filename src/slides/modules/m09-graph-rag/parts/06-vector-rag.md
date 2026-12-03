@@ -10,7 +10,7 @@ graph LR
   Q[Question] --> QE[Embedding]
   E --> S{Most similar<br/>chunks}
   QE --> S
-  S --> P[Prompt:<br/>question + chunks] --> A[Answer]
+  S --> P[Prompt:<br/>question +<br/>chunks] --> A[Answer]
 ```
 
 - Good at: "what does the text say about X?"

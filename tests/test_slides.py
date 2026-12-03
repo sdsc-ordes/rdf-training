@@ -123,7 +123,8 @@ def test_module_parts_are_all_used(module):
     core = {p for p, _ in expand(module / "core.md")} if (module / "core.md").exists() else set()
     full = {p for p, _ in expand(module / "full.md")}
     if not module.name.startswith("h"):  # hands-on modules have a short 2 h brief of their own
-        assert core <= full
+        # elsewhere a *-2h.md part may replace full-day slides in the 2 h workshop only
+        assert {p for p in core if not p.name.endswith("-2h.md")} <= full
     assert {p.resolve() for p in (module / "parts").glob("*.md")} == core | full
 
 

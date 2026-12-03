@@ -5,13 +5,14 @@ minutes: 3
 
 # Node shapes and property shapes
 
-<<< @/../data/ontology/shapes.ttl#recipeShapes turtle {2|3-5|6-7|10|11-13|14-15|all}
+<<< @/../data/ontology/shapes.ttl#recipeShapes turtle {2|3-5|6|9|10-12|13-14|all}
 
 - **Node shape:** which things get checked · **Property shape:** what one property must look like
 
 <!--
 Node shape: sh:targetClass = which things get checked; sh:property = which property shapes apply;
 sh:closed = no properties beyond the listed ones, which catches typos like rec:hasIngrediant.
+If asked: shapes.ttl also lists rdf:type under sh:ignoredProperties, so a closed shape still allows the type. The slide leaves that line out.
 Property shape: path = which property; minCount/maxCount = how many; datatype = what kind of value.
 These are the real shapes the hands-on uses (src/data/ontology/shapes.ttl).
 -->

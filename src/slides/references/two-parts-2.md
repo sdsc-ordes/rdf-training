@@ -34,7 +34,6 @@ class: references
   <li><b>Graphwise GraphDB 11</b> · Graphwise. GraphDB 11.1 release notes (MCP server integration). <a href="https://help.graphwise.ai/en/graphwise-release-notes/graphdb-11-1-0-release-notes.html">help.graphwise.ai/en/graphwise-release-notes/graphdb-11-1-0-release-notes.html</a></li>
   <li><b>Greshake et al. 2023</b> · K. Greshake et al. Not what you&#x27;ve signed up for: compromising real-world LLM-integrated applications with indirect prompt injection. AISec 2023. <a href="https://doi.org/10.1145/3605764.3623985">doi.org/10.1145/3605764.3623985</a></li>
   <li><b>Guo et al. 2024</b> · Z. Guo et al. LightRAG: simple and fast retrieval-augmented generation. arXiv:2410.05779, 2024. <a href="https://arxiv.org/abs/2410.05779">arxiv.org/abs/2410.05779</a></li>
-  <li><b>Gutiérrez et al. 2025</b> · B. J. Gutiérrez et al. From RAG to memory: non-parametric continual learning for large language models (HippoRAG 2). arXiv:2502.14802, 2025. <a href="https://arxiv.org/abs/2502.14802">arxiv.org/abs/2502.14802</a></li>
   <li><b>Han et al. 2025</b> · H. Han et al. RAG vs. GraphRAG: a systematic evaluation and key insights. arXiv:2502.11371, 2025. <a href="https://arxiv.org/abs/2502.11371">arxiv.org/abs/2502.11371</a></li>
   <li><b>Heyvaert et al. 2018</b> · P. Heyvaert et al. Declarative rules for Linked Data generation at your fingertips! (YARRRML). ESWC 2018 Satellite Events. <a href="https://doi.org/10.1007/978-3-319-98192-5_40">doi.org/10.1007/978-3-319-98192-5_40</a></li>
   <li><b>Jacobsen et al. 2022</b> · J. O. B. Jacobsen et al. Phenotype-driven approaches to enhance variant prioritization and diagnosis of rare disease. Human Mutation 43(8), 2022. <a href="https://doi.org/10.1002/humu.24380">doi.org/10.1002/humu.24380</a></li>
@@ -42,6 +41,7 @@ class: references
   <li><b>Kari 2018a</b> · K. Kari. The art of ontology. Zalando Engineering blog, March 2018. <a href="https://engineering.zalando.com/posts/2018/03/semantic-web-technologies.html">engineering.zalando.com/posts/2018/03/semantic-web-technologies.html</a></li>
   <li><b>Kari 2018b</b> · K. Kari. Building and communicating a knowledge graph in Zalando. Connected Data London, November 2018 (slides). <a href="https://www.slideshare.net/ConnectedDataLondon/building-and-communicating-a-knowledge-graph-in-zalando">www.slideshare.net/ConnectedDataLondon/building-and-communicating-a-knowledge-graph-in-zalando</a></li>
   <li><b>Kari 2023a</b> · K. Kari. Knowledge-graph-driven recommendations. Knowledge Graph Conference, April 2023 (slides). <a href="https://zenodo.org/records/7867348">zenodo.org/records/7867348</a></li>
+  <li><b>Kari 2023b</b> · K. Kari. The three layers of a knowledge graph and what it means for authoring, storage, governance and data quality. 2023 (slides). <a href="https://www.slideshare.net/slideshow/the-three-layers-of-a-knowledge-graph-and-what-it-means-for-authoring-storage-governance-and-data-quality-of-the-knowledge-graph/256594708">www.slideshare.net/slideshow/the-three-layers-of-a-knowledge-graph-and-what-it-means-for-authoring-storage-governance-and-data-quality-of-the-knowledge-graph/256594708</a></li>
 </ul>
 
 ---
@@ -51,7 +51,6 @@ class: references
 # References (3/5)
 
 <ul class="refs">
-  <li><b>Kari 2023b</b> · K. Kari. The three layers of a knowledge graph and what it means for authoring, storage, governance and data quality. 2023 (slides). <a href="https://www.slideshare.net/slideshow/the-three-layers-of-a-knowledge-graph-and-what-it-means-for-authoring-storage-governance-and-data-quality-of-the-knowledge-graph/256594708">www.slideshare.net/slideshow/the-three-layers-of-a-knowledge-graph-and-what-it-means-for-authoring-storage-governance-and-data-quality-of-the-knowledge-graph/256594708</a></li>
   <li><b>Kiryakov et al. 2010</b> · A. Kiryakov et al. The features of BigOWLIM that enabled the BBC&#x27;s World Cup website. SemData workshop at VLDB 2010. <a href="https://www.comp.nus.edu.sg/~vldb2010/proceedings/files/vldb_2010_workshop/SemData_2010/IndustryPositionPapers/KiryakovEtAl_OWLIM.pdf">www.comp.nus.edu.sg/~vldb2010/proceedings/files/vldb_2010_workshop/SemData_2010/IndustryPositionPapers/KiryakovEtAl_OWLIM.pdf</a></li>
   <li><b>Lehmann et al. 2015</b> · J. Lehmann et al. DBpedia: a large-scale, multilingual knowledge base extracted from Wikipedia. Semantic Web 6(2), 2015. <a href="https://doi.org/10.3233/SW-140134">doi.org/10.3233/SW-140134</a></li>
   <li><b>Lewis et al. 2020</b> · P. Lewis et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS 2020. <a href="https://arxiv.org/abs/2005.11401">arxiv.org/abs/2005.11401</a></li>
@@ -59,6 +58,7 @@ class: references
   <li><b>LINDAS</b> · Swiss Federal Archives. LINDAS: Linked Data Service of the Swiss federal administration. <a href="https://lindas.admin.ch/">lindas.admin.ch/</a></li>
   <li><b>Linked Art</b> · Linked Art: a linked data model for cultural heritage, based on CIDOC-CRM. <a href="https://linked.art/">linked.art/</a></li>
   <li><b>Maignan 2025</b> · C. Maignan. Bridging physical and digital: the IKEA knowledge graph. Semantic Data Europe, June 2025. <a href="https://backend.henrystewartconferences.com/session/events-semantic-data-europe-2025-bridging-physical-and-digital-ikea-knowledge-graph">backend.henrystewartconferences.com/session/events-semantic-data-europe-2025-bridging-physical-and-digital-ikea-knowledge-graph</a></li>
+  <li><b>Microsoft GraphRAG docs</b> · Microsoft. GraphRAG documentation: Global Search. <a href="https://microsoft.github.io/graphrag/query/global_search/">microsoft.github.io/graphrag/query/global_search/</a></li>
   <li><b>Netflix 2025</b> · Netflix Technology Blog. Model once, represent everywhere: UDA (Unified Data Architecture) at Netflix. June 2025. <a href="https://netflixtechblog.com/uda-unified-data-architecture-6a6aee261d8d">netflixtechblog.com/uda-unified-data-architecture-6a6aee261d8d</a></li>
   <li><b>Netflix UDA repository</b> · Netflix-Skunkworks/uda on GitHub: example Upper models in Turtle. <a href="https://github.com/Netflix-Skunkworks/uda">github.com/Netflix-Skunkworks/uda</a></li>
   <li><b>Pan et al. 2024</b> · S. Pan et al. Unifying large language models and knowledge graphs: a roadmap. IEEE TKDE 36(7), 2024. <a href="https://arxiv.org/abs/2306.08302">arxiv.org/abs/2306.08302</a></li>
@@ -93,6 +93,7 @@ class: references
 # References (5/5)
 
 <ul class="refs">
+  <li><b>Traag et al. 2019</b> · V. A. Traag, L. Waltman, N. J. van Eck. From Louvain to Leiden: guaranteeing well-connected communities. Scientific Reports 9, 5233, 2019. <a href="https://doi.org/10.1038/s41598-019-41695-z">doi.org/10.1038/s41598-019-41695-z</a></li>
   <li><b>Vrandečić &amp; Krötzsch 2014</b> · D. Vrandečić, M. Krötzsch. Wikidata: a free collaborative knowledgebase. Communications of the ACM 57(10), 2014. <a href="https://doi.org/10.1145/2629489">doi.org/10.1145/2629489</a></li>
   <li><b>W3C JSON-LD 1.1</b> · JSON-LD 1.1, and JSON-LD 1.1 Processing Algorithms and API. W3C Recommendations, 2020. <a href="https://www.w3.org/TR/json-ld11/">www.w3.org/TR/json-ld11/</a></li>
   <li><b>W3C KGC RML</b> · RML-Core: the RDF Mapping Language. W3C Knowledge Graph Construction Community Group report. <a href="https://w3id.org/rml/core/spec">w3id.org/rml/core/spec</a></li>

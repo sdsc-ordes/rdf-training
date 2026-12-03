@@ -311,15 +311,19 @@ check(await page.locator('#side-validate').isVisible() && (await page.locator('#
 check((await page.locator('#s-ed pre .t-kw').count()) > 5 && (await page.locator('#s-ed .gutter div').count()) === (await page.locator('#s').inputValue()).split('\n').length, 'the shapes editor has colours and line numbers')
 check(!(await page.locator('#buggy').isVisible()), 'the broken files start collapsed')
 await page.locator('#bug-box summary').click()
+const notInCreate = []
 for (const bug of await page.locator('#buggy button').all()) {
-  const id = await bug.getAttribute('data-id'), want = Number(/: (\d+) expected/.exec(await bug.getAttribute('title'))[1])
+  const id = await bug.getAttribute('data-id'), [, file, want] = /^(.+): (\d+) expected/.exec(await bug.getAttribute('title')).map((m, i) => (i === 2 ? Number(m) : m))
   await bug.click()
   await notRun('s-status')
+  const into = { text: await page.locator('#d').inputValue(), combine: await page.locator('#combine').inputValue(), target: await page.locator('#v-target').inputValue() }
+  if (into.text !== readFileSync(join(root, 'src/hands-on/h2-validate/buggy', file), 'utf8') || into.combine !== 'builtin' || into.target !== 'scratch') notInCreate.push(`${id}: ${JSON.stringify({ ...into, text: into.text.slice(0, 40) })}`)
   await page.locator('#s-run').click()
-  await page.waitForFunction((i) => document.getElementById('on-label').textContent.includes(`report on ${i} `), id)
+  await page.waitForFunction(() => document.querySelector('#s-status .pill').textContent !== 'not run')
   const got = await page.locator('#out tbody tr').count()
   check(got === want, `${id} gives the ${want} expected SHACL result${want === 1 ? '' : 's'}`, `got ${got}: ${await status('s-status')}`)
 }
+check(notInCreate.length === 0, 'a broken file becomes the Create KG text, combined with Recipes, and is the graph validated', notInCreate.join('\n     '))
 // the last one, b11, breaks several shapes: each is highlighted, and the cursor is on the first
 const pointed = await page.evaluate(() => {
   const ta = document.getElementById('s'), line = ta.value.slice(0, ta.selectionStart).split('\n').length
@@ -373,10 +377,24 @@ await page.locator('#s-run').click()
 await page.waitForFunction(() => /result|conforms/.test(document.querySelector('#s-status .pill').textContent))
 check((await page.locator('#s').inputValue()).includes('ex:RecipeShape') && (await page.locator('#out tbody tr').count()) > 0, 'a small example shape finds the missing fields of the broken file', await status('s-status'))
 
+// a broken file is fixed in Create KG and validated again
+await page.locator('#s-course').click()
+await page.locator('#buggy button[data-id=b01]').click()
+await notRun('s-status')
+await page.locator('#mode-create').click()
+await page.locator('#d').fill(`${await page.locator('#d').inputValue()}\nrecipe:risotto-bianco schema:name "Risotto bianco"@it .\n`)
+await page.waitForFunction(() => /^14 triples \+ .* from Recipes/.test(document.querySelector('#d-status .txt').textContent))
+await page.locator('#mode-validate').click()
+await page.locator('#s-run').click()
+await page.waitForFunction(() => document.querySelector('#s-status .pill').textContent !== 'not run')
+check((await page.locator('#out .verdict').innerText()).includes('Conforms') && await page.locator('#buggy button[data-id=b01]').evaluate((b) => b.classList.contains('on')), 'b01 fixed in Create KG conforms when validated again', await status('s-status'))
+
 // hands-on 3: data from an LLM below the model in Create KG, its shapes in Validate KG, checked on My graph
 await page.locator('#mode-create').click()
 await page.locator('#combine').selectOption('')
 await page.locator('#d-h2').click()
+check(await page.locator('#confirm-dlg').isVisible(), 'a starter asks before replacing a broken file that was edited')
+await page.locator('#confirm-ok').click()
 const ownData = `${await page.locator('#d').inputValue()}
 @prefix ex: <http://example.org/> .
 ex:salad a schema:Recipe ; rec:hasIngredient ex:tomato .

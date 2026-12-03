@@ -6,12 +6,12 @@ minutes: 4
 
 ```mermaid {scale: 0.66}
 graph LR
-  S[Sources<br/>CSV · databases<br/>JSON · PDFs] --> M[Map and extract<br/>RML · Ontop<br/>JSON-LD · LLMs]
+  S[Sources<br/>CSV · JSON<br/>PDFs<br/>databases] --> M[Map, extract<br/>RML · Ontop<br/>JSON-LD<br/>LLMs]
   M --> Q{Quality gate<br/>SHACL}
   Q --> T[(Triplestore)]
-  T --> A[Access<br/>SPARQL · APIs · MCP]
-  A --> U[Apps<br/>search · dashboards<br/>graph RAG]
-  W[(Wikidata,<br/>other endpoints)] -. federation .-> A
+  T --> A[Access<br/>SPARQL<br/>APIs · MCP]
+  A --> U[Apps<br/>search<br/>dashboards<br/>graph RAG]
+  W[(Wikidata,<br/>other<br/>endpoints)] -. federation .-> A
 ```
 
 <!--
