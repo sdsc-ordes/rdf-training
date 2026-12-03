@@ -10,13 +10,13 @@ class: references
   <li><b>DemocraSci 2024</b> · L. Brandenberger, J. Minder, L. Salamanca et al. DemocraSci: a parliamentary knowledge graph (4 legislative periods). Zenodo, version 0.9.0, 2024. <a href="https://doi.org/10.5281/zenodo.13920293">doi.org/10.5281/zenodo.13920293</a></li>
   <li><b>Edge et al. 2024</b> · D. Edge et al. From local to global: a Graph RAG approach to query-focused summarization. arXiv:2404.16130, 2024. <a href="https://arxiv.org/abs/2404.16130">arxiv.org/abs/2404.16130</a></li>
   <li><b>GraphDB</b> · Graphwise. GraphDB documentation: commercial product with a free edition. <a href="https://graphdb.ontotext.com/documentation/">graphdb.ontotext.com/documentation/</a></li>
+  <li><b>Green 2013</b> · K. C. Green. On Fire. Gunshow #648, January 2013. The comic behind the &#x27;this is fine&#x27; meme. <a href="https://gunshowcomic.com/648">gunshowcomic.com/648</a></li>
   <li><b>Guo et al. 2024</b> · Z. Guo et al. LightRAG: simple and fast retrieval-augmented generation. arXiv:2410.05779, 2024. <a href="https://arxiv.org/abs/2410.05779">arxiv.org/abs/2410.05779</a></li>
   <li><b>Han et al. 2025</b> · H. Han et al. RAG vs. GraphRAG: a systematic evaluation and key insights. arXiv:2502.11371, 2025. <a href="https://arxiv.org/abs/2502.11371">arxiv.org/abs/2502.11371</a></li>
   <li><b>Hogan et al. 2021</b> · A. Hogan et al. Knowledge graphs. ACM Computing Surveys 54(4), 2021. <a href="https://doi.org/10.1145/3447772">doi.org/10.1145/3447772</a></li>
   <li><b>ISO GQL 2024</b> · ISO/IEC 39075:2024. Information technology: database languages: GQL. <a href="https://www.iso.org/standard/76120.html">www.iso.org/standard/76120.html</a></li>
   <li><b>JanusGraph licence</b> · JanusGraph. Apache Software License 2.0. <a href="https://github.com/JanusGraph/janusgraph/blob/HEAD/LICENSE.txt">github.com/JanusGraph/janusgraph/blob/HEAD/LICENSE.txt</a></li>
   <li><b>Jena licence</b> · Apache Software Foundation. Apache Jena, Apache License 2.0. <a href="https://github.com/apache/jena/blob/HEAD/LICENSE">github.com/apache/jena/blob/HEAD/LICENSE</a></li>
-  <li><b>LINDAS</b> · Swiss Federal Archives. LINDAS: Linked Data Service of the Swiss federal administration. <a href="https://lindas.admin.ch/">lindas.admin.ch/</a></li>
 </ul>
 
 <!--
@@ -30,6 +30,7 @@ class: references
 # References (2/4)
 
 <ul class="refs">
+  <li><b>LINDAS</b> · Swiss Federal Archives. LINDAS: Linked Data Service of the Swiss federal administration. <a href="https://lindas.admin.ch/">lindas.admin.ch/</a></li>
   <li><b>Lippolis et al. 2025</b> · A. S. Lippolis et al. Ontology generation using large language models. ESWC 2025. arXiv:2503.05388. <a href="https://arxiv.org/abs/2503.05388">arxiv.org/abs/2503.05388</a></li>
   <li><b>Memgraph licence</b> · Memgraph. Source code under the Business Source License 1.1 and the Memgraph Enterprise License. <a href="https://github.com/memgraph/memgraph">github.com/memgraph/memgraph</a></li>
   <li><b>NASA 1999</b> · NASA. Mars Climate Orbiter failure board releases report, numerous NASA actions underway in response. Press release 99-134, 10 November 1999. <a href="https://nssdc.gsfc.nasa.gov/planetary/text/mco_pr_19991110.txt">nssdc.gsfc.nasa.gov/planetary/text/mco_pr_19991110.txt</a></li>
@@ -41,7 +42,6 @@ class: references
   <li><b>Oxigraph licence</b> · Oxigraph developers. Oxigraph repository, MIT or Apache-2.0 licence. <a href="https://github.com/oxigraph/oxigraph">github.com/oxigraph/oxigraph</a></li>
   <li><b>Pan et al. 2024</b> · S. Pan et al. Unifying large language models and knowledge graphs: a roadmap. IEEE TKDE 36(7), 2024. <a href="https://arxiv.org/abs/2306.08302">arxiv.org/abs/2306.08302</a></li>
   <li><b>QUDT</b> · QUDT: Quantities, Units, Dimensions and Types. <a href="https://qudt.org/">qudt.org/</a></li>
-  <li><b>RFC 3986</b> · T. Berners-Lee, R. Fielding, L. Masinter. Uniform Resource Identifier (URI): Generic Syntax. IETF RFC 3986, 2005. <a href="https://www.rfc-editor.org/rfc/rfc3986">www.rfc-editor.org/rfc/rfc3986</a></li>
 </ul>
 
 ---
@@ -51,6 +51,7 @@ class: references
 # References (3/4)
 
 <ul class="refs">
+  <li><b>RFC 3986</b> · T. Berners-Lee, R. Fielding, L. Masinter. Uniform Resource Identifier (URI): Generic Syntax. IETF RFC 3986, 2005. <a href="https://www.rfc-editor.org/rfc/rfc3986">www.rfc-editor.org/rfc/rfc3986</a></li>
   <li><b>RFC 3987</b> · M. Duerst, M. Suignard. Internationalized Resource Identifiers (IRIs). IETF RFC 3987, 2005. <a href="https://www.rfc-editor.org/rfc/rfc3987">www.rfc-editor.org/rfc/rfc3987</a></li>
   <li><b>schema.org</b> · schema.org vocabulary, including RestrictedDiet values such as VeganDiet. <a href="https://schema.org/RestrictedDiet">schema.org/RestrictedDiet</a></li>
   <li><b>schema.org Recipe</b> · schema.org. Recipe type. <a href="https://schema.org/Recipe">schema.org/Recipe</a></li>
@@ -62,7 +63,6 @@ class: references
   <li><b>W3C OWL 2 Overview</b> · OWL 2 Web Ontology Language document overview (second edition). W3C Recommendation, 2012. <a href="https://www.w3.org/TR/owl2-overview/">www.w3.org/TR/owl2-overview/</a></li>
   <li><b>W3C RDF 1.1 Concepts</b> · RDF 1.1 Concepts and Abstract Syntax. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf11-concepts/">www.w3.org/TR/rdf11-concepts/</a></li>
   <li><b>W3C RDF 1.1 Turtle</b> · RDF 1.1 Turtle. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/turtle/">www.w3.org/TR/turtle/</a></li>
-  <li><b>W3C RDF 1.2</b> · RDF 1.2 Concepts and Abstract Data Model. W3C Candidate Recommendation Snapshot, 7 April 2026. <a href="https://www.w3.org/TR/rdf12-concepts/">www.w3.org/TR/rdf12-concepts/</a></li>
 </ul>
 
 ---
@@ -72,6 +72,7 @@ class: references
 # References (4/4)
 
 <ul class="refs">
+  <li><b>W3C RDF 1.2</b> · RDF 1.2 Concepts and Abstract Data Model. W3C Candidate Recommendation Snapshot, 7 April 2026. <a href="https://www.w3.org/TR/rdf12-concepts/">www.w3.org/TR/rdf12-concepts/</a></li>
   <li><b>W3C RDF Schema 1.1</b> · RDF Schema 1.1. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf-schema/">www.w3.org/TR/rdf-schema/</a></li>
   <li><b>W3C SHACL</b> · Shapes Constraint Language (SHACL). W3C Recommendation, 2017. <a href="https://www.w3.org/TR/shacl/">www.w3.org/TR/shacl/</a></li>
   <li><b>W3C SHACL 1.2</b> · SHACL 1.2 Core. W3C Working Draft, 2 November 2026. <a href="https://www.w3.org/TR/shacl12-core/">www.w3.org/TR/shacl12-core/</a></li>
