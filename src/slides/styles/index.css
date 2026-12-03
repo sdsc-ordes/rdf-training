@@ -210,6 +210,9 @@ html.dark .fn.bb { outline-color: #E57373; }
 .cq-legend > div { margin-bottom: 0.9rem; }
 .cq-legend p { margin: 0.1rem 0 0; font-size: 0.85rem; color: var(--sdsc-text-grey); }
 
+/* Eight example cards in two rows of four: the kit's card row is one line of columns. */
+.sdsc-features.four-cols { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); }
+
 /* RDF vs property graph cards on the vote slide. */
 .sdsc-features.pick { margin-top: 0.7rem; gap: 1rem; }
 .pick .sdsc-feature { padding: 0.55rem 0.9rem 0.6rem; }
