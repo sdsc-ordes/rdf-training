@@ -6,12 +6,12 @@ minutes: 3
 
 ```mermaid
 graph LR
-  P[Prompt with<br/>shapes + defined<br/>classes and properties] --> L[LLM writes Turtle]
+  P[Prompt with<br/>the shapes,<br/>classes and<br/>properties] --> L[LLM writes<br/>Turtle]
   L --> V{Valid?<br/>SHACL}
-  V -- "no · max 3 rounds" --> R[Send the report back]
+  V -- "no · max 3 rounds" --> R[Send the<br/>report back]
   R --> L
   V -- yes --> H[Human review]
-  H --> K[(Knowledge graph)]
+  H --> K[(Knowledge<br/>graph)]
 ```
 
 <!--

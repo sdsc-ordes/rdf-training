@@ -6,11 +6,11 @@ minutes: 3
 
 ```mermaid {scale: 0.68}
 graph LR
-  Q[Question] --> P[Prompt:<br/>shapes + defined classes<br/>and properties + prefixes<br/>+ example queries]
-  P --> L[LLM writes SPARQL]
+  Q[Question] --> P[Prompt:<br/>shapes,<br/>classes and<br/>properties,<br/>prefixes,<br/>example<br/>queries]
+  P --> L[LLM writes<br/>SPARQL]
   L --> R{Runs?<br/>Results?}
   R -- "error or empty" --> L
-  R -- yes --> A[Answer citing IRIs]
+  R -- yes --> A[Answer<br/>citing IRIs]
 ```
 
 - Answers are exact and traceable: every fact is a triple you can show

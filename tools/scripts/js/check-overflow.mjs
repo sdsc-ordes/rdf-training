@@ -1,4 +1,4 @@
-// Flag slides whose content overflows or runs into the footer. Run after `npm run build`:
+// Flag slides whose content overflows or runs into the footer, and mermaid labels that wrap on their own. Run after `npm run build`:
 //   node tools/scripts/js/check-overflow.mjs [deck ...]   (default: every built deck)
 import { createServer } from 'node:http'
 import { readFile, readdir } from 'node:fs/promises'
@@ -35,6 +35,13 @@ function inspect(el) {
     const content = el.querySelectorAll('h1, h2, h3, p, li, pre, table, img, svg, blockquote, .spo, .sdsc-feature, .sdsc-takeaway, .legend, .slidev-vclick-target')
     const bottom = Math.max(0, ...[...content].map(c => c.getBoundingClientRect().bottom))
     if (bottom > box.bottom - box.height * 0.075) out.push('content reaches the footer')
+  }
+  // Mermaid draws a label line that fits its 120 px box with white-space: nowrap and wraps a longer one with
+  // break-spaces, which some browsers ignore and then cut the label off: break such lines with <br/>.
+  for (const m of el.querySelectorAll('.mermaid')) {
+    for (const label of m.shadowRoot?.querySelectorAll('foreignObject > div') ?? []) {
+      if (getComputedStyle(label).whiteSpace !== 'nowrap') out.push(`mermaid label wraps on its own: "${label.textContent.trim()}"`)
+    }
   }
   return { title: el.querySelector('h1')?.textContent?.trim() ?? '', out }
 }

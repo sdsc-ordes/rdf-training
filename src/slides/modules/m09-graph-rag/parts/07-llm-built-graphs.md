@@ -6,12 +6,12 @@ minutes: 3
 
 ```mermaid {scale: 0.72}
 graph LR
-  T[Text chunks] --> X[LLM extracts<br/>entities and relations]
+  T[Text chunks] --> X[LLM extracts<br/>entities and<br/>relations]
   X --> G[(Graph)]
-  G --> C[Communities of<br/>related entities]
-  C --> S[LLM summarises<br/>each community]
-  S --> A[Global answers]
-  G --> L[Local answers<br/>around one entity]
+  G --> C[Communities<br/>of related<br/>entities]
+  C --> S[LLM writes a<br/>summary per<br/>community]
+  S --> A[Global<br/>answers]
+  G --> L[Local answers<br/>around one<br/>entity]
 ```
 
 - Microsoft GraphRAG (Edge et al., 2024); LightRAG and HippoRAG 2 are lighter variants

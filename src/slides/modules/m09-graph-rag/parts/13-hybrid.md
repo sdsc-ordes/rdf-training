@@ -6,9 +6,9 @@ minutes: 3
 
 ```mermaid {scale: 0.68}
 graph LR
-  Q[Question] --> V[Vector search finds<br/>matching entities<br/>or text passages]
+  Q[Question] --> V[Vector search<br/>finds matching<br/>entities or<br/>text passages]
   V --> G[Graph follows<br/>their links]
-  G --> P[Prompt: question +<br/>matched text +<br/>linked triples]
+  G --> P[Prompt:<br/>question +<br/>matched text +<br/>linked triples]
   P --> A[Answer]
 ```
 
