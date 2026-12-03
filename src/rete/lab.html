@@ -500,7 +500,7 @@ a.iri:hover { text-decoration: underline; }
   <li><b>Repair.</b> Send the results back to the LLM with this prompt, at most three rounds. Was the data wrong, or the shape?
     <div class="prompt"><pre id="p-fix"></pre><button class="btn copy" type="button" data-copy="p-fix">Copy</button></div></li>
 </ol>
-<p>No LLM? Write two recipes and one shape by hand. Or, in Validate KG, open <b>Broken data to try</b>, pick <code>b11</code> (an LLM's first attempt), validate it against the course shapes and fix it.</p>
+<p>No LLM? Write two recipes and one shape by hand. Or, in Validate KG, open <b>Broken data to try</b>, pick <code>b11</code> (an LLM's first attempt) and validate it against the course shapes. The file is now the text in <b>Create KG</b>: fix it there and validate again.</p>
 <p>In the 1-day and two-part courses every group uses the course model and a cuisine of its own. In Create KG, set <b>Combine with</b> to <i>Recipes</i> before you paste the LLM's Turtle; validate <i>My graph + Recipes</i> with the course shapes. The prompt:</p>
 <div class="prompt"><pre id="p-generate"></pre><button class="btn copy" type="button" data-copy="p-generate">Copy</button></div>
 
@@ -532,7 +532,7 @@ a.iri:hover { text-decoration: underline; }
 <h3>Validate the broken files <span class="time">10 min</span> <button class="go" data-go="validate" type="button">Validate KG →</button></h3>
 <ol>
   <li>Switch to <b>Validate KG</b>. The SHACL shapes of the course are in the editor (<b>Course shapes</b> brings them back). Choose <i>Recipes</i> under <b>Graph to validate</b> and press <b>Validate</b>: the recipe graph conforms to them.</li>
-  <li>Open <b>Broken data to try</b>, pick <code>b01</code> and press <b>Validate</b>. The shape it breaks is highlighted in the editor, with the cursor on it. Which node breaks it, and what does the message ask for? Try <code>b08</code> and <code>b11</code>; click a row of the report to jump to its shape.</li>
+  <li>Open <b>Broken data to try</b>, pick <code>b01</code> and press <b>Validate</b>. The shape it breaks is highlighted in the editor, with the cursor on it. Which node breaks it, and what does the message ask for? The file is now the text in <b>Create KG</b>, combined with <i>Recipes</i>: fix it there and validate again. Try <code>b08</code> and <code>b11</code>; click a row of the report to jump to its shape.</li>
   <li>Change a shape, for example raise <code>sh:minCount</code> of the ingredients to 3, choose <i>Recipes</i> under <b>Graph to validate</b> and validate again.</li>
 </ol>
 <div class="note">This page validates SHACL Core with the rete engine. rete 0.7.8 does not report <code>sh:not</code> applied to the values of a path, which the diet rules of the course shapes use: a vegan recipe with butter (<code>b05</code>) passes here. That file is left out of the list; validate it with pySHACL or the <a href="https://shacl-playground.zazuko.com" target="_blank" rel="noopener">Zazuko SHACL Playground</a> to see those rules fire.</div>
@@ -978,9 +978,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
         outdated("query");
       } else {
         setMode("create");
-        $("d").value = new TextDecoder().decode(buf);
-        $("fmt").value = ext === "ttl" ? "ttl" : ext === "jsonld" || ext === "json" ? "jsonld" : "auto";
-        buildData();
+        loadData(new TextDecoder().decode(buf), ext === "ttl" ? "ttl" : ext === "jsonld" || ext === "json" ? "jsonld" : "auto");
       }
       msg.textContent = "";
     } catch (e) { msg.textContent = `Could not open ${file.name}: ${e.message || e}`; }
@@ -1142,6 +1140,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   let buildNo = 0;
   // The Create KG text is kept in this browser, so hands-on 3 can start from the model of hands-on 2 after a reload.
   const DATA_KEY = "rete-lab-data";
+  // Return the graph built, or nothing when the text is empty, not valid or already replaced by a newer edit.
   async function buildData() {
     const text = $("d").value, mine = ++buildNo;
     try { localStorage.setItem(DATA_KEY, text); } catch { /* storage blocked or full: the editor still works */ }
@@ -1172,6 +1171,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
       if (state.active === "scratch") outdated("query");
       if ($("v-target").value === "scratch") outdated("validate");
       if (state.mode === "create") { $("out").classList.remove("stale"); renderResult(); }
+      return ds;
     } catch (e) {
       if (mine !== buildNo) return;
       setStatus("d-status", "err", `✗ not valid ${label}`, shortError(e));
@@ -1243,20 +1243,25 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     follow("s");
   }
   const reportShapes = () => (state.report ? state.report.raw.results.map((r) => String(r.sourceShape || "").replace(/^<|>$/g, "")) : []);
-  // A course file that is broken on purpose, joined with the recipe graph so the shapes find their classes and lists.
-  async function loadBug(bug) {
-    const base = state.datasets.find((d) => d.id === "builtin");
-    const own = await rete.open(await rete.build(bug.ttl, "ttl"));
-    const bytes = await rete.build((await nquads(base.graph, "b")) + (await nquads(own, "u")), "nq");
-    await addDataset(`${bug.id} · ${bug.title}`, "broken on purpose", bytes, { id: "bug" });
-    state.bug = bug.id;
-    $("v-target").value = "bug";
-    renderBugs(); outdated("validate");
-    state.pointAtShapes = true; // Validate then points at the shapes the file breaks
+  // A course file that is broken on purpose becomes the Create KG text, combined with the recipe graph so the shapes
+  // find their classes and lists. It can be read and fixed there, then validated again.
+  function loadBug(bug) {
+    startFrom(bug.ttl, {
+      note: `${bug.id} replaces the text in Create KG.`,
+      before: () => { $("combine").value = "builtin"; },
+      after: (ds) => {
+        if (!ds) { setStatus("s-status", "err", "✗ not built", `${bug.id} did not build: see the status line in Create KG.`); return; }
+        state.bug = bug.id;
+        $("v-target").value = "scratch";
+        renderBugs(); outdated("validate");
+        setStatus("s-status", "", "not run", `${bug.id} is now the text in Create KG, combined with ${LAB.kgName}. Press Validate (Ctrl+Enter).`);
+        state.pointAtShapes = true; // Validate then points at the shapes the file breaks
+      },
+    });
   }
   function renderBugs() {
     $("buggy").replaceChildren(...LAB.buggy.map((bug) => el("li", {},
-      el("button", { "data-id": bug.id, class: bug.id === state.bug && $("v-target").value === "bug" ? "on" : "", title: `${bug.file}: ${bug.expected} expected ${bug.expected === 1 ? "result" : "results"}`, onclick: () => loadBug(bug) }, el("code", {}, bug.id), bug.title))));
+      el("button", { "data-id": bug.id, class: bug.id === state.bug && $("v-target").value === "scratch" ? "on" : "", title: `${bug.file}: ${bug.expected} expected ${bug.expected === 1 ? "result" : "results"}`, onclick: () => loadBug(bug) }, el("code", {}, bug.id), bug.title))));
   }
 
   // ---- dataset card -------------------------------------------------------
@@ -1884,7 +1889,12 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   $("fmt").onchange = buildData;
   $("combine").onchange = buildData;
   $("prefixes").onclick = () => { $("q").value = `${prefixBlock}\n\n${$("q").value}`; outdated("query"); syncHash(); };
-  const loadData = (text) => { $("d").value = text; $("fmt").value = "auto"; $("d").scrollTop = 0; buildData(); };
+  // Replace the Create KG text. A broken file loaded before is no longer what the editor holds.
+  function loadData(text, fmt = "auto") {
+    $("d").value = text; $("fmt").value = fmt; $("d").scrollTop = 0;
+    state.bug = null; renderBugs();
+    return buildData();
+  }
   let confirmed = null;
   function ask(title, text, ok, then) {
     $("confirm-h").textContent = title; $("confirm-p").textContent = text; $("confirm-ok").textContent = ok;
@@ -1892,20 +1902,21 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     $("confirm-dlg").showModal();
   }
   $("confirm-ok").onclick = () => { $("confirm-dlg").close(); const then = confirmed; confirmed = null; then?.(); };
-  // A starter replaces an empty editor or another starter at once; text someone wrote is replaced only after asking.
-  const STARTERS = [LAB.handsOn1, LAB.handsOn2, LAB.starterTurtle, LAB.starterJsonld, LAB.courseTurtle];
-  function startFrom(text, before) {
-    const go = () => { before?.(); loadData(text); };
+  // A starter (or a broken file) replaces an empty editor or another starter at once; text someone wrote is replaced
+  // only after asking. `before` runs just before the text is replaced, `after` gets the graph built from it.
+  const STARTERS = [LAB.handsOn1, LAB.handsOn2, LAB.starterTurtle, LAB.starterJsonld, LAB.courseTurtle, ...LAB.buggy.map((bug) => bug.ttl)];
+  function startFrom(text, { before, after, note = "The text in the editor is replaced." } = {}) {
+    const go = async () => { before?.(); const ds = await loadData(text); after?.(ds); };
     const cur = $("d").value;
     if (!cur.trim() || STARTERS.includes(cur)) go();
-    else ask("Replace your text?", "The text in the editor is replaced. Graphs already in memory are kept.", "Replace", go);
+    else ask("Replace your text?", `${note} Graphs already in memory are kept.`, "Replace", go);
   }
-  $("d-h1").onclick = () => startFrom(LAB.handsOn1, () => setView("graph"));
-  $("d-h2").onclick = () => startFrom(LAB.handsOn2, () => setView("graph"));
+  $("d-h1").onclick = () => startFrom(LAB.handsOn1, { before: () => setView("graph") });
+  $("d-h2").onclick = () => startFrom(LAB.handsOn2, { before: () => setView("graph") });
   $("d-example").onclick = () => startFrom(LAB.starterJsonld);
   $("d-example-ttl").onclick = () => startFrom(LAB.starterTurtle);
   // the drawing shows only the first triples of a graph this size: open it as one table per class
-  $("d-course").onclick = () => startFrom(LAB.courseTurtle, () => setView("classes"));
+  $("d-course").onclick = () => startFrom(LAB.courseTurtle, { before: () => setView("classes") });
   $("d-open").onclick = () => $("file").click();
   $("d-new").onclick = () => {
     if (!$("d").value.trim() && !cardJson()) { loadData(""); return; }
