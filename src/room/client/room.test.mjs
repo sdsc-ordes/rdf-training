@@ -1,0 +1,90 @@
+// Tests of joinRoom against the room server, run as its own process as on the Space.
+import { after, before, test } from 'node:test'
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import WebSocket from 'ws'
+import { joinRoom, joinSections, newRoomName, roomName } from './room.mjs'
+
+const MAIN = new URL('../server/main.mjs', import.meta.url).pathname
+/** WebSocket that sends an Origin header, as a browser on the lab's page does. */
+class BrowserLike extends WebSocket {
+  constructor(url, protocols) { super(url, protocols, { origin: 'http://localhost:5173' }) }
+}
+
+let server
+let url
+before(async () => {
+  server = spawn(process.execPath, [MAIN], { env: { ...process.env, PORT: '0', HOST: '127.0.0.1', ROOM_ORIGINS: 'http://localhost:*' }, stdio: ['ignore', 'pipe', 'inherit'] })
+  url = await new Promise((resolve, reject) => {
+    server.once('exit', (code) => reject(new Error(`room server exited (${code})`)))
+    server.stdout.on('data', (chunk) => {
+      const m = /listening on ([\d.]+):(\d+)/.exec(String(chunk))
+      if (m) resolve(`ws://${m[1]}:${m[2]}`)
+    })
+  })
+})
+after(() => server.kill())
+
+async function until(check, ms = 5000) {
+  const end = Date.now() + ms
+  while (!check()) {
+    if (Date.now() > end) throw new Error(`timed out waiting for ${check}`)
+    await new Promise((r) => setTimeout(r, 20))
+  }
+}
+const join = (room, name) => joinRoom({ server: url, room, name, WebSocketPolyfill: BrowserLike })
+
+test('room names are cleaned, checked and made unique', () => {
+  assert.equal(roomName('  KG Day 1 '), 'kg-day-1')
+  assert.equal(roomName('a'), null)
+  assert.match(newRoomName('kg', new Date(2026, 11, 8)), /^kg-1208-[a-z0-9]{4}$/)
+  assert.throws(() => join('Bad Name', 'ann'), /Room names/)
+  assert.throws(() => joinRoom({ server: 'http://x', room: 'kg-ok', name: 'ann' }), /ws:\/\//)
+  assert.throws(() => join('kg-ok', '  '), /your name/)
+})
+
+test('two people share sections, their names and texts, and see each other', async () => {
+  const room = newRoomName('kg-test')
+  const ann = join(room, 'Ann')
+  const bob = join(room, 'Bob')
+  try {
+    assert.throws(() => ann.create('data', 'early'), /not loaded/)
+    await Promise.all([ann.synced, bob.synced])
+    assert.equal(ann.status.state, 'online')
+    const changes = []
+    bob.onChange((c) => changes.push(c))
+    const id = ann.create('data', 'Pasta', '@prefix ex: <http://example.org/> .\r\nex:a ex:p ex:o .')
+    const second = bob.create('data', 'Pasta') // the same name, at the same time: two sections, none lost
+    ann.create('query', 'Recipes')
+    await until(() => bob.list('data').length === 2 && ann.list('data').length === 2 && bob.list('query').length === 1)
+    assert.equal(bob.get(id).text.toString(), '@prefix ex: <http://example.org/> .\nex:a ex:p ex:o .')
+    assert.equal(bob.get(id).author, 'Ann')
+    assert.ok(changes.some((c) => c.ids.has(id) && !c.local))
+    bob.trash(id)
+    await until(() => ann.get(id).trashed)
+    assert.deepEqual(ann.list('data').map((s) => s.id), [second, id], 'trashed sections last')
+    ann.restore(id)
+    ann.rename(id, 'Pasta and sauces')
+    await until(() => bob.get(id).name === 'Pasta and sauces' && !bob.get(id).trashed)
+    ann.setFocus({ mode: 'create', section: id })
+    await until(() => bob.people().length === 2 && bob.people().some((p) => p.focus && p.focus.section === id))
+    assert.deepEqual(bob.people().map((p) => [p.name, p.me]), [['Bob', true], ['Ann', false]])
+    assert.equal(joinSections(ann.list('data').filter((s) => s.id === id).map((s) => ({ name: s.name, text: s.text.toString() }))),
+      '# ---- Pasta and sauces ----\n@prefix ex: <http://example.org/> .\nex:a ex:p ex:o .\n')
+  } finally {
+    ann.leave()
+    bob.leave()
+  }
+})
+
+test('a refused room says why and stops', async () => {
+  const stranger = joinRoom({ server: url, room: 'kg-test-refused', name: 'Eve', WebSocketPolyfill: class extends WebSocket {
+    constructor(u, p) { super(u, p, { origin: 'https://evil.example' }) }
+  } })
+  const seen = []
+  stranger.onStatus((s) => seen.push(s.state))
+  await assert.rejects(stranger.synced, /may not use this room server/)
+  assert.equal(stranger.status.state, 'closed')
+  assert.deepEqual(seen, ['closed'])
+  stranger.leave()
+})
