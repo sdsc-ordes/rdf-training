@@ -2,7 +2,7 @@
 class: references
 ---
 
-# References (1/11)
+# References (1/12)
 
 <ul class="refs">
   <li><b>Anthropic 2024</b> · Anthropic. Introducing the Model Context Protocol. 25 November 2024. <a href="https://www.anthropic.com/news/model-context-protocol">www.anthropic.com/news/model-context-protocol</a></li>
@@ -27,7 +27,7 @@ Generated from src/slides/references.toml: just refs
 class: references
 ---
 
-# References (2/11)
+# References (2/12)
 
 <ul class="refs">
   <li><b>DemocraSci 2024</b> · L. Brandenberger, J. Minder, L. Salamanca et al. DemocraSci: a parliamentary knowledge graph (4 legislative periods). Zenodo, version 0.9.0, 2024. <a href="https://doi.org/10.5281/zenodo.13920293">doi.org/10.5281/zenodo.13920293</a></li>
@@ -48,7 +48,7 @@ class: references
 class: references
 ---
 
-# References (3/11)
+# References (3/12)
 
 <ul class="refs">
   <li><b>Graphwise GraphDB 11</b> · Graphwise. GraphDB 11.1 release notes (MCP server integration). <a href="https://help.graphwise.ai/en/graphwise-release-notes/graphdb-11-1-0-release-notes.html">help.graphwise.ai/en/graphwise-release-notes/graphdb-11-1-0-release-notes.html</a></li>
@@ -69,7 +69,7 @@ class: references
 class: references
 ---
 
-# References (4/11)
+# References (4/12)
 
 <ul class="refs">
   <li><b>Ji et al. 2023</b> · Z. Ji et al. Survey of hallucination in natural language generation. ACM Computing Surveys 55(12), 2023. <a href="https://doi.org/10.1145/3571730">doi.org/10.1145/3571730</a></li>
@@ -90,7 +90,7 @@ class: references
 class: references
 ---
 
-# References (5/11)
+# References (5/12)
 
 <ul class="refs">
   <li><b>Linked Art</b> · Linked Art: a linked data model for cultural heritage, based on CIDOC-CRM. <a href="https://linked.art/">linked.art/</a></li>
@@ -111,7 +111,7 @@ class: references
 class: references
 ---
 
-# References (6/11)
+# References (6/12)
 
 <ul class="refs">
   <li><b>Neo4j GDS</b> · Neo4j. Graph Data Science Library manual. <a href="https://neo4j.com/docs/graph-data-science/current/">neo4j.com/docs/graph-data-science/current/</a></li>
@@ -132,7 +132,7 @@ class: references
 class: references
 ---
 
-# References (7/11)
+# References (7/12)
 
 <ul class="refs">
   <li><b>PoolParty</b> · Graphwise. Graph Modeling (formerly PoolParty): taxonomy and thesaurus management built on SKOS. <a href="https://graphwise.ai/components/graph-modeling/">graphwise.ai/components/graph-modeling/</a></li>
@@ -153,7 +153,7 @@ class: references
 class: references
 ---
 
-# References (8/11)
+# References (8/12)
 
 <ul class="refs">
   <li><b>Savelchev &amp; Guillermin 2019</b> · U. Savelchev, M. Guillermin. Using Amazon Neptune to build a fashion knowledge graph. AWS Finland meetup, September 2019 (slides). <a href="https://www.slideshare.net/alterrebe/aws-finland-september-meetup-using-amazon-neptune-to-build-fashion-knowledge-graph">www.slideshare.net/alterrebe/aws-finland-september-meetup-using-amazon-neptune-to-build-fashion-knowledge-graph</a></li>
@@ -174,7 +174,7 @@ class: references
 class: references
 ---
 
-# References (9/11)
+# References (9/12)
 
 <ul class="refs">
   <li><b>Stellato et al. 2020</b> · A. Stellato et al. VocBench 3: a collaborative Semantic Web editor for ontologies, thesauri and lexicons. Semantic Web 11(5), 2020. <a href="https://doi.org/10.3233/SW-200370">doi.org/10.3233/SW-200370</a></li>
@@ -195,12 +195,13 @@ class: references
 class: references
 ---
 
-# References (10/11)
+# References (10/12)
 
 <ul class="refs">
   <li><b>W3C OWL 2 Conformance</b> · OWL 2 Web Ontology Language conformance (second edition). W3C Recommendation, 2012. Section 2.1.1: syntactic conformance of OWL 2 DL, EL, QL and RL documents. <a href="https://www.w3.org/TR/owl2-conformance/">www.w3.org/TR/owl2-conformance/</a></li>
   <li><b>W3C OWL 2 Overview</b> · OWL 2 Web Ontology Language document overview (second edition). W3C Recommendation, 2012. <a href="https://www.w3.org/TR/owl2-overview/">www.w3.org/TR/owl2-overview/</a></li>
   <li><b>W3C OWL 2 Profiles</b> · OWL 2 Web Ontology Language Profiles (second edition). W3C Recommendation, 2012. Section 4.3: reasoning in OWL 2 RL using rules. <a href="https://www.w3.org/TR/owl2-profiles/">www.w3.org/TR/owl2-profiles/</a></li>
+  <li><b>W3C OWL 2 Structural Spec</b> · OWL 2 Web Ontology Language structural specification and functional-style syntax (second edition). W3C Recommendation, 2012. Section 3.2: ontology documents accessible via the ontology IRI; section 3.6: imports retrieved from that IRI. <a href="https://www.w3.org/TR/owl2-syntax/">www.w3.org/TR/owl2-syntax/</a></li>
   <li><b>W3C PROV-O</b> · PROV-O: the PROV Ontology. W3C Recommendation, 2013. <a href="https://www.w3.org/TR/prov-o/">www.w3.org/TR/prov-o/</a></li>
   <li><b>W3C RDF 1.1 Concepts</b> · RDF 1.1 Concepts and Abstract Syntax. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf11-concepts/">www.w3.org/TR/rdf11-concepts/</a></li>
   <li><b>W3C RDF 1.1 Semantics</b> · RDF 1.1 Semantics. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf11-mt/">www.w3.org/TR/rdf11-mt/</a></li>
@@ -209,16 +210,16 @@ class: references
   <li><b>W3C RDF Schema 1.1</b> · RDF Schema 1.1. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf-schema/">www.w3.org/TR/rdf-schema/</a></li>
   <li><b>W3C SHACL</b> · Shapes Constraint Language (SHACL). W3C Recommendation, 2017. <a href="https://www.w3.org/TR/shacl/">www.w3.org/TR/shacl/</a></li>
   <li><b>W3C SHACL 1.2</b> · SHACL 1.2 Core. W3C Working Draft, 2 November 2026. <a href="https://www.w3.org/TR/shacl12-core/">www.w3.org/TR/shacl12-core/</a></li>
-  <li><b>W3C SHACL 1.2 Inference Rules</b> · SHACL 1.2 Inference Rules. W3C Working Draft, 28 October 2026. <a href="https://www.w3.org/TR/shacl12-inference-rules/">www.w3.org/TR/shacl12-inference-rules/</a></li>
 </ul>
 
 ---
 class: references
 ---
 
-# References (11/11)
+# References (11/12)
 
 <ul class="refs">
+  <li><b>W3C SHACL 1.2 Inference Rules</b> · SHACL 1.2 Inference Rules. W3C Working Draft, 28 October 2026. <a href="https://www.w3.org/TR/shacl12-inference-rules/">www.w3.org/TR/shacl12-inference-rules/</a></li>
   <li><b>W3C SHACL-AF</b> · SHACL Advanced Features (rules, node expressions, functions). W3C Working Group Note, 2017. <a href="https://www.w3.org/TR/shacl-af/">www.w3.org/TR/shacl-af/</a></li>
   <li><b>W3C SKOS</b> · SKOS Simple Knowledge Organization System Reference. W3C Recommendation, 2009. <a href="https://www.w3.org/TR/skos-reference/">www.w3.org/TR/skos-reference/</a></li>
   <li><b>W3C SPARQL 1.1</b> · SPARQL 1.1 Query Language, Federated Query and Protocol. W3C Recommendations, 2013. <a href="https://www.w3.org/TR/sparql11-overview/">www.w3.org/TR/sparql11-overview/</a></li>
@@ -230,5 +231,14 @@ class: references
   <li><b>Wikidata WDQS 2026</b> · Wikidata. WDQS backend update: replacing Blazegraph with QLever. 2026. <a href="https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Backend_Replacement">www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Backend_Replacement</a></li>
   <li><b>Winston et al. 1987</b> · M. E. Winston, R. Chaffin, D. Herrmann. A taxonomy of part-whole relations. Cognitive Science 11(4), 1987. <a href="https://doi.org/10.1207/s15516709cog1104_2">doi.org/10.1207/s15516709cog1104_2</a></li>
   <li><b>Zhao et al. 2026</b> · W. Zhao et al. An agentic system for rare disease diagnosis with traceable reasoning (DeepRare). Nature, 2026. <a href="https://doi.org/10.1038/s41586-025-10097-9">doi.org/10.1038/s41586-025-10097-9</a></li>
+</ul>
+
+---
+class: references
+---
+
+# References (12/12)
+
+<ul class="refs">
   <li><b>Zheng et al. 2023</b> · L. Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. NeurIPS 2023. <a href="https://arxiv.org/abs/2306.05685">arxiv.org/abs/2306.05685</a></li>
 </ul>

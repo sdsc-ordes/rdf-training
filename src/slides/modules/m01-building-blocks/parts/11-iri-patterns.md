@@ -47,7 +47,25 @@ minutes: 3
   </div>
 </div>
 
-<p class="fine">Sources: W3C Cool URIs 2008 · Berners-Lee 1998 · Berners-Lee 2006 · w3id.org · schema.org style guide</p>
+<div v-click class="popup side-quest iri-popup">
+<p><b>Opening an IRI</b></p>
+
+```mermaid {scale: 0.5}
+graph LR
+  I["wikidata.org/entity/Q29"] -->|browser| P["wikidata.org/wiki/Q29<br/>web page"]
+  I -->|RDF tool| T["…/EntityData/Q29.ttl<br/>Turtle"]
+```
+
+<p><code>owl:imports</code> loads an ontology the same way</p>
+
+```mermaid {scale: 0.5}
+graph LR
+  O["owl:imports<br/>purl.org/dc/terms/"] -->|redirect| D["dublincore.org/…<br/>dublin_core_terms.ttl"]
+```
+
+</div>
+
+<p class="fine">Sources: W3C Cool URIs 2008 · Berners-Lee 1998 · Berners-Lee 2006 · w3id.org · schema.org style guide · W3C OWL 2 Structural Spec</p>
 
 <!--
 1. HTTPS on a domain that will outlive the project, or a redirect service such as w3id.org: the IRI stays, and where it points can change. RML uses w3id.org.
@@ -57,6 +75,11 @@ minutes: 3
    an RDF client gets …/Special:EntityData/Q29.ttl. That file has triples about both: the document has a licence (CC0) and a last-modified date,
    Spain has a capital (Madrid) and a population. With one IRI for both, the graph would say that Spain is licensed CC0.
    DBpedia does the same: /resource/Berlin, /page/Berlin, /data/Berlin.ttl.
+   On click, the popup: the server redirects (HTTP 303, "See Other") and picks the target from what the client asks for: HTML or Turtle.
+   owl:imports works the same way. OWL 2 says an ontology document SHOULD be accessible via its ontology IRI over HTTP, and imports retrieve it from there.
+   Dublin Core: purl.org/dc/terms/ goes through purl.org (a redirect service, now run by the Internet Archive) to dublincore.org,
+   which sends Turtle to tools and HTML to browsers. The hosting moved; the IRI that ontologies import stayed the same.
+   Importing an ontology IRI gets the current release; importing a version IRI (owl:versionIRI) pins one release.
 4. Opening the IRI returns a description: HTML for people, RDF for programs (Linked Data rule 3). The DBpedia IRI does both; the URN names a book but cannot be opened.
    The course IRIs do not resolve yet: GitHub Pages cannot redirect.
 5. Vocabulary and data differ in size, owner and pace of change. This course uses /vocab/ and /id/.

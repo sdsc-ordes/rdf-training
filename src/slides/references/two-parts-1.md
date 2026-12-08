@@ -136,6 +136,7 @@ class: references
 
 <ul class="refs">
   <li><b>W3C OWL 2 Profiles</b> · OWL 2 Web Ontology Language Profiles (second edition). W3C Recommendation, 2012. Section 4.3: reasoning in OWL 2 RL using rules. <a href="https://www.w3.org/TR/owl2-profiles/">www.w3.org/TR/owl2-profiles/</a></li>
+  <li><b>W3C OWL 2 Structural Spec</b> · OWL 2 Web Ontology Language structural specification and functional-style syntax (second edition). W3C Recommendation, 2012. Section 3.2: ontology documents accessible via the ontology IRI; section 3.6: imports retrieved from that IRI. <a href="https://www.w3.org/TR/owl2-syntax/">www.w3.org/TR/owl2-syntax/</a></li>
   <li><b>W3C PROV-O</b> · PROV-O: the PROV Ontology. W3C Recommendation, 2013. <a href="https://www.w3.org/TR/prov-o/">www.w3.org/TR/prov-o/</a></li>
   <li><b>W3C RDF 1.1 Concepts</b> · RDF 1.1 Concepts and Abstract Syntax. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf11-concepts/">www.w3.org/TR/rdf11-concepts/</a></li>
   <li><b>W3C RDF 1.1 Semantics</b> · RDF 1.1 Semantics. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf11-mt/">www.w3.org/TR/rdf11-mt/</a></li>
@@ -146,7 +147,6 @@ class: references
   <li><b>W3C SHACL 1.2</b> · SHACL 1.2 Core. W3C Working Draft, 2 November 2026. <a href="https://www.w3.org/TR/shacl12-core/">www.w3.org/TR/shacl12-core/</a></li>
   <li><b>W3C SHACL 1.2 Inference Rules</b> · SHACL 1.2 Inference Rules. W3C Working Draft, 28 October 2026. <a href="https://www.w3.org/TR/shacl12-inference-rules/">www.w3.org/TR/shacl12-inference-rules/</a></li>
   <li><b>W3C SHACL-AF</b> · SHACL Advanced Features (rules, node expressions, functions). W3C Working Group Note, 2017. <a href="https://www.w3.org/TR/shacl-af/">www.w3.org/TR/shacl-af/</a></li>
-  <li><b>W3C SKOS</b> · SKOS Simple Knowledge Organization System Reference. W3C Recommendation, 2009. <a href="https://www.w3.org/TR/skos-reference/">www.w3.org/TR/skos-reference/</a></li>
 </ul>
 
 ---
@@ -156,6 +156,7 @@ class: references
 # References (8/8)
 
 <ul class="refs">
+  <li><b>W3C SKOS</b> · SKOS Simple Knowledge Organization System Reference. W3C Recommendation, 2009. <a href="https://www.w3.org/TR/skos-reference/">www.w3.org/TR/skos-reference/</a></li>
   <li><b>W3C SPARQL 1.1</b> · SPARQL 1.1 Query Language, Federated Query and Protocol. W3C Recommendations, 2013. <a href="https://www.w3.org/TR/sparql11-overview/">www.w3.org/TR/sparql11-overview/</a></li>
   <li><b>W3C SPARQL 1.2</b> · SPARQL 1.2 Query Language. W3C Working Draft, 1 November 2026. <a href="https://www.w3.org/TR/sparql12-query/">www.w3.org/TR/sparql12-query/</a></li>
   <li><b>W3C SPARQL 1.2 RL</b> · SPARQL 1.2 RL: a Datalog-style rules language for RDF. W3C Working Draft, 31 October 2026. <a href="https://www.w3.org/TR/sparql12-rl/">www.w3.org/TR/sparql12-rl/</a></li>

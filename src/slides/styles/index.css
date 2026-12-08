@@ -87,6 +87,9 @@ html.dark { --rule-ok: #A9D77F; --rule-no: #E57373; }
 .side-quest p { margin: 0.3rem 0; }
 .slidev-layout .side-quest pre { padding: 0.5rem 0.7rem !important; }
 .slidev-layout .side-quest .code-prefixes { display: none; }
+/* The redirect popup on the IRI design slide: two small diagrams, wider than a code side quest. */
+.iri-popup { width: 24rem; top: 6rem; }
+.iri-popup p + p { margin-top: 0.6rem; }
 
 /* Code popup over the lower part of a slide, shown on click (e.g. the N-Triples form of a Turtle example).
    Long lines wrap so the listing stays inside the slide. */

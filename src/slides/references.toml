@@ -412,6 +412,10 @@ url = "https://www.w3.org/TR/owl2-overview/"
 text = "OWL 2 Web Ontology Language Profiles (second edition). W3C Recommendation, 2012. Section 4.3: reasoning in OWL 2 RL using rules."
 url = "https://www.w3.org/TR/owl2-profiles/"
 
+["W3C OWL 2 Structural Spec"]
+text = "OWL 2 Web Ontology Language structural specification and functional-style syntax (second edition). W3C Recommendation, 2012. Section 3.2: ontology documents accessible via the ontology IRI; section 3.6: imports retrieved from that IRI."
+url = "https://www.w3.org/TR/owl2-syntax/"
+
 ["W3C PROV-O"]
 text = "PROV-O: the PROV Ontology. W3C Recommendation, 2013."
 url = "https://www.w3.org/TR/prov-o/"
