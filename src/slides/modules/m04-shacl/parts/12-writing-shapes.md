@@ -8,8 +8,8 @@ minutes: 2
   <div class="tgroup">
     <h3>Web editors, commercial</h3>
     <div class="tools">
-      <span class="tool"><b>TopBraid EDG</b><small>now TQ Data Foundation</small></span>
-      <span class="tool"><b>metaphactory</b></span>
+      <span class="tool"><img src="/logos/topquadrant.svg" alt="" /><b>TopBraid EDG</b><small>now TQ Data Foundation</small></span>
+      <span class="tool"><img src="/logos/metaphactory.svg" alt="" /><b>metaphactory</b></span>
     </div>
   </div>
   <div class="tgroup">
@@ -22,8 +22,8 @@ minutes: 2
   <div class="tgroup">
     <h3>From a model</h3>
     <div class="tools">
-      <span class="tool"><b>LinkML</b><small>YAML, gen-shacl</small></span>
-      <span class="tool"><b>Astrea</b><small>OWL, research prototype</small></span>
+      <span class="tool"><img src="/logos/linkml.png" alt="" /><b>LinkML</b><small>YAML, gen-shacl</small></span>
+      <span class="tool"><img src="/logos/astrea.png" alt="" /><b>Astrea</b><small>OWL, research prototype</small></span>
     </div>
   </div>
   <div class="tgroup">

@@ -8,16 +8,16 @@ minutes: 2
   <div class="tgroup">
     <h3>Edit</h3>
     <div class="tools">
-      <span class="tool"><b>Protégé</b><small>+ WebProtégé, with reasoners</small></span>
-      <span class="tool"><b>VocBench 3</b><small>OWL and SKOS, on the web</small></span>
-      <span class="tool"><b>VS Code</b><small>+ RDF extensions</small></span>
+      <span class="tool"><img src="/logos/protege.svg" alt="" /><b>Protégé</b><small>+ WebProtégé, with reasoners</small></span>
+      <span class="tool"><img src="/logos/vocbench.png" alt="" /><b>VocBench 3</b><small>OWL and SKOS, on the web</small></span>
+      <span class="tool"><img src="/logos/vscode.svg" alt="" /><b>VS Code</b><small>+ RDF extensions</small></span>
     </div>
   </div>
   <div class="tgroup">
     <h3>Draw or generate</h3>
     <div class="tools">
-      <span class="tool"><b>Chowlk</b><small>diagram → OWL</small></span>
-      <span class="tool"><b>LinkML</b><small>YAML → RDF, SHACL, JSON Schema</small></span>
+      <span class="tool"><img src="/logos/chowlk.png" alt="" /><b>Chowlk</b><small>diagram → OWL</small></span>
+      <span class="tool"><img src="/logos/linkml.png" alt="" /><b>LinkML</b><small>YAML → RDF, SHACL, JSON Schema</small></span>
       <span class="tool"><b>SHACL Play!</b><small>spreadsheet → shapes</small></span>
       <span class="tool"><b>Any LLM</b><small>a first draft to check</small></span>
     </div>
@@ -27,15 +27,15 @@ minutes: 2
     <div class="tools">
       <span class="tool"><b>WebVOWL</b><small>ontology as a diagram</small></span>
       <span class="tool"><b>pyLODE</b><small>documentation pages</small></span>
-      <span class="tool"><b>Widoco</b><small>documentation pages</small></span>
+      <span class="tool"><img src="/logos/widoco.png" alt="" /><b>Widoco</b><small>documentation pages</small></span>
     </div>
   </div>
   <div class="tgroup">
     <h3>Team platforms, commercial</h3>
     <div class="tools">
-      <span class="tool"><b>TopBraid EDG</b></span>
-      <span class="tool"><b>metaphactory</b></span>
-      <span class="tool"><b>PoolParty</b></span>
+      <span class="tool"><img src="/logos/topquadrant.svg" alt="" /><b>TopBraid EDG</b></span>
+      <span class="tool"><img src="/logos/metaphactory.svg" alt="" /><b>metaphactory</b></span>
+      <span class="tool"><img src="/logos/poolparty.svg" alt="" /><b>PoolParty</b></span>
     </div>
   </div>
 </div>
@@ -44,6 +44,7 @@ minutes: 2
 
 <!--
 Tools in the picture: Protégé and WebProtégé (WebProtégé runs in the browser, for teams); VocBench 3 (web editor for OWL ontologies and SKOS thesauri, used for EuroVoc and AGROVOC); VS Code with RDF extensions for Turtle and SPARQL; Chowlk (draw in diagrams.net, convert to OWL); LinkML (model in YAML, generate RDF, SHACL, JSON Schema and Python); SHACL Play! (write shapes in a spreadsheet, document and draw them, more in module 4); WebVOWL; pyLODE and Widoco for documentation pages; TopBraid EDG, metaphactory, PoolParty as commercial platforms; any LLM for a first draft (module 5).
+WebVOWL's old domains (vowl.visualdataweb.org) now serve an unrelated site; the live instance is service.tib.eu/webvowl.
 Start with a text editor and Turtle; move to Protégé when you need OWL reasoning,
 to LinkML when your users think in tables and JSON.
 WebProtégé has a free public instance at webprotege.stanford.edu. VocBench: the EU Publications Office maintains EuroVoc with it (op.europa.eu/web/eu-vocabularies/vocbench), FAO maintains AGROVOC.
