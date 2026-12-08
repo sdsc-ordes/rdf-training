@@ -84,7 +84,7 @@ minutes: 2
 <p class="case-note">Retrospective study; not yet tested in clinical practice</p>
 </div>
   <div class="sdsc-kpis">
-    <div class="sdsc-kpi"><b>40+</b><span>tools, including HPO, Orphanet, OMIM and Exomiser</span></div>
+    <div class="sdsc-kpi"><b>40+</b><span>tools: HPO term extraction, mapping to Orphanet and OMIM, Exomiser</span></div>
     <div class="sdsc-kpi"><b>95.4%</b><span>of expert reviews agreed with its cited evidence</span></div>
   </div>
 </div>
