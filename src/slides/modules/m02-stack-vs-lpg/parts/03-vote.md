@@ -31,13 +31,48 @@ minutes: 2
 <div class="sdsc-takeaway">Ask whether people outside your application will use the data.</div>
 </div>
 
-<p class="fine">Sources: W3C RDF 1.1 Concepts · W3C JSON-LD 1.1 · W3C SHACL · Neo4j Cypher 25 · Neo4j GDS</p>
+<div v-click class="popup code-popup path-popup">
+<p><b>Money from account A in 1 to 4 transfers, each over 1,000 CHF</b></p>
+<div class="popup-pair">
+<div>
+<p class="lbl">Property graph (Cypher)</p>
+
+```cypher
+MATCH p = (:Account {id: 'A'})-[:TRANSFER*1..4]->(x)
+WHERE all(t IN relationships(p) WHERE t.amount > 1000)
+RETURN p
+```
+
+</div>
+<div>
+<p class="lbl">RDF (SPARQL)</p>
+
+```sparql
+PREFIX ex: <http://example.org/>
+# 2 transfers only: write out 1, 3 and 4 too, joined with UNION
+SELECT ?y WHERE {
+  ?t1 ex:from ex:A ; ex:to ?x ; ex:amount ?a1 .
+  ?t2 ex:from ?x ; ex:to ?y ; ex:amount ?a2 .
+  FILTER(?a1 > 1000 && ?a2 > 1000)
+}
+```
+
+</div>
+</div>
+</div>
+
+<p class="fine">Sources: W3C RDF 1.1 Concepts · W3C JSON-LD 1.1 · W3C SHACL · W3C SPARQL 1.1 · Neo4j Cypher 25 · Neo4j GDS</p>
 
 <!--
 Show of hands before each reveal. There are no wrong answers if people can give a reason.
-The fourth click shows the summary cards.
+The fourth click shows the summary cards; the fifth, the same path query in Cypher and SPARQL.
 RDF: shared IRIs mean no key mapping when merging; W3C standards and JSON-LD for reuse; SHACL shapes run on any SHACL engine.
 Property graph: the app team defines labels and constraints; edge filters over many hops suit fraud rings and recommendations;
 algorithm libraries (shortest path, PageRank, community detection) ship with Neo4j GDS and Memgraph MAGE, rarely with triplestores.
+Why the last two property-graph points hold:
+1. Edge values sit on the edge. In RDF they need an extra node, so each hop becomes about three triple patterns.
+2. Neo4j and Memgraph store direct links from each node to its edges ("index-free adjacency"): a hop follows a pointer. A triplestore looks up a sorted index and joins; for broad analytical queries modern triplestores can be faster.
+3. Cypher and GQL put a condition on every hop and return the path. SPARQL property paths (ex:transfer+) follow predicates only: no filter along the way, no hop range, no path returned (fifth click).
+4. Algorithm libraries (Neo4j GDS, Memgraph MAGE) copy the graph into compact in-memory arrays, weights included, and run in parallel. SPARQL is not built for iterative algorithms such as PageRank; with RDF, export to NetworkX or igraph.
 Mixed setups exist: keep the shared model in RDF and load a copy into Neo4j with neosemantics for app queries.
 -->

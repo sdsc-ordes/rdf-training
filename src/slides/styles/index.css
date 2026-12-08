@@ -97,6 +97,9 @@ html.dark { --rule-ok: #A9D77F; --rule-no: #E57373; --rule-warn: #EDB459; }
 .code-popup { position: absolute; left: 3.4rem; right: 3.4rem; bottom: 3.6rem; --slidev-code-font-size: 0.56rem; --slidev-code-margin: 0.4rem 0 0; }
 .code-popup p { margin: 0; }
 .slidev-layout .code-popup pre { padding: 0.5rem 0.7rem !important; }
+/* Two listings side by side in a code popup, each under a small label. */
+.popup-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.3rem; }
+.slidev-layout .code-popup p.lbl { margin-top: 0.2rem; font-size: 0.7rem; color: var(--sdsc-text-grey); }
 .slidev-layout .code-popup :is(pre, code) { white-space: pre-wrap; overflow-wrap: anywhere; }
 .slidev-layout .code-popup .line { display: inline-block; vertical-align: top; padding-left: 2em; text-indent: -2em; }
 .slidev-layout .code-popup .line > span { white-space: nowrap; }
