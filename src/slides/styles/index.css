@@ -337,3 +337,21 @@ html.dark .bars { --bar-base: #5E5E5E; }
 .ingest .how .ok::before { content: "\2713"; color: var(--rule-ok); }
 .ingest .how .no::before { content: "\2717"; color: var(--rule-no); }
 .ingest .kg { grid-column: 5; grid-row: 1 / span 4; align-self: stretch; display: flex; align-items: center; justify-content: center; padding: 0.6rem; border-radius: 0.4rem; background: var(--sdsc-primary); color: var(--sdsc-text-on-dark); font-family: var(--sdsc-font-heading); font-weight: 600; text-align: center; }
+/* Reusing vocabularies: one recipe, each term marked by the vocabulary it comes from.
+   Categorical slots 1-5 of the validated reference palette, stepped per mode; text keeps the text colour. */
+:root { --voc-1: #257de0; --voc-2: #f47230; --voc-3: #00b894; --voc-4: #f2a600; --voc-5: #ee7fac; }
+html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e05; --voc-5: #e24d8b; }
+.vocab-mix { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.6rem; align-items: center; margin-top: 0.8rem; }
+.slidev-layout pre.vocab-code { margin: 0; padding: 0.8rem 1rem; border-radius: 0.35rem; background: var(--sdsc-background-alt); font-family: var(--sdsc-font-mono); font-size: 0.72rem; line-height: 1.75; white-space: pre; }
+.vocab-code .vc { border-bottom: 0.2em solid; }
+.vocab-code .cm { color: var(--sdsc-text-grey); }
+.vc-1 { border-color: var(--voc-1); } .vc-2 { border-color: var(--voc-2); } .vc-3 { border-color: var(--voc-3); } .vc-4 { border-color: var(--voc-4); } .vc-5 { border-color: var(--voc-5); }
+.vocab-legend > div { display: grid; grid-template-columns: 0.9rem 1fr; column-gap: 0.6rem; padding: 0.35rem 0; border-top: 1px solid var(--sdsc-border); }
+.vocab-legend > div:first-child { border-top: 0; }
+.vocab-legend i { grid-row: span 2; align-self: center; width: 0.9rem; height: 0.9rem; border-radius: 0.2rem; }
+.vocab-legend i.vc-1 { background: var(--voc-1); } .vocab-legend i.vc-2 { background: var(--voc-2); } .vocab-legend i.vc-3 { background: var(--voc-3); } .vocab-legend i.vc-4 { background: var(--voc-4); } .vocab-legend i.vc-5 { background: var(--voc-5); }
+.vocab-legend b { font-family: var(--sdsc-font-heading); font-size: 0.85rem; font-weight: 600; }
+.vocab-legend span { font-size: 0.75rem; color: var(--sdsc-text-grey); }
+.quote-overlay.mco { display: grid; grid-template-columns: 15rem 1fr; gap: 1.2rem; align-items: center; width: 36rem; padding: 0.8rem 1rem; }
+.quote-overlay.mco img { display: block; width: 100%; border-radius: 0.25rem; }
+.quote-overlay.mco p { margin: 0.2rem 0; }
