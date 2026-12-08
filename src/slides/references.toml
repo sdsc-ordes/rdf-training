@@ -85,6 +85,10 @@ url = "https://doi.org/10.1007/978-3-319-68204-4_9"
 text = "Genomics England. Exomiser. Research Environment documentation, 2024."
 url = "https://re-docs.genomicsengland.co.uk/exomiser/"
 
+["git-metadata-extractor"]
+text = "Imaging Plaza. git-metadata-extractor: metadata extraction from GitHub repositories. GitHub repository, 2026."
+url = "https://github.com/Imaging-Plaza/git-metadata-extractor"
+
 ["Google Search Central"]
 text = "Google. Introduction to structured data markup in Google Search. Google Search Central."
 url = "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
@@ -240,6 +244,14 @@ url = "https://protege.stanford.edu/publications/ontology_development/ontology10
 ["Noy & Rector 2006"]
 text = "N. Noy, A. Rector. Defining n-ary relations on the Semantic Web. W3C Working Group Note, 2006."
 url = "https://www.w3.org/TR/swbp-n-aryRelations/"
+
+["Open Pulse 2026"]
+text = "SDSC. Open Pulse. GitHub repository sdsc-ordes/open-pulse, 2026."
+url = "https://github.com/sdsc-ordes/open-pulse"
+
+["Open Pulse Ontology 2026"]
+text = "SDSC. Open Pulse Ontology, version 3.0.0. GitHub repository sdsc-ordes/open-pulse-ontology, 2026."
+url = "https://github.com/sdsc-ordes/open-pulse-ontology"
 
 ["OpenRefine"]
 text = "OpenRefine documentation: reconciling."
