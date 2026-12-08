@@ -413,3 +413,6 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 .slidev-layout .repair p.default { margin-top: 0.4rem; font-size: 0.66rem; color: var(--sdsc-text-grey); }
 .slidev-layout .repair + .sdsc-features { margin-top: 1rem; }
 .sdsc-feature del { text-decoration-color: var(--rule-no); }
+/* A link that opens the slide's query in the RETE lab, for a live demo. */
+.slidev-layout p.lab-link { margin-top: 0.6rem; font-size: 0.85rem; }
+.slidev-layout p.lab-link a { padding: 0.2rem 0.6rem; border: 1px solid var(--sdsc-primary); border-radius: 0.3rem; color: var(--sdsc-primary); text-decoration: none; }
