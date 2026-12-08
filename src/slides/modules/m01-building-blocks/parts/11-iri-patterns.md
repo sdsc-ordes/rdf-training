@@ -17,12 +17,12 @@ minutes: 3
   </div>
   <div>
     <b>3 · One IRI per thing</b>
-    <span class="ok"><code>…/id/alice</code><small>the person</small></span>
-    <span class="ok"><code>…/doc/alice</code><small>her web page</small></span>
+    <span class="ok"><code>wikidata.org/entity/Q29</code><small>Spain</small></span>
+    <span class="ok"><code>wikidata.org/wiki/Q29</code><small>its web page</small></span>
   </div>
   <div>
     <b>4 · Resolvable</b>
-    <span class="ok"><code>wikidata.org/entity/Q29</code></span>
+    <span class="ok"><code>dbpedia.org/resource/Berlin</code></span>
     <span class="no"><code>urn:isbn:0451450523</code></span>
   </div>
   <div>
@@ -53,8 +53,11 @@ minutes: 3
 1. HTTPS on a domain that will outlive the project, or a redirect service such as w3id.org: the IRI stays, and where it points can change. RML uses w3id.org.
 2. Data elsewhere links to the IRI. Leave out version, status (draft, final), author, department, file extension and software (.php, cgi).
    A creation date is fine, because it never changes: rdf: is …/1999/02/22-rdf-syntax-ns#. The version goes in the data: owl:versionInfo "0.2".
-3. A person and her web page are two resources. Servers keep them apart with a redirect from /id/ to /doc/, or with a # IRI (…/people#alice).
-4. Opening the IRI returns a description: HTML for people, RDF for programs (Linked Data rule 3). The URN names a book but cannot be opened.
+3. Spain and the page about Spain are two resources. A browser opening wikidata.org/entity/Q29 is redirected to wikidata.org/wiki/Q29;
+   an RDF client gets …/Special:EntityData/Q29.ttl. That file has triples about both: the document has a licence (CC0) and a last-modified date,
+   Spain has a capital (Madrid) and a population. With one IRI for both, the graph would say that Spain is licensed CC0.
+   DBpedia does the same: /resource/Berlin, /page/Berlin, /data/Berlin.ttl.
+4. Opening the IRI returns a description: HTML for people, RDF for programs (Linked Data rule 3). The DBpedia IRI does both; the URN names a book but cannot be opened.
    The course IRIs do not resolve yet: GitHub Pages cannot redirect.
 5. Vocabulary and data differ in size, owner and pace of change. This course uses /vocab/ and /id/.
 6. A readable IRI is wrong once the name changes; Wikidata's Q-numbers never need to. A middle way: build the IRI from a stable key such as a database ID.
