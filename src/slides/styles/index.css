@@ -427,7 +427,6 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 .op-step.prov { border-style: dashed; border-color: var(--sdsc-primary); }
 .op-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
 .slidev-layout p.op-store { margin-top: 0.4rem; font-size: 0.66rem; color: var(--sdsc-text-grey); text-align: center; }
-.slidev-layout .op-ladder p.op-head { margin: 0 0 0.3rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sdsc-text-grey); }
 .op-ladder > div { display: grid; grid-template-columns: 1.4rem 1fr auto; column-gap: 0.6rem; row-gap: 0.1rem; padding: 0.45rem 0; border-top: 1px solid var(--sdsc-border); }
 .op-ladder > div > b { grid-row: span 2; font-family: var(--sdsc-font-heading); font-size: 1.2rem; color: var(--sdsc-primary); }
 .op-ladder .q { font-size: 0.85rem; font-weight: 600; }

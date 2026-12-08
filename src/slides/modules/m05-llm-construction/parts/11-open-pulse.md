@@ -3,7 +3,7 @@ minutes: 3
 class: no-prefixes
 ---
 
-# Open Pulse: where each fact came from
+# How we did this in Open Pulse
 
 <div class="op">
 <div class="op-pipe">
@@ -22,7 +22,6 @@ class: no-prefixes
   <p class="op-store">All in one Oxigraph store, queried with SPARQL</p>
 </div>
 <div class="op-ladder">
-  <p class="op-head">Four questions, from coarse to fine</p>
   <div><b>1</b><span class="q">Which source said this, in which run?</span><span class="how">The named graph <code>urn:pulse:output:&lt;run&gt;:&lt;platform&gt;</code></span><span class="tag">named graph</span></div>
   <div><b>2</b><span class="q">When, with which tool version? Did the source answer?</span><span class="how">PROV-O: <code>pulse:ExtractionRun</code>, <code>pulse:retrievalStatus</code></span><span class="tag">PROV-O</span></div>
   <div><b>3</b><span class="q">Which step and which API call made this triple?</span><span class="how">An evidence graph: one <code>rdf:Statement</code> per triple</span><span class="tag">classic reification</span></div>
@@ -64,7 +63,7 @@ Draft graph: one named graph per source per run, never rewritten. Its shapes are
 Unifier: groups records about the same entity, matching on ORCID, then ROR, then GitHub handle. Each property has a merge rule: union for lists (an organization's units), one winner (a name), max or min (contribution counts), latest observation wins for values that drift (stars, the licence).
 Identity links use skos:exactMatch. owl:sameAs would let a reasoner merge two people's per-source facts, which the draft graph exists to keep apart.
 Canonical graph: computed from the draft graph alone and rebuilt on every pass. It is checked against closed shapes before it replaces the old one, so a bad pass leaves the previous valid graph in place.
-Right, the four questions, each with a different mechanism. Three of them are approaches from the statements-about-statements slide in module 2.
+Right, four provenance questions, each answered by a different mechanism. Three of them are approaches from the statements-about-statements slide in module 2.
 1: the named graph's IRI is itself a pulse:ExtractionOutput. An entity described by two sources is split into one copy per source.
 2: a pulse:ExtractionRun with start and end times and seeds, pulse:extractedBy a versioned prov:SoftwareAgent, prov:used a pulse:SourceSnapshot. pulse:retrievalStatus is answered, partially answered, refused or skipped, so "the source has no record" differs from "the source refused to answer".
 3: the evidence graph urn:pulse:run:<run>#evidence links each triple to the pipeline stage that made it and the provider call it used. A matching query result shows the source was asked; only a checked citation shows a value was copied from it.
