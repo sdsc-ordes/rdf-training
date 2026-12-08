@@ -10,7 +10,7 @@ minutes: 3
   <div class="src">SQL database</div><i>→</i>
   <div class="how"><b>Ontop</b><span class="ok">virtual graph, always fresh</span><span class="no">SQL sources only</span></div><i>→</i>
   <div class="src">JSON you already publish</div><i>→</i>
-  <div class="how"><b>JSON-LD context</b><span class="ok">developers keep plain JSON</span><span class="no">unmapped keys dropped silently</span></div><i>→</i>
+  <div class="how"><b>JSON-LD context</b><span class="ok">developers keep plain JSON</span><span class="no">What happens to your unmapped keys?</span></div><i>→</i>
   <div class="src">PDFs, prose</div><i>→</i>
   <div class="how"><b>LLM extraction + SHACL</b><span class="ok">reaches facts in text</span><span class="no">invents facts; costs per document</span></div><i>→</i>
   <div class="kg">Knowledge graph</div>
