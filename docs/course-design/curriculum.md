@@ -46,7 +46,7 @@ Minutes = core / full. In the full day M09 runs before M08, so the day closes wi
 
 ### M03 Modelling and reuse (5 / 25)
 - Core: CQs → nouns/verbs → classes/properties; class/property/individual/literal; reuse first (schema.org, Wikidata, QUDT, SKOS); schema vs instance layer; steps 0–4 (step 0: write CQs)
-- Ext: taxonomy vs meronomy; enumerations (RestrictedDiet, SKOS, `sh:in`); SKOS next to the ontology and shapes (concepts are individuals, `skos:broader` is not `rdfs:subClassOf`, shapes check `skos:inScheme`); strings → things (`schema:recipeIngredient` is text); n-ary `rec:IngredientUsage`; blank vs named nodes; IRI strategy; language tags; domain/range infer, they don't constrain; synonyms (rocket/arugula); class or individual (Fuji); when OWL pays off
+- Ext: taxonomy vs meronomy; enumerations (RestrictedDiet, SKOS, `sh:in`); SKOS next to the ontology and shapes (concepts are individuals, `skos:broader` is not `rdfs:subClassOf`, shapes check `skos:inScheme`); strings → things (`schema:recipeIngredient` is text); n-ary `rec:IngredientUsage`; blank vs named nodes; IRI strategy; language tags; synonyms (rocket/arugula); class or individual (Fuji); when OWL pays off
 - Interaction: sort Fuji, apple, vegan, "30 minutes", Spain, contains, Rösti, gluten, Robin, grams into class/property/individual/literal
 - Takeaway: *Start from your questions, reuse before you invent, turn queryable strings into things.*
 
@@ -95,7 +95,7 @@ Minutes = core / full. In the full day M09 runs before M08, so the day closes wi
 
 ### M06 SPARQL (5 / 20)
 - Core: a query is a Turtle-like pattern with variables; SELECT anatomy on CQ1; where to run it
-- Ext: fixed Alice/Bob/Charlie (predict the rows); syntax cheat sheet; OPTIONAL, FILTER/NOT EXISTS, property paths, GROUP BY/HAVING, VALUES/BIND/COALESCE; SERVICE to Wikidata via QLever; CONSTRUCT/ASK/DESCRIBE/Update; endpoints; SPARQL 1.2 (Working Draft); check LLM-written queries
+- Ext: predict the rows (recipes with cheese: one row per name, no subclass inference, Parmesan hidden in pesto); syntax cheat sheet; OPTIONAL, FILTER/NOT EXISTS, property paths, GROUP BY/HAVING, VALUES/BIND/COALESCE; SERVICE to Wikidata via QLever; CONSTRUCT/ASK/DESCRIBE/Update; endpoints; SPARQL 1.2 (Working Draft); check LLM-written queries
 - Takeaway: *A query is a graph pattern with holes; you get every way it fits the data.*
 
 ### H3 Ask the recipe graph (10 / 30) · hands-on 4
@@ -107,7 +107,7 @@ Minutes = core / full. In the full day M09 runs before M08, so the day closes wi
 - One diagram built in 5 steps: sources → mapping/ETL (RML/YARRRML, R2RML/Ontop virtual KGs, JSON-LD, LLM extraction) → quality gate (SHACL in CI, named graphs, PROV-O) → storage (GraphDB 11, Fuseki, Oxigraph, QLever, Virtuoso, Stardog, Neptune, RDFox) → access (SPARQL, federation, REST/GraphQL, MCP) → apps (search, dashboards, graph RAG, agents)
 - Table: materialised vs virtual vs federated (freshness, speed, control, complexity)
 - Example: canteen allergen KG from supplier CSV, recipe-site JSON-LD, PDFs, Wikidata
-- Interaction: "view source" on a recipe site to find `"@type": "Recipe"`; pairs place 8 component cards on layers
+- Interaction: pairs place 8 component cards on layers
 - Takeaway: *A KG is a pipeline, not a database; graph RAG is one more consumer.*
 
 ### M08 Use cases and tooling (0 / 31)

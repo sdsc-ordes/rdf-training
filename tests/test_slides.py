@@ -162,3 +162,14 @@ def test_spot_the_violation_starts_from_the_buggy_file():
     buggy = (rdf.HANDS_ON / "h2-validate" / "buggy" / "b11-llm-first-attempt.ttl").read_text()
     region = buggy.split("# #region pizza\n", 1)[1].split("# #endregion pizza", 1)[0].rstrip("\n")
     assert first_step == region
+
+
+def test_federation_lab_link_runs_the_worksheet_query():
+    """Keep the slide's RETE lab link equal to the query file it shows, so the live demo runs what the slide says."""
+    from urllib.parse import parse_qs, urlsplit
+
+    slide = (SLIDES / "modules" / "m06-sparql" / "parts" / "06-federation.md").read_text()
+    href = re.search(r'<p class="lab-link"><a href="([^"]+)"', slide).group(1)
+    assert href.startswith("https://sdsc-ordes.github.io/rdf-training/lab/#")
+    query = parse_qs(urlsplit(href).fragment)["q"][0]
+    assert query == (rdf.HANDS_ON / "h3-query" / "queries" / "q11-country-codes.rq").read_text()

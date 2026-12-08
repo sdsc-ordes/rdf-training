@@ -7,10 +7,6 @@ src: ./parts/02-mapping.md
 ---
 
 ---
-src: ./parts/06-view-source.md
----
-
----
 src: ./parts/03-storage.md
 ---
 

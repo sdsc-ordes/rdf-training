@@ -15,6 +15,10 @@ src: ./parts/10-iris.md
 ---
 
 ---
+src: ./parts/11-iri-patterns.md
+---
+
+---
 src: ./parts/04-turtle.md
 ---
 
@@ -32,4 +36,16 @@ src: ./parts/07-merging.md
 
 ---
 src: ./parts/05-in-the-wild.md
+---
+
+---
+src: ./parts/12-case-web.md
+---
+
+---
+src: ./parts/13-case-ikea.md
+---
+
+---
+src: ./parts/14-case-sphn.md
 ---

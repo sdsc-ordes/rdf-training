@@ -27,10 +27,6 @@ src: ./parts/06-iri-strategy.md
 ---
 
 ---
-src: ./parts/08-domain-range.md
----
-
----
 src: ./parts/09-ambiguity.md
 ---
 

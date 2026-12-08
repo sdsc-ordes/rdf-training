@@ -31,15 +31,15 @@ minutes: 2
 <table class="agenda">
   <thead><tr><th>Time</th><th>Session</th><th>Format</th></tr></thead>
   <tbody>
-    <tr class="pause"><td>09:00–09:10</td><td>Welcome and introduction</td><td></td></tr>
-    <tr><td>09:10–09:30</td><td><b>Building blocks: nodes, edges, triples and IRIs</b><small>How facts become subject–predicate–object statements, and why global identifiers matter. Hands-on 1: three sentences as triples.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
-    <tr><td>09:30–10:00</td><td><b>RDF and property graphs</b><small>The W3C stack (RDF, RDFS, OWL, SKOS, SHACL, SPARQL) and when a property graph suits the data better.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr><td>10:00–10:25</td><td><b>Modelling a domain: from questions to classes and properties</b><small>Competency questions, schema design, SKOS lists and reuse of existing vocabularies.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr class="pause"><td>10:25–10:40</td><td>Coffee break</td><td></td></tr>
-    <tr><td>10:40–11:15</td><td><b>Hands-on 2: model the recipe domain</b><small>Turn five competency questions into classes and properties, then compare the groups' models.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
-    <tr><td>11:15–11:50</td><td><b>Validating data with SHACL</b><small>Shapes and constraints that catch inconsistent data before it reaches applications.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr><td>11:50–12:15</td><td><b>How LLMs can help build knowledge graphs</b><small>Ontology drafting, entity and relation extraction, triple generation and validation in the loop.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr class="pause"><td>12:15–13:15</td><td>Lunch</td><td></td></tr>
+    <tr class="pause"><td>09:30–09:40</td><td>Welcome and introduction</td><td></td></tr>
+    <tr><td>09:40–10:00</td><td><b>Building blocks: nodes, edges, triples and IRIs</b><small>How facts become subject–predicate–object statements, and why global identifiers matter. Hands-on 1: three sentences as triples.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
+    <tr><td>10:00–10:30</td><td><b>RDF and property graphs</b><small>The W3C stack (RDF, RDFS, OWL, SKOS, SHACL, SPARQL) and when a property graph suits the data better.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>10:30–10:55</td><td><b>Modelling a domain: from questions to classes and properties</b><small>Competency questions, schema design, SKOS lists and reuse of existing vocabularies.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr class="pause"><td>10:55–11:10</td><td>Coffee break</td><td></td></tr>
+    <tr><td>11:10–11:45</td><td><b>Hands-on 2: model the recipe domain</b><small>Turn five competency questions into classes and properties, then compare the groups' models.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
+    <tr><td>11:45–12:20</td><td><b>Validating data with SHACL</b><small>Shapes and constraints that catch inconsistent data before it reaches applications.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>12:20–12:45</td><td><b>How LLMs can help build knowledge graphs</b><small>Ontology drafting, entity and relation extraction, triple generation and validation in the loop.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr class="pause"><td>12:45–13:45</td><td>Lunch</td><td></td></tr>
   </tbody>
 </table>
 
@@ -58,14 +58,14 @@ minutes: 1
 <table class="agenda">
   <thead><tr><th>Time</th><th>Session</th><th>Format</th></tr></thead>
   <tbody>
-    <tr><td>13:15–13:50</td><td><b>Hands-on 3: generate, validate, repair</b><small>Validate LLM-written recipe data with SHACL and send the report back, at most three rounds.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
-    <tr><td>13:50–14:10</td><td><b>Asking questions with SPARQL</b><small>Graph patterns, filters, aggregates and queries across federated endpoints.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr><td>14:10–14:40</td><td><b>Hands-on 4: query the recipe graph</b><small>Run and change the SPARQL queries that answer the competency questions.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
-    <tr class="pause"><td>14:40–14:55</td><td>Coffee break</td><td></td></tr>
-    <tr><td>14:55–15:15</td><td><b>Knowledge graph architectures: from sources to applications</b><small>Mapping and ETL, triplestores, federated SPARQL endpoints and ways to serve the graph.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr><td>15:15–15:50</td><td><b>Graph RAG: grounding LLMs in knowledge graphs</b><small>Retrieval over entities and relations to give LLM answers context and traceable sources.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr><td>15:50–16:20</td><td><b>Use cases and tools</b><small>How knowledge graphs are used across domains, and the tooling that supports them.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr class="pause"><td>16:20–16:50</td><td>Wrap-up and questions</td><td></td></tr>
+    <tr><td>13:45–14:20</td><td><b>Hands-on 3: generate, validate, repair</b><small>Validate LLM-written recipe data with SHACL and send the report back, at most three rounds.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
+    <tr><td>14:20–14:40</td><td><b>Asking questions with SPARQL</b><small>Graph patterns, filters, aggregates and queries across federated endpoints.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>14:40–15:10</td><td><b>Hands-on 4: query the recipe graph</b><small>Run and change the SPARQL queries that answer the competency questions.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
+    <tr class="pause"><td>15:10–15:25</td><td>Coffee break</td><td></td></tr>
+    <tr><td>15:25–15:45</td><td><b>Knowledge graph architectures: from sources to applications</b><small>Mapping and ETL, triplestores, federated SPARQL endpoints and ways to serve the graph.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>15:45–16:15</td><td><b>Graph RAG: grounding LLMs in knowledge graphs</b><small>Retrieval over entities and relations to give LLM answers context and traceable sources.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>16:15–16:45</td><td><b>Use cases and tools</b><small>How knowledge graphs are used across domains, and the tooling that supports them.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr class="pause"><td>16:45–17:00</td><td>Wrap-up and questions</td><td></td></tr>
   </tbody>
 </table>
 
@@ -81,6 +81,8 @@ Hands up if you have…
 - used an LLM this week
 - heard of RDF before today
 - had to combine data from multiple sources
+
+<p class="nerd-legend"><span class="nerd-tag">NERD</span> marks slides with technical detail. Skip them if you are here for the main ideas.</p>
 
 <!--
 Use the answers to pitch the day: many SQL users → lean on comparisons; many LLM users → tease module 5 and 8.
@@ -272,7 +274,7 @@ minutes: 5
 
 ---
 layout: cover
-minutes: 25
+minutes: 10
 ---
 
 <img class="sdsc-cover-logo" src="/SDSC_logo_horizontal_rgb_white.png" alt="Swiss Data Science Center" />

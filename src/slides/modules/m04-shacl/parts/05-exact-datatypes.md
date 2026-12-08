@@ -1,5 +1,6 @@
 ---
 minutes: 2
+class: nerd
 ---
 
 # Datatypes are exact

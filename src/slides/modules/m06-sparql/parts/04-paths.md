@@ -1,5 +1,5 @@
 ---
-class: code-small
+class: code-small nerd
 minutes: 3
 ---
 
