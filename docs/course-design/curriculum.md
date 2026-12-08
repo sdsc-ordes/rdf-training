@@ -46,7 +46,7 @@ Minutes = core / full. In the full day M09 runs before M08, so the day closes wi
 
 ### M03 Modelling and reuse (5 / 25)
 - Core: CQs → nouns/verbs → classes/properties; class/property/individual/literal; reuse first (schema.org, Wikidata, QUDT, SKOS); schema vs instance layer; steps 0–4 (step 0: write CQs)
-- Ext: taxonomy vs meronomy; enumerations (RestrictedDiet, SKOS, `sh:in`); SKOS next to the ontology and shapes (concepts are individuals, `skos:broader` is not `rdfs:subClassOf`, shapes check `skos:inScheme`); strings → things (`schema:recipeIngredient` is text); n-ary `rec:IngredientUsage`; blank vs named nodes; IRI strategy; language tags; domain/range infer, they don't constrain; synonyms (rocket/arugula); class or individual (Fuji); when OWL pays off
+- Ext: taxonomy vs meronomy; enumerations (RestrictedDiet, SKOS, `sh:in`); SKOS next to the ontology and shapes (concepts are individuals, `skos:broader` is not `rdfs:subClassOf`, shapes check `skos:inScheme`); strings → things (`schema:recipeIngredient` is text); n-ary `rec:IngredientUsage`; blank vs named nodes; IRI strategy; language tags; synonyms (rocket/arugula); class or individual (Fuji); when OWL pays off
 - Interaction: sort Fuji, apple, vegan, "30 minutes", Spain, contains, Rösti, gluten, Robin, grams into class/property/individual/literal
 - Takeaway: *Start from your questions, reuse before you invent, turn queryable strings into things.*
 
