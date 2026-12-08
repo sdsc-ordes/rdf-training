@@ -4,7 +4,8 @@ import assert from 'node:assert/strict'
 import WebSocket from 'ws'
 import * as Y from 'yjs'
 import { WebsocketProvider } from 'y-websocket'
-import { CLOSE, createRoomServer, originAllowed, roomOf } from './app.mjs'
+import fc from 'fast-check'
+import { CLOSE, createRoomServer, keyMatches, keyOf, originAllowed, roomOf } from './app.mjs'
 
 const ORIGIN = 'http://localhost:5173'
 const quiet = { info() {} }
@@ -27,9 +28,9 @@ async function start(opts = {}, port = 0) {
   return { server, url: `ws://127.0.0.1:${at}`, port: at }
 }
 
-function client(url, room, origin = ORIGIN) {
+function client(url, room, origin = ORIGIN, params = {}) {
   const doc = new Y.Doc()
-  const provider = new WebsocketProvider(url, room, doc, { WebSocketPolyfill: from(origin), disableBc: true, maxBackoffTime: 100 })
+  const provider = new WebsocketProvider(url, room, doc, { WebSocketPolyfill: from(origin), disableBc: true, maxBackoffTime: 100, params })
   const closed = []
   provider.on('closed', (event) => closed.push(event))
   return { doc, provider, closed, text: () => doc.getText('t').toString() }
@@ -56,7 +57,7 @@ test('health answers with the number of rooms and people', async () => {
     const res = await fetch(`http://127.0.0.1:${port}/health`)
     assert.equal(res.status, 200)
     assert.equal(res.headers.get('access-control-allow-origin'), '*')
-    assert.deepEqual(await res.json(), { status: 'ok', rooms: 0, clients: 0 })
+    assert.deepEqual(await res.json(), { status: 'ok', password: false, rooms: 0, clients: 0 })
     assert.equal((await fetch(`http://127.0.0.1:${port}/nope`)).status, 404)
   } finally {
     await server.close()
@@ -111,6 +112,36 @@ test('the server refuses other origins and bad room names, and the client stops 
     assert.equal(server.stats().rooms, 0)
   } finally {
     stop(stranger, noOrigin, badName)
+    await server.close()
+  }
+})
+
+test('keyMatches accepts exactly the password, and anything when there is none', () => {
+  fc.assert(fc.property(fc.string(), fc.string(), (given, password) => keyMatches(given, password) === (password === '' || given === password)))
+  fc.assert(fc.property(fc.string({ minLength: 1 }), (password) => !keyMatches(null, password) && keyMatches(password, password)))
+  assert.equal(keyOf('/kg-1208-ab?key=tulip%20anchor'), 'tulip anchor')
+  assert.equal(keyOf('/kg-1208-ab'), null)
+})
+
+test('with a class password, only those who give it get in, and the others stop trying', async () => {
+  const { server, url, port } = await start({ password: 'tulip anchor' })
+  const none = client(url, 'kg-test-key')
+  const wrong = client(url, 'kg-test-key', ORIGIN, { key: 'tulip' })
+  const ann = client(url, 'kg-test-key', ORIGIN, { key: 'tulip anchor' })
+  const bob = client(url, 'kg-test-key', ORIGIN, { key: 'tulip anchor' })
+  try {
+    await until(() => none.closed.length && wrong.closed.length)
+    assert.deepEqual([none, wrong].map((c) => [c.closed[0].code, c.closed[0].reason]),
+      [[CLOSE.password, 'This room server asks for the class password'], [CLOSE.password, 'The class password is wrong']])
+    ann.doc.getText('t').insert(0, 'ex:a ex:p ex:o .')
+    await until(() => bob.text() === 'ex:a ex:p ex:o .')
+    await new Promise((r) => setTimeout(r, 400))
+    assert.equal(none.closed.length + wrong.closed.length, 2, 'no new attempt')
+    assert.equal(none.text(), '')
+    assert.deepEqual(server.stats(), { rooms: 1, clients: 2 })
+    assert.equal((await (await fetch(`http://127.0.0.1:${port}/health`)).json()).password, true)
+  } finally {
+    stop(none, wrong, ann, bob)
     await server.close()
   }
 })

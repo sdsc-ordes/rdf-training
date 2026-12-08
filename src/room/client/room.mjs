@@ -10,6 +10,8 @@ export { sectionFormat, unionSections, validateEach } from './classgraph.mjs'
 export const KINDS = ['data', 'shapes', 'query']
 /** Room names, as the server accepts them: 3 to 48 lower-case letters, digits and dashes. */
 export const ROOM_NAME = /^[a-z0-9][a-z0-9-]{2,47}$/
+/** The close code of a missing or wrong class password (the server's CLOSE.password). */
+export const WRONG_PASSWORD = 4401
 const MAX_NAME = 40
 
 // Distinct on white and in the editor colours; a person keeps one colour for the whole room.
@@ -45,13 +47,15 @@ export function joinSections(sections) {
 }
 
 /**
- * Join `room` on the room server at `server` (ws:// or wss://) as `name`.
+ * Join `room` on the room server at `server` (ws:// or wss://) as `name`, giving the class password `key`
+ * when the server asks for one. The password travels in the address of the connection, which wss:// encrypts.
  * Return the room: its sections, their texts and who is online. Nothing is written to the room until
  * the person creates, renames or trashes a section or types in one.
  * Status is one of: connecting (first contact; the server may be waking up), online, offline (edits are
- * kept and sent when the connection is back), closed (the server refused the room; `detail` says why).
+ * kept and sent when the connection is back), closed (the server refused the room; `detail` says why and
+ * `code` is the close code, WRONG_PASSWORD for a missing or wrong password).
  */
-export function joinRoom({ server, room, name, WebSocketPolyfill = globalThis.WebSocket }) {
+export function joinRoom({ server, room, name, key = '', WebSocketPolyfill = globalThis.WebSocket }) {
   if (!/^wss?:\/\/[^\s/]+/.test(server || '')) throw new Error(`Room server must be a ws:// or wss:// address, not "${server}"`)
   if (!ROOM_NAME.test(room || '')) throw new Error(`Room names are 3 to 48 lower-case letters, digits and dashes, not "${room}"`)
   const me = String(name || '').trim().slice(0, MAX_NAME)
@@ -59,16 +63,17 @@ export function joinRoom({ server, room, name, WebSocketPolyfill = globalThis.We
 
   const doc = new Y.Doc()
   const sections = doc.getMap('sections')
-  const provider = new WebsocketProvider(server, room, doc, { WebSocketPolyfill })
+  const password = String(key).trim()
+  const provider = new WebsocketProvider(server, room, doc, { WebSocketPolyfill, params: password ? { key: password } : {} })
   const awareness = provider.awareness
   awareness.setLocalStateField('user', { name: me, colour: colourOf(me) })
 
-  let status = { state: 'connecting', detail: '' }
+  let status = { state: 'connecting', detail: '', code: 0 }
   let everSynced = false
   const statusListeners = new Set()
-  const setStatus = (state, detail = '') => {
+  const setStatus = (state, detail = '', code = 0) => {
     if (status.state === state && status.detail === detail) return
-    status = { state, detail }
+    status = { state, detail, code }
     for (const cb of statusListeners) cb(status)
   }
   let resolveSynced
@@ -87,7 +92,7 @@ export function joinRoom({ server, room, name, WebSocketPolyfill = globalThis.We
   })
   provider.on('closed', ({ code, reason }) => {
     const detail = reason || `the server closed the connection (${code})`
-    setStatus('closed', detail)
+    setStatus('closed', detail, code)
     rejectSynced(new Error(detail))
   })
 
