@@ -61,6 +61,8 @@ minutes: 8
 - SHACL shapes check data and report every break with a message
 - An LLM can draft RDF, and SHACL checks it before it enters the graph
 
+<p class="nerd-legend"><span class="nerd-tag">NERD</span> marks slides with technical detail. Skip them if you are here for the main ideas.</p>
+
 ---
 src: ./modules/h2-generate-validate/full.md
 ---

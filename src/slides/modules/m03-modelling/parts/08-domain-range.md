@@ -1,5 +1,6 @@
 ---
 minutes: 3
+class: nerd
 ---
 
 # Domain and range add types

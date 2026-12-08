@@ -16,7 +16,7 @@ That is the difference between inference (adding facts) and validation (checking
 -->
 
 ---
-class: code-small
+class: code-small nerd
 minutes: 2
 ---
 

@@ -82,6 +82,8 @@ Hands up if you have…
 - heard of RDF before today
 - had to combine data from multiple sources
 
+<p class="nerd-legend"><span class="nerd-tag">NERD</span> marks slides with technical detail. Skip them if you are here for the main ideas.</p>
+
 <!--
 Use the answers to pitch the day: many SQL users → lean on comparisons; many LLM users → tease module 5 and 8.
 -->

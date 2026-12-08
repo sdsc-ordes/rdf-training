@@ -1,5 +1,5 @@
 ---
-class: code-small
+class: code-small nerd
 minutes: 3
 ---
 
@@ -45,6 +45,7 @@ The SHACL 1.2 Inference Rules draft keeps sh:TripleRule but changes the syntax o
 
 ---
 minutes: 3
+class: nerd
 ---
 
 # OWL and SHACL compared

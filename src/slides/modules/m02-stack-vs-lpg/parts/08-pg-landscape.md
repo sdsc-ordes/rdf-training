@@ -1,5 +1,6 @@
 ---
 minutes: 3
+class: nerd
 ---
 
 # Property graphs in 2026

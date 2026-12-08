@@ -1,6 +1,6 @@
 ---
 minutes: 3
-class: no-prefixes
+class: no-prefixes nerd
 ---
 
 # Statements about statements

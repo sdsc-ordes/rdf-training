@@ -2,6 +2,7 @@
 layout: two-cols-header
 layoutClass: code-small no-prefixes
 minutes: 3
+class: nerd
 ---
 
 # Modelling with SKOS

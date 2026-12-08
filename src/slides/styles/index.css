@@ -290,3 +290,10 @@ html.dark .fn.bb { outline-color: #E57373; }
 
 /* Example cards picked for a closer look on the following slides. */
 .sdsc-feature.hl { background: var(--sdsc-light-blue-bg); border-color: var(--sdsc-primary); }
+
+/* NERD mark: a slide with technical detail that people after the main ideas can skip. Set it with
+   `class: nerd` in the slide's frontmatter; .nerd-tag draws the same mark inline, for the legend. */
+.nerd::after, .nerd-tag { padding: 0.05rem 0.45rem; border: 1.5px solid var(--sdsc-primary); border-radius: 0.3rem; background: var(--sdsc-background); font-family: var(--sdsc-font-mono); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; color: var(--sdsc-primary); }
+.nerd::after { content: "NERD"; position: absolute; top: 1.3rem; right: 1.6rem; z-index: 5; }
+.nerd-tag { display: inline-block; line-height: 1.4; vertical-align: 0.1em; }
+.nerd-legend { margin-top: 1.6rem; font-size: 0.85rem; color: var(--sdsc-text-grey); }

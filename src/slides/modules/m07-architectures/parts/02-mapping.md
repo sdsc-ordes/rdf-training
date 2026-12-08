@@ -40,7 +40,7 @@ JSON-LD: during expansion, keys that the context doesn't map to an IRI are dropp
 -->
 
 ---
-class: code-small
+class: code-small nerd
 minutes: 2
 ---
 
