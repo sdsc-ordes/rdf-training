@@ -434,3 +434,6 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 .op-ladder .how { grid-column: 2 / 4; font-size: 0.72rem; color: var(--sdsc-text-grey); }
 .op-ladder .how code { font-size: 0.68rem; }
 .op-ladder .tag { grid-column: 3; grid-row: 1; align-self: start; padding: 0 0.4rem; border: 1px solid var(--sdsc-primary); border-radius: 0.25rem; font-size: 0.6rem; color: var(--sdsc-primary); white-space: nowrap; }
+/* An "and more" pointer under a list of tools. */
+.slidev-layout p.more-link { margin-top: 0.5rem; font-size: 0.8rem; color: var(--sdsc-text-grey); }
+.slidev-layout p.more-link a { color: var(--sdsc-primary); }

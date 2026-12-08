@@ -25,6 +25,10 @@ url = "https://www.w3.org/DesignIssues/LinkedData.html"
 text = "A. Bertails (Netflix). UDA, Upper and SHACL. W3C public-shacl mailing list, June 2025."
 url = "https://lists.w3.org/Archives/Public/public-shacl/2025Jun/0027.html"
 
+["Bigerl et al. 2020"]
+text = "A. Bigerl, F. Conrads, C. Behning, M. Sherif, M. Saleem, A.-C. Ngonga Ngomo. Tentris: a tensor-based triple store. ISWC 2020, LNCS 12506, pp. 56-73."
+url = "https://papers.dice-research.org/2020/ISWC_Tentris/iswc2020_tentris_public.pdf"
+
 ["Calvanese et al. 2017"]
 text = "D. Calvanese et al. Ontop: answering SPARQL queries over relational databases. Semantic Web 8(3), 2017."
 url = "https://doi.org/10.3233/SW-160217"
@@ -285,6 +289,10 @@ url = "https://doi.org/10.14778/3579075.3579078"
 text = "J. Rayfield. BBC World Cup 2010 dynamic semantic publishing. BBC Internet Blog, 12 July 2010."
 url = "https://www.bbc.co.uk/blogs/bbcinternet/2010/07/bbc_world_cup_2010_dynamic_sem.html"
 
+["RDF Vendor Landscape"]
+text = "V. Heimsbakk. RDF Vendor Landscape: more than 80 databases, frameworks and tools. Website, 2026."
+url = "https://veleda.github.io/rdf-vendor-landscape/"
+
 ["Remlinger 2026"]
 text = "C. Remlinger. Mobiko: enhanced Q&A in biodiversity using knowledge graphs. SDSC project presentation, 17 November 2026 (internal)."
 
@@ -359,6 +367,10 @@ url = "https://doi.org/10.3233/SW-200370"
 ["Sullivan 2020"]
 text = "D. Sullivan. A reintroduction to our Knowledge Graph and knowledge panels. Google blog, 20 May 2020."
 url = "https://blog.google/products/search/about-knowledge-graph-and-knowledge-panels/"
+
+["Tentris"]
+text = "Tentris: a disk-based RDF graph database with SPARQL. Documentation, 2026."
+url = "https://docs.tentris.io/"
 
 ["TopBraid EDG"]
 text = "TopQuadrant. TQ Data Foundation (formerly TopBraid EDG) 9.2 documentation: ontology how-to guidance."
