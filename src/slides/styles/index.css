@@ -355,3 +355,9 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 .quote-overlay.mco { display: grid; grid-template-columns: 15rem 1fr; gap: 1.2rem; align-items: center; width: 36rem; padding: 0.8rem 1rem; }
 .quote-overlay.mco img { display: block; width: 100%; border-radius: 0.25rem; }
 .quote-overlay.mco p { margin: 0.2rem 0; }
+/* OWL and SHACL compared: tick and cross cells. */
+.slidev-layout table.checks td.ok, .slidev-layout table.checks td.no { width: 9rem; font-weight: 700; text-align: center; }
+.slidev-layout table.checks td.ok { color: var(--rule-ok); }
+.slidev-layout table.checks td.no { color: var(--rule-no); }
+.slidev-layout table.checks th:not(:first-child) { text-align: center; }
+.slidev-layout table.checks small { display: block; font-size: 0.62rem; font-weight: 400; color: var(--sdsc-text-grey); }
