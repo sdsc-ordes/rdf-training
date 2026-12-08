@@ -326,3 +326,14 @@ html.dark .bars { --bar-base: #5E5E5E; }
 .catch-rows .no, .catch-rows .no code { color: var(--rule-no); }
 .catch-rows .ok { color: var(--rule-ok); }
 .catch-rows small { margin-left: 0.3rem; font-size: 0.7rem; color: var(--sdsc-text-grey); }
+/* Getting data in: source, method with one pro and one con, all into one graph. */
+.ingest { display: grid; grid-template-columns: 10rem 1.4rem 1fr 1.4rem 8rem; grid-auto-rows: auto; align-items: center; gap: 0.55rem 0.5rem; margin-top: 1rem; }
+.ingest .src { padding: 0.4rem 0.6rem; border: 1px solid var(--sdsc-border); border-radius: 0.3rem; font-size: 0.8rem; text-align: center; }
+.ingest > i { font-style: normal; color: var(--sdsc-text-grey); text-align: center; }
+.ingest .how { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 1rem; padding: 0.35rem 0.7rem; border-left: 0.22rem solid var(--sdsc-primary); background: var(--sdsc-background-alt); }
+.ingest .how b { flex-basis: 100%; font-family: var(--sdsc-font-heading); font-weight: 600; color: var(--sdsc-content-heading); }
+.ingest .how span { position: relative; padding-left: 1rem; font-size: 0.75rem; }
+.ingest .how span::before { position: absolute; left: 0; font-weight: 700; }
+.ingest .how .ok::before { content: "\2713"; color: var(--rule-ok); }
+.ingest .how .no::before { content: "\2717"; color: var(--rule-no); }
+.ingest .kg { grid-column: 5; grid-row: 1 / span 4; align-self: stretch; display: flex; align-items: center; justify-content: center; padding: 0.6rem; border-radius: 0.4rem; background: var(--sdsc-primary); color: var(--sdsc-text-on-dark); font-family: var(--sdsc-font-heading); font-weight: 600; text-align: center; }
