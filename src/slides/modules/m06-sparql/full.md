@@ -3,7 +3,7 @@ src: ./parts/01-patterns.md
 ---
 
 ---
-src: ./parts/02-friends.md
+src: ./parts/02-predict-rows.md
 ---
 
 ---

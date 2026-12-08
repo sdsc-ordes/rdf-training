@@ -95,7 +95,7 @@ Minutes = core / full. In the full day M09 runs before M08, so the day closes wi
 
 ### M06 SPARQL (5 / 20)
 - Core: a query is a Turtle-like pattern with variables; SELECT anatomy on CQ1; where to run it
-- Ext: fixed Alice/Bob/Charlie (predict the rows); syntax cheat sheet; OPTIONAL, FILTER/NOT EXISTS, property paths, GROUP BY/HAVING, VALUES/BIND/COALESCE; SERVICE to Wikidata via QLever; CONSTRUCT/ASK/DESCRIBE/Update; endpoints; SPARQL 1.2 (Working Draft); check LLM-written queries
+- Ext: predict the rows (recipes with cheese: one row per name, no subclass inference, Parmesan hidden in pesto); syntax cheat sheet; OPTIONAL, FILTER/NOT EXISTS, property paths, GROUP BY/HAVING, VALUES/BIND/COALESCE; SERVICE to Wikidata via QLever; CONSTRUCT/ASK/DESCRIBE/Update; endpoints; SPARQL 1.2 (Working Draft); check LLM-written queries
 - Takeaway: *A query is a graph pattern with holes; you get every way it fits the data.*
 
 ### H3 Ask the recipe graph (10 / 30) · hands-on 4
