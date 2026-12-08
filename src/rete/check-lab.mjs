@@ -1,6 +1,8 @@
 // Drive docs/index.html in a browser, opened from disk: every worksheet query must return the rows of its
 // snapshot, a broken query must be reported, and Turtle and JSON-LD must build into a graph that can be
-// queried and downloaded. With --shots, also write the screenshots in docs/img/.
+// queried and downloaded. Two windows then share a class room through the room server (src/room/server,
+// its packages installed with `just room-setup`). With --shots, also write the screenshots in docs/img/.
+import { spawn } from 'node:child_process'
 import { createServer } from 'node:http'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -31,6 +33,8 @@ const browser = await chromium.launch({ executablePath }).catch(() => chromium.l
 const page = await browser.newPage({ viewport: { width: 1440, height: 860 }, acceptDownloads: true })
 const errors = []
 page.on('pageerror', (e) => errors.push(String(e)))
+const sockets = []
+page.on('websocket', (ws) => sockets.push(ws.url()))
 const shot = async (name) => {
   await page.locator('.side').evaluate((side) => side.scrollTo(0, 0))
   await page.mouse.move(700, 600)
@@ -450,6 +454,129 @@ await page.goto(`${pathToFileURL(join(root, 'docs/index.html')).href}#tab=guide`
 await page.waitForFunction(() => !document.getElementById('guide').hidden)
 check(await page.locator('#guide').isVisible(), 'a link can open the Guide')
 check(await page.evaluate(() => [...document.querySelectorAll('img, link[href], script[src]')].length) === 0, 'the page loads no other file')
+
+
+// --- class room: two windows share sections through the room server -----------
+check(sockets.length === 0, 'no WebSocket opens until someone joins a room', sockets.join(' '))
+const roomServer = spawn(process.execPath, [join(root, 'src/room/server/main.mjs')], {
+  env: { ...process.env, PORT: '0', HOST: '127.0.0.1', ROOM_ORIGINS: 'http://localhost:*', ROOM_ALLOW_FILE: '1' },
+  stdio: ['ignore', 'pipe', 'inherit'],
+})
+process.on('exit', () => roomServer.kill())
+const roomUrl = await new Promise((resolve, reject) => {
+  roomServer.once('exit', (code) => reject(new Error(`the room server stopped (${code}): run just room-setup`)))
+  roomServer.stdout.on('data', (chunk) => {
+    const m = /listening on ([\d.]+):(\d+)/.exec(String(chunk))
+    if (m) resolve(`ws://${m[1]}:${m[2]}`)
+  })
+})
+const roomName = `kg-check-${Date.now().toString(36)}`
+const roomLink = `${pathToFileURL(join(root, 'docs/index.html')).href}#room=${roomName}&server=${encodeURIComponent(roomUrl)}`
+const until = (p, fn, arg) => p.waitForFunction(fn, arg, { timeout: 10000 })
+const online = (p) => until(p, () => document.querySelector('#room-btn .dot.online'))
+async function joinAs(p, name) {
+  await p.goto('about:blank')
+  await p.goto(roomLink)
+  await p.locator('#room-dlg').waitFor()
+  await p.locator('#room-me').fill(name)
+  await p.locator('#room-join').click()
+  await online(p)
+}
+const pick = (p, name) => p.locator('#room-sections li', { hasText: name }).locator('.pick').click()
+async function newSection(p, name) {
+  await p.locator('#room-new').click()
+  await p.locator('#room-new-name').fill(name)
+  await p.locator('#room-new-ok').click()
+  await until(p, (n) => document.getElementById('ed-title').textContent === `Shared · ${n}`, name)
+}
+async function typeAtEnd(p, id, text) {
+  await p.locator(`#${id}`).click()
+  await p.keyboard.press('Control+End')
+  await p.keyboard.type(text)
+}
+const same = (p, id, text) => until(p, ([i, t]) => document.getElementById(i).value === t, [id, text])
+
+const ann = page
+await joinAs(ann, 'Ann')
+check((await ann.locator('#room-btn').innerText()).trim() === `${roomName} · 1`, 'joining from a room link takes only a name', await ann.locator('#room-btn').innerText())
+await ann.locator('#mode-create').click()
+await newSection(ann, 'Pasta')
+check((await ann.locator('#d').inputValue()).startsWith('@prefix rdf:'), 'a new data section starts with the course prefixes')
+await typeAtEnd(ann, 'd', 'recipe:pasta a schema:Recipe ;\n  schema:name "Pasta" .\n')
+check(await ann.evaluate(() => localStorage.getItem('rete-lab-data')) === ownData, 'typing in a shared section leaves your own text in this browser alone')
+
+const bobContext = await browser.newContext({ viewport: { width: 1440, height: 860 } })
+const bob = await bobContext.newPage()
+bob.on('pageerror', (e) => errors.push(`second window: ${e}`))
+await joinAs(bob, 'Bob')
+await bob.locator('#mode-create').click()
+await pick(bob, 'Pasta')
+await same(bob, 'd', await ann.locator('#d').inputValue())
+check(true, 'the second window opens the section with the text the first typed')
+await typeAtEnd(bob, 'd', 'recipe:soup a schema:Recipe ;\n  schema:name "Soup" .\n')
+await same(ann, 'd', await bob.locator('#d').inputValue())
+check((await ann.locator('#d').inputValue()).includes('"Soup"'), 'and what the second types appears in the first')
+check((await ann.locator('#room-btn').innerText()).endsWith('· 2') && (await ann.locator('#side-room .people').innerText()).includes('Bob'), 'each window lists who is in the room')
+
+await ann.locator('#d').evaluate((ta) => { const i = ta.value.indexOf('schema:Recipe'); ta.focus(); ta.setSelectionRange(i, i) })
+await bob.locator('#d').evaluate((ta) => { ta.focus(); ta.setSelectionRange(0, 0) })
+await bob.keyboard.type('# our recipes\n')
+await until(ann, () => document.getElementById('d').value.startsWith('# our recipes'))
+check(await ann.locator('#d').evaluate((ta) => ta.value.slice(ta.selectionStart).startsWith('schema:Recipe')), 'a line typed above by someone else leaves the caret on the same word')
+await ann.locator('#d').evaluate((ta) => { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length) })
+await ann.keyboard.type('# undo me')
+await ann.keyboard.press('Control+z')
+await until(ann, () => !document.getElementById('d').value.includes('undo me'))
+await until(bob, () => !document.getElementById('d').value.includes('undo me') && document.getElementById('d').value.startsWith('# our recipes'))
+check(true, 'undo takes back your own typing in both windows, and keeps the other person\'s')
+const pastaText = await ann.locator('#d').inputValue()
+
+await newSection(bob, 'Broken')
+await typeAtEnd(bob, 'd', 'recipe:x a .\n')
+await until(ann, () => /1 not valid, left out/.test(document.getElementById('side-room').textContent), null)
+check((await ann.locator('#room-sections li', { hasText: 'Broken' }).innerText()).includes('✗ not valid, line'), 'a section that does not parse is marked, with its line', await ann.locator('#side-room').innerText())
+await shot('lab-room')
+await ann.locator('#room-query').click()
+await ann.locator('#q').fill('SELECT ?name WHERE { ?r <https://schema.org/name> ?name } ORDER BY ?name')
+await runQuery()
+check((await ann.locator('#out').innerText()).includes('Pasta') && (await ann.locator('#out').innerText()).includes('Soup'), 'the class graph holds the sections that parse, and answers queries', await ann.locator('#out').innerText())
+
+await newSection(ann, 'Names')
+await bob.locator('#mode-query').click()
+await pick(bob, 'Names')
+await same(bob, 'q', await ann.locator('#q').inputValue())
+await bob.locator('#datasets li', { hasText: 'Class graph' }).locator('.pick').click()
+await bob.locator('#q-run').click()
+await until(bob, () => document.getElementById('q-status').classList.contains('ok'))
+check((await bob.locator('#out').innerText()).includes('Soup'), 'a shared query runs in the other window too')
+check((await ann.evaluate(() => location.hash)).includes(`room=${roomName}`), 'the address keeps the room')
+
+await ann.locator('#mode-validate').click()
+await newSection(ann, 'Rules')
+await typeAtEnd(ann, 's', 'recsh:R a sh:NodeShape ; sh:targetClass schema:Recipe ;\n  sh:property [ sh:path schema:totalTime ; sh:minCount 1 ] .\n')
+await ann.locator('#v-target').selectOption('class')
+await ann.locator('#room-shapes').selectOption('all')
+await ann.locator('#s-run').click()
+await until(ann, () => document.getElementById('s-status').classList.contains('warn'))
+const head = await ann.locator('#out thead').innerText()
+check(head.includes('?section') && (await ann.locator('#out tbody').innerText()).includes('Rules'), 'validating with all shared shapes names the section of each result', `${head} | ${await status('s-status')}`)
+
+await bob.locator('#mode-validate').click()
+if (!(await bob.locator('#buggy').isVisible())) await bob.locator('#bug-box summary').click()
+await bob.locator('#buggy button[data-id=b01]').click()
+await until(bob, () => document.getElementById('d').value.includes('b01') || document.getElementById('s-status').textContent.includes('b01'))
+await bob.locator('#mode-create').click()
+check(!(await bob.locator('#ed-title').evaluate((t) => t.classList.contains('shared'))), 'a broken course file goes to your own text, not to a shared section')
+await ann.locator('#mode-create').click()
+await pick(ann, 'Broken')
+check((await ann.locator('#d').inputValue()).includes('recipe:x a .') && !(await ann.locator('#d').inputValue()).includes('b01'), 'and the shared section keeps its text', await ann.locator('#d').inputValue())
+
+await ann.locator('#room-btn').click()
+await ann.locator('#room-leave').click()
+check(await ann.locator('#side-room').isHidden() && (await ann.locator('#d').inputValue()) === ownData && (await ann.locator('#datasets li', { hasText: 'Class graph' }).count()) === 0, 'leaving the room brings back your own text and drops the class graph')
+check(pastaText.includes('"Pasta"'), 'the shared sections were written in the room')
+await bobContext.close()
+roomServer.kill()
 
 check(errors.length === 0, 'no uncaught errors in the page', errors.join('\n     '))
 await browser.close()
