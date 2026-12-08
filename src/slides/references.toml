@@ -320,6 +320,10 @@ url = "https://schema.org/RestrictedDiet"
 text = "schema.org, version 30.1, September 2026. Founders, usage (45 million domains in 2024) and vocabulary size (826 types, 1,540 properties)."
 url = "https://schema.org/"
 
+["schema.org style guide"]
+text = "schema.org. Style guide: naming conventions for types (TitleCase) and properties (lowerCamelCase)."
+url = "https://schema.org/docs/styleguide.html"
+
 ["schema.org Recipe"]
 text = "schema.org. Recipe type."
 url = "https://schema.org/Recipe"

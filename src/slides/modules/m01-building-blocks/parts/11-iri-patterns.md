@@ -1,38 +1,63 @@
 ---
-minutes: 2
+minutes: 3
 ---
 
-# The IRIs in this course
+# Designing IRIs
 
-<div class="iri-parts">
-  <div class="iri">
-    <span class="iri-base">https://sdsc-ordes.github.io/rdf-training/<small>a domain we control</small></span>
-    <span class="iri-kind">id/<small>data</small></span>
-    <span>food/<small>kind of thing</small></span>
-    <span>fuji-apple<small>its name</small></span>
+<div class="iri-rules">
+  <div>
+    <b>1 · A domain that lasts</b>
+    <span class="ok"><code>w3id.org/rml/core</code></span>
+    <span class="no"><code>localhost:8080/recipes</code></span>
   </div>
-  <div class="iri">
-    <span class="iri-base">https://sdsc-ordes.github.io/rdf-training/<small>the same domain</small></span>
-    <span class="iri-kind">vocab/<small>vocabulary</small></span>
-    <span>recipes<small>which vocabulary</small></span>
-    <span>#Food<small>the term</small></span>
+  <div>
+    <b>2 · Never changes</b>
+    <span class="ok"><code>…/vocab/recipes#Food</code></span>
+    <span class="no"><code>…/vocab/<mark>v2/</mark>recipes<mark>.ttl</mark>#Food</code></span>
+  </div>
+  <div>
+    <b>3 · One IRI per thing</b>
+    <span class="ok"><code>…/id/alice</code><small>the person</small></span>
+    <span class="ok"><code>…/doc/alice</code><small>her web page</small></span>
+  </div>
+  <div>
+    <b>4 · Resolvable</b>
+    <span class="ok"><code>wikidata.org/entity/Q29</code></span>
+    <span class="no"><code>urn:isbn:0451450523</code></span>
+  </div>
+  <div>
+    <b>5 · Data apart from terms</b>
+    <span><code>…/id/food/fuji-apple</code><small>data</small></span>
+    <span><code>…/vocab/recipes#Food</code><small>term</small></span>
+  </div>
+  <div>
+    <b>6 · Readable or opaque</b>
+    <span><code>food:fuji-apple</code><small>easy to read</small></span>
+    <span><code>wd:Q29</code><small>survives renames</small></span>
+  </div>
+  <div>
+    <b>7 · Reuse first</b>
+    <span class="ok"><code>wd:Q29</code><small>Spain</small></span>
+    <span class="no"><code>rec:Spain</code></span>
+  </div>
+  <div>
+    <b>8 · Naming style</b>
+    <span><code>rec:Food</code><small>class</small></span>
+    <span><code>rec:grownIn</code><small>property</small></span>
   </div>
 </div>
 
-- `id/` is for data: every food, recipe and person gets its own IRI, and the list grows with each new recipe
-- `vocab/` is for classes and properties. The vocabulary is small and changes as a whole, so its terms share one document and differ only after the `#`
-- No version number in an IRI. If version 2 moved `rec:Food` to `…/vocab/v2/recipes#Food`, data written for version 1 would no longer match it. The version is a statement in the data: `owl:versionInfo "0.2"`
-
-<p class="fine">Sources: W3C Cool URIs 2008 · Berners-Lee 1998</p>
+<p class="fine">Sources: W3C Cool URIs 2008 · Berners-Lee 1998 · Berners-Lee 2006 · w3id.org · schema.org style guide</p>
 
 <!--
-Why split data and vocabulary: they differ in size, owner and pace of change. You can also tell from an IRI whether it names a thing or a term.
-Cool URIs for the Semantic Web, section 4.4: hash IRIs "should be preferred for rather small and stable sets of resources that evolve together",
-with RDF Schema vocabularies and OWL ontologies as the ideal case. Large data sets use slash IRIs: each thing has its own address.
-A client looking up rec:Food drops #Food and fetches …/vocab/recipes, which returns the whole vocabulary in one request.
-Versions: same IRI = same thing (previous slide), so a new IRI per release breaks every link to the old one. OWL 2 also has owl:versionIRI to name one release; the terms keep their IRIs.
-Berners-Lee (1998) also leaves out author, status (draft, final), file extensions and software (cgi, .php). A creation date is fine, because it never changes: rdf: is …/1999/02/22-rdf-syntax-ns#.
-Cool URIs also separates a thing from the web page about it: /id/alice is the person, /doc/alice a page about her, and the server answers the first with a 303 redirect to the second.
-GitHub Pages cannot send a 303, so the course IRIs do not resolve; a redirect service such as w3id.org can.
-The principles in one list: "Choosing IRIs" in module 3.
+1. HTTPS on a domain that will outlive the project, or a redirect service such as w3id.org: the IRI stays, and where it points can change. RML uses w3id.org.
+2. Data elsewhere links to the IRI. Leave out version, status (draft, final), author, department, file extension and software (.php, cgi).
+   A creation date is fine, because it never changes: rdf: is …/1999/02/22-rdf-syntax-ns#. The version goes in the data: owl:versionInfo "0.2".
+3. A person and her web page are two resources. Servers keep them apart with a redirect from /id/ to /doc/, or with a # IRI (…/people#alice).
+4. Opening the IRI returns a description: HTML for people, RDF for programs (Linked Data rule 3). The URN names a book but cannot be opened.
+   The course IRIs do not resolve yet: GitHub Pages cannot redirect.
+5. Vocabulary and data differ in size, owner and pace of change. This course uses /vocab/ and /id/.
+6. A readable IRI is wrong once the name changes; Wikidata's Q-numbers never need to. A middle way: build the IRI from a stable key such as a database ID.
+7. Link to Wikidata or schema.org before minting an IRI of your own.
+8. Classes in TitleCase, properties in lowerCamelCase, singular names (schema.org style guide). Instances in lowercase with hyphens is this course's convention.
 -->
