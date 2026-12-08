@@ -79,11 +79,11 @@ class: references
   <li><b>Kari 2018b</b> · K. Kari. Building and communicating a knowledge graph in Zalando. Connected Data London, November 2018 (slides). <a href="https://www.slideshare.net/ConnectedDataLondon/building-and-communicating-a-knowledge-graph-in-zalando">www.slideshare.net/ConnectedDataLondon/building-and-communicating-a-knowledge-graph-in-zalando</a></li>
   <li><b>Kari 2023a</b> · K. Kari. Knowledge-graph-driven recommendations. Knowledge Graph Conference, April 2023 (slides). <a href="https://zenodo.org/records/7867348">zenodo.org/records/7867348</a></li>
   <li><b>Kari 2023b</b> · K. Kari. The three layers of a knowledge graph and what it means for authoring, storage, governance and data quality. 2023 (slides). <a href="https://www.slideshare.net/slideshow/the-three-layers-of-a-knowledge-graph-and-what-it-means-for-authoring-storage-governance-and-data-quality-of-the-knowledge-graph/256594708">www.slideshare.net/slideshow/the-three-layers-of-a-knowledge-graph-and-what-it-means-for-authoring-storage-governance-and-data-quality-of-the-knowledge-graph/256594708</a></li>
-  <li><b>Kiryakov et al. 2010</b> · A. Kiryakov et al. The features of BigOWLIM that enabled the BBC&#x27;s World Cup website. SemData workshop at VLDB 2010. <a href="https://www.comp.nus.edu.sg/~vldb2010/proceedings/files/vldb_2010_workshop/SemData_2010/IndustryPositionPapers/KiryakovEtAl_OWLIM.pdf">www.comp.nus.edu.sg/~vldb2010/proceedings/files/vldb_2010_workshop/SemData_2010/IndustryPositionPapers/KiryakovEtAl_OWLIM.pdf</a></li>
   <li><b>Kùzu repository</b> · kuzudb/kuzu on GitHub, archived October 2025. <a href="https://github.com/kuzudb/kuzu">github.com/kuzudb/kuzu</a></li>
   <li><b>Lehmann et al. 2015</b> · J. Lehmann et al. DBpedia: a large-scale, multilingual knowledge base extracted from Wikipedia. Semantic Web 6(2), 2015. <a href="https://doi.org/10.3233/SW-140134">doi.org/10.3233/SW-140134</a></li>
   <li><b>Lewis et al. 2020</b> · P. Lewis et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS 2020. <a href="https://arxiv.org/abs/2005.11401">arxiv.org/abs/2005.11401</a></li>
   <li><b>Lilly 2022</b> · Eli Lilly and Incyte. FDA approves Olumiant (baricitinib) for certain hospitalized patients with COVID-19. Press release, 11 May 2022. <a href="https://www.biospace.com/fda-approves-lilly-and-incyte-s-olumiant-baricitinib-for-the-treatment-of-certain-hospitalized-patients-with-covid-19">www.biospace.com/fda-approves-lilly-and-incyte-s-olumiant-baricitinib-for-the-treatment-of-certain-hospitalized-patients-with-covid-19</a></li>
+  <li><b>LINDAS</b> · Swiss Federal Archives. LINDAS: Linked Data Service of the Swiss federal administration. <a href="https://lindas.admin.ch/">lindas.admin.ch/</a></li>
 </ul>
 
 ---
@@ -93,7 +93,6 @@ class: references
 # References (5/12)
 
 <ul class="refs">
-  <li><b>LINDAS</b> · Swiss Federal Archives. LINDAS: Linked Data Service of the Swiss federal administration. <a href="https://lindas.admin.ch/">lindas.admin.ch/</a></li>
   <li><b>Linked Art</b> · Linked Art: a linked data model for cultural heritage, based on CIDOC-CRM. <a href="https://linked.art/">linked.art/</a></li>
   <li><b>LinkML</b> · LinkML: the Linked Data Modeling Language. <a href="https://linkml.io/">linkml.io/</a></li>
   <li><b>Lippolis et al. 2025</b> · A. S. Lippolis et al. Ontology generation using large language models. ESWC 2025. arXiv:2503.05388. <a href="https://arxiv.org/abs/2503.05388">arxiv.org/abs/2503.05388</a></li>
@@ -105,6 +104,7 @@ class: references
   <li><b>Musen 2015</b> · M. A. Musen. The Protégé project: a look back and a look forward. AI Matters 1(4), 2015. <a href="https://doi.org/10.1145/2757001.2757003">doi.org/10.1145/2757001.2757003</a></li>
   <li><b>NASA 1999</b> · NASA. Mars Climate Orbiter failure board releases report, numerous NASA actions underway in response. Press release 99-134, 10 November 1999. <a href="https://nssdc.gsfc.nasa.gov/planetary/text/mco_pr_19991110.txt">nssdc.gsfc.nasa.gov/planetary/text/mco_pr_19991110.txt</a></li>
   <li><b>Neo4j Cypher 25</b> · Neo4j. Cypher Manual 25: GQL conformance. <a href="https://neo4j.com/docs/cypher-manual/25/appendix/gql-conformance/">neo4j.com/docs/cypher-manual/25/appendix/gql-conformance/</a></li>
+  <li><b>Neo4j GDS</b> · Neo4j. Graph Data Science Library manual. <a href="https://neo4j.com/docs/graph-data-science/current/">neo4j.com/docs/graph-data-science/current/</a></li>
 </ul>
 
 ---
@@ -114,7 +114,6 @@ class: references
 # References (6/12)
 
 <ul class="refs">
-  <li><b>Neo4j GDS</b> · Neo4j. Graph Data Science Library manual. <a href="https://neo4j.com/docs/graph-data-science/current/">neo4j.com/docs/graph-data-science/current/</a></li>
   <li><b>Neo4j licence</b> · Neo4j. Community edition licence, GNU GPL version 3. <a href="https://github.com/neo4j/neo4j/blob/HEAD/LICENSE.txt">github.com/neo4j/neo4j/blob/HEAD/LICENSE.txt</a></li>
   <li><b>Neo4j neosemantics</b> · Neo4j Labs. neosemantics (n10s): RDF and linked data in Neo4j. <a href="https://neo4j.com/labs/neosemantics/">neo4j.com/labs/neosemantics/</a></li>
   <li><b>Neptune</b> · Amazon Web Services. Amazon Neptune product page. <a href="https://aws.amazon.com/neptune/">aws.amazon.com/neptune/</a></li>
@@ -126,6 +125,7 @@ class: references
   <li><b>Open Pulse Ontology 2026</b> · SDSC. Open Pulse Ontology, version 3.0.0. GitHub repository sdsc-ordes/open-pulse-ontology, 2026. <a href="https://github.com/sdsc-ordes/open-pulse-ontology">github.com/sdsc-ordes/open-pulse-ontology</a></li>
   <li><b>OpenRefine</b> · OpenRefine documentation: reconciling. <a href="https://openrefine.org/docs/manual/reconciling">openrefine.org/docs/manual/reconciling</a></li>
   <li><b>Oxigraph licence</b> · Oxigraph developers. Oxigraph repository, MIT or Apache-2.0 licence. <a href="https://github.com/oxigraph/oxigraph">github.com/oxigraph/oxigraph</a></li>
+  <li><b>Pan et al. 2024</b> · S. Pan et al. Unifying large language models and knowledge graphs: a roadmap. IEEE TKDE 36(7), 2024. <a href="https://arxiv.org/abs/2306.08302">arxiv.org/abs/2306.08302</a></li>
 </ul>
 
 ---
@@ -135,18 +135,18 @@ class: references
 # References (7/12)
 
 <ul class="refs">
-  <li><b>Pan et al. 2024</b> · S. Pan et al. Unifying large language models and knowledge graphs: a roadmap. IEEE TKDE 36(7), 2024. <a href="https://arxiv.org/abs/2306.08302">arxiv.org/abs/2306.08302</a></li>
   <li><b>Peng et al. 2024</b> · B. Peng et al. Graph retrieval-augmented generation: a survey. arXiv:2408.08921, 2024. <a href="https://arxiv.org/abs/2408.08921">arxiv.org/abs/2408.08921</a></li>
   <li><b>PoolParty</b> · Graphwise. Graph Modeling (formerly PoolParty): taxonomy and thesaurus management built on SKOS. <a href="https://graphwise.ai/components/graph-modeling/">graphwise.ai/components/graph-modeling/</a></li>
   <li><b>pySHACL</b> · pySHACL: a Python validator for SHACL. <a href="https://github.com/RDFLib/pySHACL">github.com/RDFLib/pySHACL</a></li>
   <li><b>QUDT</b> · QUDT: Quantities, Units, Dimensions and Types. <a href="https://qudt.org/">qudt.org/</a></li>
   <li><b>Rabbani et al. 2023</b> · K. Rabbani, M. Lissandrini, K. Hose. Extraction of validating shapes from very large knowledge graphs (QSE). PVLDB 16(5), 2023. <a href="https://doi.org/10.14778/3579075.3579078">doi.org/10.14778/3579075.3579078</a></li>
-  <li><b>Rayfield 2010</b> · J. Rayfield. BBC World Cup 2010 dynamic semantic publishing. BBC Internet Blog, 12 July 2010. <a href="https://www.bbc.co.uk/blogs/bbcinternet/2010/07/bbc_world_cup_2010_dynamic_sem.html">www.bbc.co.uk/blogs/bbcinternet/2010/07/bbc_world_cup_2010_dynamic_sem.html</a></li>
   <li><b>RDF Vendor Landscape</b> · V. Heimsbakk. RDF Vendor Landscape: more than 80 databases, frameworks and tools. Website, 2026. <a href="https://veleda.github.io/rdf-vendor-landscape/">veleda.github.io/rdf-vendor-landscape/</a></li>
   <li><b>RECOVERY 2022</b> · RECOVERY Collaborative Group. Baricitinib in patients admitted to hospital with COVID-19 (RECOVERY). The Lancet 400(10349), 2022. <a href="https://doi.org/10.1016/S0140-6736(22)01109-6">doi.org/10.1016/S0140-6736(22)01109-6</a></li>
   <li><b>Remlinger 2026</b> · C. Remlinger. Mobiko: enhanced Q&amp;A in biodiversity using knowledge graphs. SDSC project presentation, 17 November 2026 (internal).</li>
   <li><b>RFC 3986</b> · T. Berners-Lee, R. Fielding, L. Masinter. Uniform Resource Identifier (URI): Generic Syntax. IETF RFC 3986, 2005. <a href="https://www.rfc-editor.org/rfc/rfc3986">www.rfc-editor.org/rfc/rfc3986</a></li>
   <li><b>RFC 3987</b> · M. Duerst, M. Suignard. Internationalized Resource Identifiers (IRIs). IETF RFC 3987, 2005. <a href="https://www.rfc-editor.org/rfc/rfc3987">www.rfc-editor.org/rfc/rfc3987</a></li>
+  <li><b>Richardson et al. 2020</b> · P. Richardson et al. Baricitinib as potential treatment for 2019-nCoV acute respiratory disease. The Lancet 395(10223), 2020. <a href="https://doi.org/10.1016/S0140-6736(20)30304-4">doi.org/10.1016/S0140-6736(20)30304-4</a></li>
+  <li><b>ROBOT</b> · ROBOT, a command-line tool for OWL ontologies. Documentation of the validate-profile command. <a href="http://robot.obolibrary.org/validate-profile">robot.obolibrary.org/validate-profile</a></li>
 </ul>
 
 ---
@@ -156,8 +156,6 @@ class: references
 # References (8/12)
 
 <ul class="refs">
-  <li><b>Richardson et al. 2020</b> · P. Richardson et al. Baricitinib as potential treatment for 2019-nCoV acute respiratory disease. The Lancet 395(10223), 2020. <a href="https://doi.org/10.1016/S0140-6736(20)30304-4">doi.org/10.1016/S0140-6736(20)30304-4</a></li>
-  <li><b>ROBOT</b> · ROBOT, a command-line tool for OWL ontologies. Documentation of the validate-profile command. <a href="http://robot.obolibrary.org/validate-profile">robot.obolibrary.org/validate-profile</a></li>
   <li><b>Sarmah et al. 2024</b> · B. Sarmah et al. HybridRAG: integrating knowledge graphs and vector retrieval augmented generation for efficient information extraction. arXiv:2408.04948, 2024. <a href="https://arxiv.org/abs/2408.04948">arxiv.org/abs/2408.04948</a></li>
   <li><b>Savelchev &amp; Guillermin 2019</b> · U. Savelchev, M. Guillermin. Using Amazon Neptune to build a fashion knowledge graph. AWS Finland meetup, September 2019 (slides). <a href="https://www.slideshare.net/alterrebe/aws-finland-september-meetup-using-amazon-neptune-to-build-fashion-knowledge-graph">www.slideshare.net/alterrebe/aws-finland-september-meetup-using-amazon-neptune-to-build-fashion-knowledge-graph</a></li>
   <li><b>schema.org</b> · schema.org vocabulary, including RestrictedDiet values such as VeganDiet. <a href="https://schema.org/RestrictedDiet">schema.org/RestrictedDiet</a></li>
@@ -168,6 +166,8 @@ class: references
   <li><b>SHACL Play!</b> · Sparna. SHACL Play!: free, open-source SHACL tools (Excel to SHACL, shapes from data, documentation, UML diagrams). <a href="https://shacl-play.sparna.fr/play/">shacl-play.sparna.fr/play/</a></li>
   <li><b>shacl-form</b> · ULB Darmstadt. shacl-form: HTML input forms generated from SHACL shapes. <a href="https://github.com/ULB-Darmstadt/shacl-form">github.com/ULB-Darmstadt/shacl-form</a></li>
   <li><b>Smedley et al. 2021</b> · 100,000 Genomes Project Pilot Investigators (D. Smedley et al.). 100,000 Genomes pilot on rare-disease diagnosis in health care: preliminary report. NEJM 385, 2021. <a href="https://doi.org/10.1056/NEJMoa2035790">doi.org/10.1056/NEJMoa2035790</a></li>
+  <li><b>Smith et al. 2021</b> · D. P. Smith et al. Expert-augmented computational drug repurposing identified baricitinib as a treatment for COVID-19. Frontiers in Pharmacology 12, 2021. <a href="https://doi.org/10.3389/fphar.2021.709856">doi.org/10.3389/fphar.2021.709856</a></li>
+  <li><b>Stellato et al. 2020</b> · A. Stellato et al. VocBench 3: a collaborative Semantic Web editor for ontologies, thesauri and lexicons. Semantic Web 11(5), 2020. <a href="https://doi.org/10.3233/SW-200370">doi.org/10.3233/SW-200370</a></li>
 </ul>
 
 ---
@@ -177,8 +177,6 @@ class: references
 # References (9/12)
 
 <ul class="refs">
-  <li><b>Smith et al. 2021</b> · D. P. Smith et al. Expert-augmented computational drug repurposing identified baricitinib as a treatment for COVID-19. Frontiers in Pharmacology 12, 2021. <a href="https://doi.org/10.3389/fphar.2021.709856">doi.org/10.3389/fphar.2021.709856</a></li>
-  <li><b>Stellato et al. 2020</b> · A. Stellato et al. VocBench 3: a collaborative Semantic Web editor for ontologies, thesauri and lexicons. Semantic Web 11(5), 2020. <a href="https://doi.org/10.3233/SW-200370">doi.org/10.3233/SW-200370</a></li>
   <li><b>Sullivan 2020</b> · D. Sullivan. A reintroduction to our Knowledge Graph and knowledge panels. Google blog, 20 May 2020. <a href="https://blog.google/products/search/about-knowledge-graph-and-knowledge-panels/">blog.google/products/search/about-knowledge-graph-and-knowledge-panels/</a></li>
   <li><b>Tentris</b> · Tentris: a disk-based RDF graph database with SPARQL. Documentation, 2026. <a href="https://docs.tentris.io/">docs.tentris.io/</a></li>
   <li><b>TopBraid EDG</b> · TopQuadrant. TQ Data Foundation (formerly TopBraid EDG) 9.2 documentation: ontology how-to guidance. <a href="https://docs.topquadrant.com/9.2/user_guide/guidance_specific_to_asset_collection_type/working_with_ontologies/ontology_how_to_guidance.html">docs.topquadrant.com/9.2/user_guide/guidance_specific_to_asset_collection_type/working_with_ontologies/ontology_how_to_guidance.html</a></li>
@@ -189,6 +187,8 @@ class: references
   <li><b>Vrandečić &amp; Krötzsch 2014</b> · D. Vrandečić, M. Krötzsch. Wikidata: a free collaborative knowledgebase. Communications of the ACM 57(10), 2014. <a href="https://doi.org/10.1145/2629489">doi.org/10.1145/2629489</a></li>
   <li><b>W3C Cool URIs 2008</b> · L. Sauermann, R. Cyganiak. Cool URIs for the Semantic Web. W3C Interest Group Note, 2008. <a href="https://www.w3.org/TR/cooluris/">www.w3.org/TR/cooluris/</a></li>
   <li><b>W3C DCAT 3</b> · Data Catalog Vocabulary (DCAT) Version 3. W3C Recommendation, 2024. <a href="https://www.w3.org/TR/vocab-dcat-3/">www.w3.org/TR/vocab-dcat-3/</a></li>
+  <li><b>W3C JSON-LD 1.1</b> · JSON-LD 1.1, and JSON-LD 1.1 Processing Algorithms and API. W3C Recommendations, 2020. <a href="https://www.w3.org/TR/json-ld11/">www.w3.org/TR/json-ld11/</a></li>
+  <li><b>W3C KGC RML</b> · RML-Core: the RDF Mapping Language. W3C Knowledge Graph Construction Community Group report. <a href="https://w3id.org/rml/core/spec">w3id.org/rml/core/spec</a></li>
 </ul>
 
 ---
@@ -198,8 +198,6 @@ class: references
 # References (10/12)
 
 <ul class="refs">
-  <li><b>W3C JSON-LD 1.1</b> · JSON-LD 1.1, and JSON-LD 1.1 Processing Algorithms and API. W3C Recommendations, 2020. <a href="https://www.w3.org/TR/json-ld11/">www.w3.org/TR/json-ld11/</a></li>
-  <li><b>W3C KGC RML</b> · RML-Core: the RDF Mapping Language. W3C Knowledge Graph Construction Community Group report. <a href="https://w3id.org/rml/core/spec">w3id.org/rml/core/spec</a></li>
   <li><b>W3C OWL 2 Conformance</b> · OWL 2 Web Ontology Language conformance (second edition). W3C Recommendation, 2012. Section 2.1.1: syntactic conformance of OWL 2 DL, EL, QL and RL documents. <a href="https://www.w3.org/TR/owl2-conformance/">www.w3.org/TR/owl2-conformance/</a></li>
   <li><b>W3C OWL 2 Overview</b> · OWL 2 Web Ontology Language document overview (second edition). W3C Recommendation, 2012. <a href="https://www.w3.org/TR/owl2-overview/">www.w3.org/TR/owl2-overview/</a></li>
   <li><b>W3C OWL 2 Profiles</b> · OWL 2 Web Ontology Language Profiles (second edition). W3C Recommendation, 2012. Section 4.3: reasoning in OWL 2 RL using rules. <a href="https://www.w3.org/TR/owl2-profiles/">www.w3.org/TR/owl2-profiles/</a></li>
@@ -210,6 +208,8 @@ class: references
   <li><b>W3C RDF 1.1 Turtle</b> · RDF 1.1 Turtle. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/turtle/">www.w3.org/TR/turtle/</a></li>
   <li><b>W3C RDF 1.2</b> · RDF 1.2 Concepts and Abstract Data Model. W3C Candidate Recommendation Snapshot, 7 April 2026. <a href="https://www.w3.org/TR/rdf12-concepts/">www.w3.org/TR/rdf12-concepts/</a></li>
   <li><b>W3C RDF Schema 1.1</b> · RDF Schema 1.1. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf-schema/">www.w3.org/TR/rdf-schema/</a></li>
+  <li><b>W3C SHACL</b> · Shapes Constraint Language (SHACL). W3C Recommendation, 2017. <a href="https://www.w3.org/TR/shacl/">www.w3.org/TR/shacl/</a></li>
+  <li><b>W3C SHACL 1.2</b> · SHACL 1.2 Core. W3C Working Draft, 2 November 2026. <a href="https://www.w3.org/TR/shacl12-core/">www.w3.org/TR/shacl12-core/</a></li>
 </ul>
 
 ---
@@ -219,8 +219,6 @@ class: references
 # References (11/12)
 
 <ul class="refs">
-  <li><b>W3C SHACL</b> · Shapes Constraint Language (SHACL). W3C Recommendation, 2017. <a href="https://www.w3.org/TR/shacl/">www.w3.org/TR/shacl/</a></li>
-  <li><b>W3C SHACL 1.2</b> · SHACL 1.2 Core. W3C Working Draft, 2 November 2026. <a href="https://www.w3.org/TR/shacl12-core/">www.w3.org/TR/shacl12-core/</a></li>
   <li><b>W3C SHACL 1.2 Inference Rules</b> · SHACL 1.2 Inference Rules. W3C Working Draft, 28 October 2026. <a href="https://www.w3.org/TR/shacl12-inference-rules/">www.w3.org/TR/shacl12-inference-rules/</a></li>
   <li><b>W3C SHACL-AF</b> · SHACL Advanced Features (rules, node expressions, functions). W3C Working Group Note, 2017. <a href="https://www.w3.org/TR/shacl-af/">www.w3.org/TR/shacl-af/</a></li>
   <li><b>W3C SKOS</b> · SKOS Simple Knowledge Organization System Reference. W3C Recommendation, 2009. <a href="https://www.w3.org/TR/skos-reference/">www.w3.org/TR/skos-reference/</a></li>
@@ -231,6 +229,8 @@ class: references
   <li><b>w3id.org</b> · W3C Permanent Identifier Community Group. w3id.org: permanent identifiers for the web. <a href="https://w3id.org/">w3id.org/</a></li>
   <li><b>WHO 2022</b> · World Health Organization. WHO recommends two new drugs to treat COVID-19. 14 January 2022. <a href="https://www.who.int/news/item/14-01-2022-who-recommends-two-new-drugs-to-treat-covid-19">www.who.int/news/item/14-01-2022-who-recommends-two-new-drugs-to-treat-covid-19</a></li>
   <li><b>Wikidata WDQS 2026</b> · Wikidata. WDQS backend update: replacing Blazegraph with QLever. 2026. <a href="https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Backend_Replacement">www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Backend_Replacement</a></li>
+  <li><b>Winston et al. 1987</b> · M. E. Winston, R. Chaffin, D. Herrmann. A taxonomy of part-whole relations. Cognitive Science 11(4), 1987. <a href="https://doi.org/10.1207/s15516709cog1104_2">doi.org/10.1207/s15516709cog1104_2</a></li>
+  <li><b>Zhao et al. 2026</b> · W. Zhao et al. An agentic system for rare disease diagnosis with traceable reasoning (DeepRare). Nature, 2026. <a href="https://doi.org/10.1038/s41586-025-10097-9">doi.org/10.1038/s41586-025-10097-9</a></li>
 </ul>
 
 ---
@@ -240,7 +240,5 @@ class: references
 # References (12/12)
 
 <ul class="refs">
-  <li><b>Winston et al. 1987</b> · M. E. Winston, R. Chaffin, D. Herrmann. A taxonomy of part-whole relations. Cognitive Science 11(4), 1987. <a href="https://doi.org/10.1207/s15516709cog1104_2">doi.org/10.1207/s15516709cog1104_2</a></li>
-  <li><b>Zhao et al. 2026</b> · W. Zhao et al. An agentic system for rare disease diagnosis with traceable reasoning (DeepRare). Nature, 2026. <a href="https://doi.org/10.1038/s41586-025-10097-9">doi.org/10.1038/s41586-025-10097-9</a></li>
   <li><b>Zheng et al. 2023</b> · L. Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. NeurIPS 2023. <a href="https://arxiv.org/abs/2306.05685">arxiv.org/abs/2306.05685</a></li>
 </ul>

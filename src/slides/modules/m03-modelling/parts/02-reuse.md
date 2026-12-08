@@ -10,11 +10,11 @@ minutes: 2
     <span class="vc vc-1">schema:suitableForDiet</span> <span class="vc vc-1">schema:VegetarianDiet</span> ;
     <span class="vc vc-5">rec:cuisine</span> <span class="vc vc-2">cuisine:swiss</span> ;
     <span class="vc vc-5">rec:hasIngredientUsage</span> recipe:rosti-u2 .
-
+<span></span>
 recipe:rosti-u2 <span class="vc vc-5">rec:food</span> food:butter ;
     <span class="vc vc-5">rec:quantity</span> 40.0 ;
     <span class="vc vc-5">rec:unit</span> <span class="vc vc-3">unit:GM</span> .
-
+<span></span>
 food:lemon <span class="vc vc-5">rec:grownIn</span> <span class="vc vc-4">wd:Q29</span> .   <span class="cm"># Spain</span></pre>
 <div class="vocab-legend">
   <div><i class="vc-1"></i><b>schema.org</b><span>recipes, names, diets</span></div>

@@ -12,16 +12,18 @@ minutes: 2
   <div class="step-arrow">→</div>
   <div class="step"><b>1</b><span>baricitinib, chosen by experts</span></div>
 </div>
-  <div class="sdsc-kpis">
-    <div class="sdsc-kpi"><b>~30 million</b><span>papers text-mined into the graph, next to dozens of databases</span></div>
-    <div class="sdsc-kpi"><b>13%</b><span>fewer deaths in the RECOVERY trial (8,156 patients)</span></div>
-    <div class="sdsc-kpi"><b>2022</b><span>FDA approval and WHO recommendation</span></div>
+  <div class="case-why">
+    <h3>Context</h3>
+    <p>January 2020: find an approved drug that might work against the new coronavirus.</p>
+    <h3>Where the graph comes in</h3>
+    <p>The graph links drugs, proteins and diseases from dozens of databases and about 30 million papers. Queries for drugs that block AAK1, a protein involved in virus entry, gave the shortlist. Whether the graph uses RDF is not published.</p>
   </div>
 </div>
 
 <p class="fine">Sources: Richardson et al. 2020 · Smith et al. 2021 · WHO 2022 · Lilly 2022 · RECOVERY 2022</p>
 
 <!--
+Numbers: 378 AAK1 inhibitors, 47 of them approved drugs, one chosen. RECOVERY trial: 13% fewer deaths among 8,156 patients.
 Problem, January 2020: find an approved drug that might work against the new coronavirus.
 The graph: dozens of biomedical databases (ChEMBL, Gene Ontology, Reactome and others) plus relations text-mined from about 30 million papers.
 AAK1 is a protein involved in virus entry. Experts ruled out the cancer drugs among the 47 and chose baricitinib, which also reduces inflammation.
@@ -47,16 +49,18 @@ graph LR
 ```
 
 </div>
-  <div class="sdsc-kpis">
-    <div class="sdsc-kpi"><b>8,100+</b><span>rare diseases linked to symptoms in the HPO, an OWL ontology</span></div>
-    <div class="sdsc-kpi"><b>25%</b><span>of 2,183 pilot patients got a diagnosis</span></div>
-    <div class="sdsc-kpi"><b>82.6%</b><span>right gene ranked first, in 4,877 solved cases</span></div>
+  <div class="case-why">
+    <h3>Context</h3>
+    <p>Find the one variant behind a patient's rare disease among the millions in their genome.</p>
+    <h3>Where RDF comes in</h3>
+    <p>Clinicians record symptoms as terms of the Human Phenotype Ontology, an OWL ontology. Through its class hierarchy, Exomiser counts related symptoms as partial matches when it ranks genes.</p>
   </div>
 </div>
 
 <p class="fine">Sources: Gargano et al. 2024 · Smedley et al. 2021 · Jacobsen et al. 2022 · Genomics England 2024</p>
 
 <!--
+Numbers: HPO links symptoms to more than 8,100 rare diseases. Pilot: a diagnosis for 25% of 2,183 patients. Exomiser ranked the right gene first in 82.6% of 4,877 solved cases.
 Problem: find the one variant that causes a patient's rare disease among millions of variants in their genome.
 The Human Phenotype Ontology (HPO) arranges symptoms in a hierarchy. Clinicians record symptoms as HPO terms; Exomiser compares them with diseases
 and animal models, counting related symptoms through the hierarchy, and ranks candidate genes.
@@ -83,9 +87,11 @@ minutes: 2
 </div>
 <p class="case-note">Retrospective study; not yet tested in clinical practice</p>
 </div>
-  <div class="sdsc-kpis">
-    <div class="sdsc-kpi"><b>40+</b><span>tools: HPO term extraction, mapping to Orphanet and OMIM, Exomiser</span></div>
-    <div class="sdsc-kpi"><b>95.4%</b><span>of expert reviews agreed with its cited evidence</span></div>
+  <div class="case-why">
+    <h3>Context</h3>
+    <p>An LLM agent suggests rare-disease diagnoses from clinical notes and genetic data.</p>
+    <h3>Where RDF comes in</h3>
+    <p>It turns notes into HPO terms, maps diseases to Orphanet and OMIM identifiers and runs Exomiser. The shared identifiers make each piece of cited evidence checkable.</p>
   </div>
 </div>
 

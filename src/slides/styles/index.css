@@ -436,3 +436,9 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 /* An "and more" pointer under a list of tools. */
 .slidev-layout p.more-link { margin-top: 0.5rem; font-size: 0.8rem; color: var(--sdsc-text-grey); }
 .slidev-layout p.more-link a { color: var(--sdsc-primary); }
+/* Use-case slides: context and the role of RDF next to the visual. */
+.case-why { padding-left: 1rem; border-left: 0.22rem solid var(--sdsc-primary); }
+.slidev-layout .case-why h3 { margin: 0; font-size: 0.85rem; color: var(--sdsc-content-heading); }
+.slidev-layout .case-why p { margin: 0.15rem 0 0.8rem; font-size: 0.82rem; line-height: 1.4; }
+.slidev-layout .case-why p:last-child { margin-bottom: 0; }
+.case-shot:has(.case-why) { grid-template-columns: 1fr 18rem; }

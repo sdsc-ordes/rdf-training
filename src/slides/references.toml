@@ -161,10 +161,6 @@ url = "https://zenodo.org/records/7867348"
 text = "K. Kari. The three layers of a knowledge graph and what it means for authoring, storage, governance and data quality. 2023 (slides)."
 url = "https://www.slideshare.net/slideshow/the-three-layers-of-a-knowledge-graph-and-what-it-means-for-authoring-storage-governance-and-data-quality-of-the-knowledge-graph/256594708"
 
-["Kiryakov et al. 2010"]
-text = "A. Kiryakov et al. The features of BigOWLIM that enabled the BBC's World Cup website. SemData workshop at VLDB 2010."
-url = "https://www.comp.nus.edu.sg/~vldb2010/proceedings/files/vldb_2010_workshop/SemData_2010/IndustryPositionPapers/KiryakovEtAl_OWLIM.pdf"
-
 ["Kùzu repository"]
 text = "kuzudb/kuzu on GitHub, archived October 2025."
 url = "https://github.com/kuzudb/kuzu"
@@ -284,10 +280,6 @@ url = "https://qudt.org/"
 ["Rabbani et al. 2023"]
 text = "K. Rabbani, M. Lissandrini, K. Hose. Extraction of validating shapes from very large knowledge graphs (QSE). PVLDB 16(5), 2023."
 url = "https://doi.org/10.14778/3579075.3579078"
-
-["Rayfield 2010"]
-text = "J. Rayfield. BBC World Cup 2010 dynamic semantic publishing. BBC Internet Blog, 12 July 2010."
-url = "https://www.bbc.co.uk/blogs/bbcinternet/2010/07/bbc_world_cup_2010_dynamic_sem.html"
 
 ["RDF Vendor Landscape"]
 text = "V. Heimsbakk. RDF Vendor Landscape: more than 80 databases, frameworks and tools. Website, 2026."

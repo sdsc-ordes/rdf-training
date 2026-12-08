@@ -39,9 +39,9 @@ class: references
   <li><b>Ji et al. 2023</b> · Z. Ji et al. Survey of hallucination in natural language generation. ACM Computing Surveys 55(12), 2023. <a href="https://doi.org/10.1145/3571730">doi.org/10.1145/3571730</a></li>
   <li><b>Kari 2018a</b> · K. Kari. The art of ontology. Zalando Engineering blog, March 2018. <a href="https://engineering.zalando.com/posts/2018/03/semantic-web-technologies.html">engineering.zalando.com/posts/2018/03/semantic-web-technologies.html</a></li>
   <li><b>Kari 2018b</b> · K. Kari. Building and communicating a knowledge graph in Zalando. Connected Data London, November 2018 (slides). <a href="https://www.slideshare.net/ConnectedDataLondon/building-and-communicating-a-knowledge-graph-in-zalando">www.slideshare.net/ConnectedDataLondon/building-and-communicating-a-knowledge-graph-in-zalando</a></li>
-  <li><b>Kiryakov et al. 2010</b> · A. Kiryakov et al. The features of BigOWLIM that enabled the BBC&#x27;s World Cup website. SemData workshop at VLDB 2010. <a href="https://www.comp.nus.edu.sg/~vldb2010/proceedings/files/vldb_2010_workshop/SemData_2010/IndustryPositionPapers/KiryakovEtAl_OWLIM.pdf">www.comp.nus.edu.sg/~vldb2010/proceedings/files/vldb_2010_workshop/SemData_2010/IndustryPositionPapers/KiryakovEtAl_OWLIM.pdf</a></li>
   <li><b>Lehmann et al. 2015</b> · J. Lehmann et al. DBpedia: a large-scale, multilingual knowledge base extracted from Wikipedia. Semantic Web 6(2), 2015. <a href="https://doi.org/10.3233/SW-140134">doi.org/10.3233/SW-140134</a></li>
   <li><b>Lewis et al. 2020</b> · P. Lewis et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS 2020. <a href="https://arxiv.org/abs/2005.11401">arxiv.org/abs/2005.11401</a></li>
+  <li><b>Lilly 2022</b> · Eli Lilly and Incyte. FDA approves Olumiant (baricitinib) for certain hospitalized patients with COVID-19. Press release, 11 May 2022. <a href="https://www.biospace.com/fda-approves-lilly-and-incyte-s-olumiant-baricitinib-for-the-treatment-of-certain-hospitalized-patients-with-covid-19">www.biospace.com/fda-approves-lilly-and-incyte-s-olumiant-baricitinib-for-the-treatment-of-certain-hospitalized-patients-with-covid-19</a></li>
 </ul>
 
 ---
@@ -51,7 +51,6 @@ class: references
 # References (3/5)
 
 <ul class="refs">
-  <li><b>Lilly 2022</b> · Eli Lilly and Incyte. FDA approves Olumiant (baricitinib) for certain hospitalized patients with COVID-19. Press release, 11 May 2022. <a href="https://www.biospace.com/fda-approves-lilly-and-incyte-s-olumiant-baricitinib-for-the-treatment-of-certain-hospitalized-patients-with-covid-19">www.biospace.com/fda-approves-lilly-and-incyte-s-olumiant-baricitinib-for-the-treatment-of-certain-hospitalized-patients-with-covid-19</a></li>
   <li><b>LINDAS</b> · Swiss Federal Archives. LINDAS: Linked Data Service of the Swiss federal administration. <a href="https://lindas.admin.ch/">lindas.admin.ch/</a></li>
   <li><b>Linked Art</b> · Linked Art: a linked data model for cultural heritage, based on CIDOC-CRM. <a href="https://linked.art/">linked.art/</a></li>
   <li><b>Microsoft GraphRAG docs</b> · Microsoft. GraphRAG documentation: Global Search. <a href="https://microsoft.github.io/graphrag/query/global_search/">microsoft.github.io/graphrag/query/global_search/</a></li>
@@ -59,10 +58,11 @@ class: references
   <li><b>Netflix UDA repository</b> · Netflix-Skunkworks/uda on GitHub: example Upper models in Turtle. <a href="https://github.com/Netflix-Skunkworks/uda">github.com/Netflix-Skunkworks/uda</a></li>
   <li><b>Pan et al. 2024</b> · S. Pan et al. Unifying large language models and knowledge graphs: a roadmap. IEEE TKDE 36(7), 2024. <a href="https://arxiv.org/abs/2306.08302">arxiv.org/abs/2306.08302</a></li>
   <li><b>Peng et al. 2024</b> · B. Peng et al. Graph retrieval-augmented generation: a survey. arXiv:2408.08921, 2024. <a href="https://arxiv.org/abs/2408.08921">arxiv.org/abs/2408.08921</a></li>
-  <li><b>Rayfield 2010</b> · J. Rayfield. BBC World Cup 2010 dynamic semantic publishing. BBC Internet Blog, 12 July 2010. <a href="https://www.bbc.co.uk/blogs/bbcinternet/2010/07/bbc_world_cup_2010_dynamic_sem.html">www.bbc.co.uk/blogs/bbcinternet/2010/07/bbc_world_cup_2010_dynamic_sem.html</a></li>
   <li><b>RDF Vendor Landscape</b> · V. Heimsbakk. RDF Vendor Landscape: more than 80 databases, frameworks and tools. Website, 2026. <a href="https://veleda.github.io/rdf-vendor-landscape/">veleda.github.io/rdf-vendor-landscape/</a></li>
   <li><b>RECOVERY 2022</b> · RECOVERY Collaborative Group. Baricitinib in patients admitted to hospital with COVID-19 (RECOVERY). The Lancet 400(10349), 2022. <a href="https://doi.org/10.1016/S0140-6736(22)01109-6">doi.org/10.1016/S0140-6736(22)01109-6</a></li>
   <li><b>Richardson et al. 2020</b> · P. Richardson et al. Baricitinib as potential treatment for 2019-nCoV acute respiratory disease. The Lancet 395(10223), 2020. <a href="https://doi.org/10.1016/S0140-6736(20)30304-4">doi.org/10.1016/S0140-6736(20)30304-4</a></li>
+  <li><b>Sarmah et al. 2024</b> · B. Sarmah et al. HybridRAG: integrating knowledge graphs and vector retrieval augmented generation for efficient information extraction. arXiv:2408.04948, 2024. <a href="https://arxiv.org/abs/2408.04948">arxiv.org/abs/2408.04948</a></li>
+  <li><b>Savelchev &amp; Guillermin 2019</b> · U. Savelchev, M. Guillermin. Using Amazon Neptune to build a fashion knowledge graph. AWS Finland meetup, September 2019 (slides). <a href="https://www.slideshare.net/alterrebe/aws-finland-september-meetup-using-amazon-neptune-to-build-fashion-knowledge-graph">www.slideshare.net/alterrebe/aws-finland-september-meetup-using-amazon-neptune-to-build-fashion-knowledge-graph</a></li>
 </ul>
 
 ---
@@ -72,8 +72,6 @@ class: references
 # References (4/5)
 
 <ul class="refs">
-  <li><b>Sarmah et al. 2024</b> · B. Sarmah et al. HybridRAG: integrating knowledge graphs and vector retrieval augmented generation for efficient information extraction. arXiv:2408.04948, 2024. <a href="https://arxiv.org/abs/2408.04948">arxiv.org/abs/2408.04948</a></li>
-  <li><b>Savelchev &amp; Guillermin 2019</b> · U. Savelchev, M. Guillermin. Using Amazon Neptune to build a fashion knowledge graph. AWS Finland meetup, September 2019 (slides). <a href="https://www.slideshare.net/alterrebe/aws-finland-september-meetup-using-amazon-neptune-to-build-fashion-knowledge-graph">www.slideshare.net/alterrebe/aws-finland-september-meetup-using-amazon-neptune-to-build-fashion-knowledge-graph</a></li>
   <li><b>Smedley et al. 2021</b> · 100,000 Genomes Project Pilot Investigators (D. Smedley et al.). 100,000 Genomes pilot on rare-disease diagnosis in health care: preliminary report. NEJM 385, 2021. <a href="https://doi.org/10.1056/NEJMoa2035790">doi.org/10.1056/NEJMoa2035790</a></li>
   <li><b>Smith et al. 2021</b> · D. P. Smith et al. Expert-augmented computational drug repurposing identified baricitinib as a treatment for COVID-19. Frontiers in Pharmacology 12, 2021. <a href="https://doi.org/10.3389/fphar.2021.709856">doi.org/10.3389/fphar.2021.709856</a></li>
   <li><b>Tentris</b> · Tentris: a disk-based RDF graph database with SPARQL. Documentation, 2026. <a href="https://docs.tentris.io/">docs.tentris.io/</a></li>
@@ -84,6 +82,8 @@ class: references
   <li><b>W3C KGC RML</b> · RML-Core: the RDF Mapping Language. W3C Knowledge Graph Construction Community Group report. <a href="https://w3id.org/rml/core/spec">w3id.org/rml/core/spec</a></li>
   <li><b>W3C SPARQL 1.1</b> · SPARQL 1.1 Query Language, Federated Query and Protocol. W3C Recommendations, 2013. <a href="https://www.w3.org/TR/sparql11-overview/">www.w3.org/TR/sparql11-overview/</a></li>
   <li><b>W3C SPARQL 1.2</b> · SPARQL 1.2 Query Language. W3C Working Draft, 1 November 2026. <a href="https://www.w3.org/TR/sparql12-query/">www.w3.org/TR/sparql12-query/</a></li>
+  <li><b>WHO 2022</b> · World Health Organization. WHO recommends two new drugs to treat COVID-19. 14 January 2022. <a href="https://www.who.int/news/item/14-01-2022-who-recommends-two-new-drugs-to-treat-covid-19">www.who.int/news/item/14-01-2022-who-recommends-two-new-drugs-to-treat-covid-19</a></li>
+  <li><b>Wikidata WDQS 2026</b> · Wikidata. WDQS backend update: replacing Blazegraph with QLever. 2026. <a href="https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Backend_Replacement">www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Backend_Replacement</a></li>
 </ul>
 
 ---
@@ -93,8 +93,6 @@ class: references
 # References (5/5)
 
 <ul class="refs">
-  <li><b>WHO 2022</b> · World Health Organization. WHO recommends two new drugs to treat COVID-19. 14 January 2022. <a href="https://www.who.int/news/item/14-01-2022-who-recommends-two-new-drugs-to-treat-covid-19">www.who.int/news/item/14-01-2022-who-recommends-two-new-drugs-to-treat-covid-19</a></li>
-  <li><b>Wikidata WDQS 2026</b> · Wikidata. WDQS backend update: replacing Blazegraph with QLever. 2026. <a href="https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Backend_Replacement">www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Backend_Replacement</a></li>
   <li><b>Zhao et al. 2026</b> · W. Zhao et al. An agentic system for rare disease diagnosis with traceable reasoning (DeepRare). Nature, 2026. <a href="https://doi.org/10.1038/s41586-025-10097-9">doi.org/10.1038/s41586-025-10097-9</a></li>
   <li><b>Zheng et al. 2023</b> · L. Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. NeurIPS 2023. <a href="https://arxiv.org/abs/2306.05685">arxiv.org/abs/2306.05685</a></li>
 </ul>
