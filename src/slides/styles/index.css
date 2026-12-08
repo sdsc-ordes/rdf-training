@@ -98,6 +98,8 @@ html.dark { --rule-ok: #A9D77F; --rule-no: #E57373; --rule-warn: #EDB459; }
 .code-popup p { margin: 0; }
 .slidev-layout .code-popup pre { padding: 0.5rem 0.7rem !important; }
 /* Two listings side by side in a code popup, each under a small label. */
+/* The path query popup: a long SPARQL listing, so the popup starts under the title. */
+.path-popup { top: 5.2rem; }
 .popup-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.3rem; }
 .slidev-layout .code-popup p.lbl { margin-top: 0.2rem; font-size: 0.7rem; color: var(--sdsc-text-grey); }
 .slidev-layout .code-popup :is(pre, code) { white-space: pre-wrap; overflow-wrap: anywhere; }

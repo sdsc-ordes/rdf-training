@@ -45,15 +45,28 @@ RETURN p
 
 </div>
 <div>
-<p class="lbl">RDF (SPARQL)</p>
+<p class="lbl">RDF (SPARQL): each length written out</p>
 
 ```sparql
 PREFIX ex: <http://example.org/>
-# 2 transfers only: write out 1, 3 and 4 too, joined with UNION
-SELECT ?y WHERE {
-  ?t1 ex:from ex:A ; ex:to ?x ; ex:amount ?a1 .
-  ?t2 ex:from ?x ; ex:to ?y ; ex:amount ?a2 .
-  FILTER(?a1 > 1000 && ?a2 > 1000)
+SELECT * WHERE {
+  { ?t1 ex:from ex:A ; ex:to ?y ; ex:amount ?a1 .
+    FILTER(?a1 > 1000) }
+  UNION
+  { ?t1 ex:from ex:A ; ex:to ?x1 ; ex:amount ?a1 .
+    ?t2 ex:from ?x1 ; ex:to ?y ; ex:amount ?a2 .
+    FILTER(?a1 > 1000 && ?a2 > 1000) }
+  UNION
+  { ?t1 ex:from ex:A ; ex:to ?x1 ; ex:amount ?a1 .
+    ?t2 ex:from ?x1 ; ex:to ?x2 ; ex:amount ?a2 .
+    ?t3 ex:from ?x2 ; ex:to ?y ; ex:amount ?a3 .
+    FILTER(?a1 > 1000 && ?a2 > 1000 && ?a3 > 1000) }
+  UNION
+  { ?t1 ex:from ex:A ; ex:to ?x1 ; ex:amount ?a1 .
+    ?t2 ex:from ?x1 ; ex:to ?x2 ; ex:amount ?a2 .
+    ?t3 ex:from ?x2 ; ex:to ?x3 ; ex:amount ?a3 .
+    ?t4 ex:from ?x3 ; ex:to ?y ; ex:amount ?a4 .
+    FILTER(?a1 > 1000 && ?a2 > 1000 && ?a3 > 1000 && ?a4 > 1000) }
 }
 ```
 
