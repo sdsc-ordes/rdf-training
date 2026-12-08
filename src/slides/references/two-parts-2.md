@@ -72,7 +72,6 @@ class: references
 # References (4/5)
 
 <ul class="refs">
-  <li><b>schema.org Recipe</b> · schema.org. Recipe type. <a href="https://schema.org/Recipe">schema.org/Recipe</a></li>
   <li><b>Smedley et al. 2021</b> · 100,000 Genomes Project Pilot Investigators (D. Smedley et al.). 100,000 Genomes pilot on rare-disease diagnosis in health care: preliminary report. NEJM 385, 2021. <a href="https://doi.org/10.1056/NEJMoa2035790">doi.org/10.1056/NEJMoa2035790</a></li>
   <li><b>Smith et al. 2021</b> · D. P. Smith et al. Expert-augmented computational drug repurposing identified baricitinib as a treatment for COVID-19. Frontiers in Pharmacology 12, 2021. <a href="https://doi.org/10.3389/fphar.2021.709856">doi.org/10.3389/fphar.2021.709856</a></li>
   <li><b>Touré et al. 2023</b> · V. Touré et al. FAIRification of health-related data using semantic web technologies in the Swiss Personalized Health Network. Scientific Data 10, 2023. <a href="https://doi.org/10.1038/s41597-023-02028-y">doi.org/10.1038/s41597-023-02028-y</a></li>
@@ -84,6 +83,7 @@ class: references
   <li><b>W3C SPARQL 1.2</b> · SPARQL 1.2 Query Language. W3C Working Draft, 1 November 2026. <a href="https://www.w3.org/TR/sparql12-query/">www.w3.org/TR/sparql12-query/</a></li>
   <li><b>WHO 2022</b> · World Health Organization. WHO recommends two new drugs to treat COVID-19. 14 January 2022. <a href="https://www.who.int/news/item/14-01-2022-who-recommends-two-new-drugs-to-treat-covid-19">www.who.int/news/item/14-01-2022-who-recommends-two-new-drugs-to-treat-covid-19</a></li>
   <li><b>Wikidata WDQS 2026</b> · Wikidata. WDQS backend update: replacing Blazegraph with QLever. 2026. <a href="https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Backend_Replacement">www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Backend_Replacement</a></li>
+  <li><b>Zhao et al. 2026</b> · W. Zhao et al. An agentic system for rare disease diagnosis with traceable reasoning (DeepRare). Nature, 2026. <a href="https://doi.org/10.1038/s41586-025-10097-9">doi.org/10.1038/s41586-025-10097-9</a></li>
 </ul>
 
 ---
@@ -93,6 +93,5 @@ class: references
 # References (5/5)
 
 <ul class="refs">
-  <li><b>Zhao et al. 2026</b> · W. Zhao et al. An agentic system for rare disease diagnosis with traceable reasoning (DeepRare). Nature, 2026. <a href="https://doi.org/10.1038/s41586-025-10097-9">doi.org/10.1038/s41586-025-10097-9</a></li>
   <li><b>Zheng et al. 2023</b> · L. Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. NeurIPS 2023. <a href="https://arxiv.org/abs/2306.05685">arxiv.org/abs/2306.05685</a></li>
 </ul>

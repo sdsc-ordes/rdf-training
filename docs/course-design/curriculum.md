@@ -107,7 +107,7 @@ Minutes = core / full. In the full day M09 runs before M08, so the day closes wi
 - One diagram built in 5 steps: sources → mapping/ETL (RML/YARRRML, R2RML/Ontop virtual KGs, JSON-LD, LLM extraction) → quality gate (SHACL in CI, named graphs, PROV-O) → storage (GraphDB 11, Fuseki, Oxigraph, QLever, Virtuoso, Stardog, Neptune, RDFox) → access (SPARQL, federation, REST/GraphQL, MCP) → apps (search, dashboards, graph RAG, agents)
 - Table: materialised vs virtual vs federated (freshness, speed, control, complexity)
 - Example: canteen allergen KG from supplier CSV, recipe-site JSON-LD, PDFs, Wikidata
-- Interaction: "view source" on a recipe site to find `"@type": "Recipe"`; pairs place 8 component cards on layers
+- Interaction: pairs place 8 component cards on layers
 - Takeaway: *A KG is a pipeline, not a database; graph RAG is one more consumer.*
 
 ### M08 Use cases and tooling (0 / 31)
