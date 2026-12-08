@@ -3,7 +3,7 @@ import { after, before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import WebSocket from 'ws'
-import { joinRoom, joinSections, newRoomName, roomName } from './room.mjs'
+import { WRONG_PASSWORD, joinRoom, joinSections, newRoomName, roomName } from './room.mjs'
 
 const MAIN = new URL('../server/main.mjs', import.meta.url).pathname
 /** WebSocket that sends an Origin header, as a browser on the lab's page does. */
@@ -11,10 +11,11 @@ class BrowserLike extends WebSocket {
   constructor(url, protocols) { super(url, protocols, { origin: 'http://localhost:5173' }) }
 }
 
+const KEY = 'tulip anchor'
 let server
 let url
 before(async () => {
-  server = spawn(process.execPath, [MAIN], { env: { ...process.env, PORT: '0', HOST: '127.0.0.1', ROOM_ORIGINS: 'http://localhost:*' }, stdio: ['ignore', 'pipe', 'inherit'] })
+  server = spawn(process.execPath, [MAIN], { env: { ...process.env, PORT: '0', HOST: '127.0.0.1', ROOM_ORIGINS: 'http://localhost:*', ROOM_PASSWORD: ` ${KEY}\n` }, stdio: ['ignore', 'pipe', 'inherit'] })
   url = await new Promise((resolve, reject) => {
     server.once('exit', (code) => reject(new Error(`room server exited (${code})`)))
     server.stdout.on('data', (chunk) => {
@@ -32,7 +33,7 @@ async function until(check, ms = 5000) {
     await new Promise((r) => setTimeout(r, 20))
   }
 }
-const join = (room, name) => joinRoom({ server: url, room, name, WebSocketPolyfill: BrowserLike })
+const join = (room, name, key = ` ${KEY} `) => joinRoom({ server: url, room, name, key, WebSocketPolyfill: BrowserLike })
 
 test('room names are cleaned, checked and made unique', () => {
   assert.equal(roomName('  KG Day 1 '), 'kg-day-1')
@@ -95,6 +96,15 @@ test('what another client writes is read safely: names as text, colours only as 
   } finally {
     ann.leave()
     rogue.leave()
+  }
+})
+
+test('a missing or wrong class password is refused with its own code', async () => {
+  for (const [key, reason] of [['', /asks for the class password/], ['tulip', /password is wrong/]]) {
+    const eve = join('kg-test-locked', 'Eve', key)
+    await assert.rejects(eve.synced, reason)
+    assert.equal(eve.status.code, WRONG_PASSWORD)
+    eve.leave()
   }
 })
 
