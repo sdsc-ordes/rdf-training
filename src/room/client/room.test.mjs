@@ -77,6 +77,27 @@ test('two people share sections, their names and texts, and see each other', asy
   }
 })
 
+test('what another client writes is read safely: names as text, colours only as #rrggbb', async () => {
+  const room = newRoomName('kg-test')
+  const ann = join(room, 'Ann')
+  const rogue = join(room, 'Rogue')
+  try {
+    await Promise.all([ann.synced, rogue.synced])
+    const id = rogue.create('data', 'fine')
+    rogue.doc.getMap('sections').get(id).set('name', 42)
+    rogue.awareness.setLocalStateField('user', { name: { evil: true }, colour: 'red; background-image: url(https://evil.example/)' })
+    rogue.awareness.setLocalStateField('focus', 'not an object')
+    await until(() => ann.get(id)?.name === '42' && ann.people().some((p) => p.name === '[object Object]'))
+    const other = ann.people().find((p) => !p.me)
+    assert.match(other.colour, /^#[0-9a-f]{6}$/)
+    assert.equal(other.focus, null)
+    assert.deepEqual(ann.list('data').map((s) => s.name), ['42'])
+  } finally {
+    ann.leave()
+    rogue.leave()
+  }
+})
+
 test('a refused room says why and stops', async () => {
   const stranger = joinRoom({ server: url, room: 'kg-test-refused', name: 'Eve', WebSocketPolyfill: class extends WebSocket {
     constructor(u, p) { super(u, p, { origin: 'https://evil.example' }) }

@@ -91,7 +91,8 @@ export function joinRoom({ server, room, name, WebSocketPolyfill = globalThis.We
     rejectSynced(new Error(detail))
   })
 
-  const view = (id, m) => ({ id, kind: m.get('kind'), name: m.get('name'), author: m.get('author'), trashed: !!m.get('trashed'), text: m.get('text') })
+  // Every client can write anything into the room: names are read as text, never trusted to be strings.
+  const view = (id, m) => ({ id, kind: m.get('kind'), name: String(m.get('name') ?? '').slice(0, MAX_NAME) || id, author: String(m.get('author') ?? '').slice(0, MAX_NAME), trashed: !!m.get('trashed'), text: m.get('text') })
   const section = (id) => {
     const m = sections.get(id)
     return m instanceof Y.Map && KINDS.includes(m.get('kind')) && m.get('text') instanceof Y.Text ? view(id, m) : null
@@ -168,7 +169,11 @@ export function joinRoom({ server, room, name, WebSocketPolyfill = globalThis.We
       const out = []
       for (const [id, state] of awareness.getStates()) {
         if (!state || !state.user) continue
-        out.push({ id, name: state.user.name, colour: state.user.colour, focus: state.focus || null, me: id === doc.clientID })
+        // the colour goes into a style attribute: only a plain #rrggbb is taken from others
+        const name = String(state.user.name ?? '').slice(0, MAX_NAME) || '?'
+        const colour = /^#[0-9a-f]{6}$/i.test(state.user.colour) ? state.user.colour : colourOf(name)
+        const focus = state.focus && typeof state.focus === 'object' ? { mode: String(state.focus.mode ?? ''), section: typeof state.focus.section === 'string' ? state.focus.section : null } : null
+        out.push({ id, name, colour, focus, me: id === doc.clientID })
       }
       return out.sort((a, b) => Number(b.me) - Number(a.me) || a.name.localeCompare(b.name))
     },
