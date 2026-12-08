@@ -264,6 +264,9 @@ html.dark .fn.bb { outline-color: #E57373; }
 .case-shot .sdsc-kpi { padding-top: 0.5rem; }
 .case-shot .sdsc-kpi b { font-size: 2rem; }
 .case-shot .sdsc-kpi span { font-size: 0.78rem; margin-top: 0.3rem; }
+/* With a comparison table under the picture and the numbers: a smaller picture, the table across both columns. */
+.case-shot.with-table > img { max-height: 14rem; }
+.case-shot.with-table > table { grid-column: 1 / -1; margin: 0; }
 /* A figure and a small diagram side by side in the picture cell. */
 .case-pair { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; align-items: center; }
 .case-pair > img { display: block; width: 100%; height: auto; }
