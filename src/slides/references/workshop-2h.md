@@ -58,11 +58,11 @@ class: references
   <li><b>Pan et al. 2024</b> · S. Pan et al. Unifying large language models and knowledge graphs: a roadmap. IEEE TKDE 36(7), 2024. <a href="https://arxiv.org/abs/2306.08302">arxiv.org/abs/2306.08302</a></li>
   <li><b>Peng et al. 2024</b> · B. Peng et al. Graph retrieval-augmented generation: a survey. arXiv:2408.08921, 2024. <a href="https://arxiv.org/abs/2408.08921">arxiv.org/abs/2408.08921</a></li>
   <li><b>QUDT</b> · QUDT: Quantities, Units, Dimensions and Types. <a href="https://qudt.org/">qudt.org/</a></li>
-  <li><b>Remlinger 2026</b> · C. Remlinger. Mobiko: enhanced Q&amp;A in biodiversity using knowledge graphs. SDSC project presentation, 17 November 2026 (internal).</li>
   <li><b>RFC 3986</b> · T. Berners-Lee, R. Fielding, L. Masinter. Uniform Resource Identifier (URI): Generic Syntax. IETF RFC 3986, 2005. <a href="https://www.rfc-editor.org/rfc/rfc3986">www.rfc-editor.org/rfc/rfc3986</a></li>
   <li><b>RFC 3987</b> · M. Duerst, M. Suignard. Internationalized Resource Identifiers (IRIs). IETF RFC 3987, 2005. <a href="https://www.rfc-editor.org/rfc/rfc3987">www.rfc-editor.org/rfc/rfc3987</a></li>
   <li><b>Sarmah et al. 2024</b> · B. Sarmah et al. HybridRAG: integrating knowledge graphs and vector retrieval augmented generation for efficient information extraction. arXiv:2408.04948, 2024. <a href="https://arxiv.org/abs/2408.04948">arxiv.org/abs/2408.04948</a></li>
   <li><b>schema.org</b> · schema.org vocabulary, including RestrictedDiet values such as VeganDiet. <a href="https://schema.org/RestrictedDiet">schema.org/RestrictedDiet</a></li>
+  <li><b>schema.org Recipe</b> · schema.org. Recipe type. <a href="https://schema.org/Recipe">schema.org/Recipe</a></li>
 </ul>
 
 ---
@@ -72,7 +72,6 @@ class: references
 # References (4/5)
 
 <ul class="refs">
-  <li><b>schema.org Recipe</b> · schema.org. Recipe type. <a href="https://schema.org/Recipe">schema.org/Recipe</a></li>
   <li><b>Sequeda et al. 2023</b> · J. Sequeda, D. Allemang, B. Jacob. A benchmark to understand the role of knowledge graphs on large language model&#x27;s accuracy for question answering on enterprise SQL databases. arXiv:2311.07509, 2023. <a href="https://arxiv.org/abs/2311.07509">arxiv.org/abs/2311.07509</a></li>
   <li><b>Sullivan 2020</b> · D. Sullivan. A reintroduction to our Knowledge Graph and knowledge panels. Google blog, 20 May 2020. <a href="https://blog.google/products/search/about-knowledge-graph-and-knowledge-panels/">blog.google/products/search/about-knowledge-graph-and-knowledge-panels/</a></li>
   <li><b>Touré et al. 2023</b> · V. Touré et al. FAIRification of health-related data using semantic web technologies in the Swiss Personalized Health Network. Scientific Data 10, 2023. <a href="https://doi.org/10.1038/s41597-023-02028-y">doi.org/10.1038/s41597-023-02028-y</a></li>
@@ -84,6 +83,7 @@ class: references
   <li><b>W3C RDF 1.1 Concepts</b> · RDF 1.1 Concepts and Abstract Syntax. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf11-concepts/">www.w3.org/TR/rdf11-concepts/</a></li>
   <li><b>W3C RDF 1.1 Turtle</b> · RDF 1.1 Turtle. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/turtle/">www.w3.org/TR/turtle/</a></li>
   <li><b>W3C RDF 1.2</b> · RDF 1.2 Concepts and Abstract Data Model. W3C Candidate Recommendation Snapshot, 7 April 2026. <a href="https://www.w3.org/TR/rdf12-concepts/">www.w3.org/TR/rdf12-concepts/</a></li>
+  <li><b>W3C RDF Schema 1.1</b> · RDF Schema 1.1. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf-schema/">www.w3.org/TR/rdf-schema/</a></li>
 </ul>
 
 ---
@@ -93,7 +93,6 @@ class: references
 # References (5/5)
 
 <ul class="refs">
-  <li><b>W3C RDF Schema 1.1</b> · RDF Schema 1.1. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf-schema/">www.w3.org/TR/rdf-schema/</a></li>
   <li><b>W3C SHACL</b> · Shapes Constraint Language (SHACL). W3C Recommendation, 2017. <a href="https://www.w3.org/TR/shacl/">www.w3.org/TR/shacl/</a></li>
   <li><b>W3C SHACL 1.2</b> · SHACL 1.2 Core. W3C Working Draft, 2 November 2026. <a href="https://www.w3.org/TR/shacl12-core/">www.w3.org/TR/shacl12-core/</a></li>
   <li><b>W3C SKOS</b> · SKOS Simple Knowledge Organization System Reference. W3C Recommendation, 2009. <a href="https://www.w3.org/TR/skos-reference/">www.w3.org/TR/skos-reference/</a></li>

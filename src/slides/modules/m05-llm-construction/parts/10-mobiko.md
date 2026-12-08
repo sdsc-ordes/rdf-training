@@ -20,7 +20,7 @@ minutes: 2
 
 <!--
 SIB Literature Services runs BiodiversityPMC, a search over biodiversity literature; the example question is typed into its search box in the project deck.
-Ask the room: given the vote slide, would you store this graph as RDF or as a property graph?
+An example of extraction from the previous slide: the source is the text of scientific papers.
 Species have Latin names, and Wikidata and GBIF already give each species an identifier: a case for reusing IRIs.
 -->
 
@@ -52,5 +52,5 @@ minutes: 1
 <!--
 The sentence and the triples describe the same situation; the triples are a two-hop sample around Canis lupus from the project deck (its neighbours, then what affects its habitat).
 Conservation status and the temperature trend are not in the sentence.
-The two tasks are called named entity recognition and relation extraction. LLM extraction comes back in the LLM section, GraphRAG in the graph RAG section.
+The two tasks are called named entity recognition and relation extraction. GraphRAG, the project's goal, comes back in the graph RAG section.
 -->

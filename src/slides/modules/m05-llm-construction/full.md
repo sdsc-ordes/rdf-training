@@ -7,6 +7,10 @@ src: ./parts/04-drafting.md
 ---
 
 ---
+src: ./parts/10-mobiko.md
+---
+
+---
 src: ./parts/05-structured-output.md
 ---
 
