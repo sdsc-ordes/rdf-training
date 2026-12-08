@@ -1,7 +1,9 @@
 // The room server of the RETE lab: one Yjs document per room, shared over WebSocket and kept in memory.
 // The sync protocol is y-websocket's (`setupWSConnection`); this module adds what a public server needs:
-// an Origin allow-list, room names, limits on rooms and people, and dropping rooms nobody used for a day.
+// an Origin allow-list, an optional class password, room names, limits on rooms and people, and dropping
+// rooms nobody used for a day.
 // The documents live in the module-level `docs` map of @y/websocket-server, so run one server per process.
+import { createHash, timingSafeEqual } from 'node:crypto'
 import http from 'node:http'
 import { WebSocketServer } from 'ws'
 import { docs, setupWSConnection } from '@y/websocket-server/utils'
@@ -13,7 +15,7 @@ export const ROOM_NAME = /^[a-z0-9][a-z0-9-]{2,47}$/
  * Close codes. y-websocket clients stop reconnecting after a code from 4400 to 4499, so a refusal is
  * sent as accept-then-close: a refused upgrade would make the client retry forever.
  */
-export const CLOSE = { forbidden: 4403, full: 4429 }
+export const CLOSE = { password: 4401, forbidden: 4403, full: 4429 }
 
 /**
  * Return true when a browser at `origin` may connect: an exact entry of `allowed`, or an entry
@@ -25,6 +27,25 @@ export function originAllowed(origin, allowed, allowFile = false) {
   return allowed.some((entry) => (entry.endsWith(':*') ? new RegExp(`^${escape(entry.slice(0, -2))}:\\d+$`).test(origin) || origin === entry.slice(0, -2) : origin === entry))
 }
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+const digest = (s) => createHash('sha256').update(s).digest()
+/**
+ * Return true when `given` is the class `password`, or when there is no password. Both are hashed first, so
+ * the comparison takes the same time whatever the length or the first wrong character.
+ */
+export function keyMatches(given, password) {
+  if (!password) return true
+  return typeof given === 'string' && timingSafeEqual(digest(given), digest(password))
+}
+
+/** Return the class password a WebSocket URL carries ("/room?key=..."), or null. */
+export function keyOf(url) {
+  try {
+    return new URL(url, 'http://room').searchParams.get('key')
+  } catch {
+    return null
+  }
+}
 
 /** Return the room a WebSocket URL path names ("/kg-1208-x7f2?..." -> "kg-1208-x7f2"); "" if it is malformed. */
 export function roomOf(url) {
@@ -38,6 +59,7 @@ export function roomOf(url) {
 /**
  * Create a room server. Nothing listens until `listen` is called.
  * `origins`: browser origins allowed to connect; `allowFile`: also pages opened from disk;
+ * `password`: the class password every connection must give as `?key=`, refused with 4401 ('' for none);
  * `maxRooms`, `maxClients` (per room): limits, refused with close code 4429;
  * `idleHours`: drop a room nobody has been in for this long; `maxPayload`: largest message in bytes,
  * above the size of a whole room, since a client resends all it holds after a server restart.
@@ -46,6 +68,7 @@ export function roomOf(url) {
 export function createRoomServer({
   origins = [],
   allowFile = false,
+  password = '',
   maxRooms = 100,
   maxClients = 80,
   idleHours = 24,
@@ -62,7 +85,7 @@ export function createRoomServer({
     const path = new URL(req.url, 'http://room').pathname
     if (req.method === 'GET' && path === '/health') {
       res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'no-store' })
-      res.end(JSON.stringify({ status: 'ok', ...stats() }))
+      res.end(JSON.stringify({ status: 'ok', password: Boolean(password), ...stats() }))
     } else if (req.method === 'GET' && path === '/') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' })
       res.end('<!doctype html><meta charset="utf-8"><title>RETE lab room server</title><p>The room server of the RETE lab is awake. Join a room from the lab.</p>\n')
@@ -75,6 +98,8 @@ export function createRoomServer({
   /** Return why a connection is refused ({ code, reason }), or null to let it in. */
   function refusal(req, room) {
     if (!originAllowed(req.headers.origin, origins, allowFile)) return { code: CLOSE.forbidden, reason: 'This page may not use this room server' }
+    const key = keyOf(req.url)
+    if (!keyMatches(key, password)) return { code: CLOSE.password, reason: key ? 'The class password is wrong' : 'This room server asks for the class password' }
     if (!ROOM_NAME.test(room)) return { code: CLOSE.forbidden, reason: 'Room names are 3 to 48 lower-case letters, digits and dashes' }
     const doc = docs.get(room)
     if (!doc && docs.size >= maxRooms) return { code: CLOSE.full, reason: 'The server has too many rooms: try again later' }
