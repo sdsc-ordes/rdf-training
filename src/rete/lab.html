@@ -131,6 +131,27 @@ button { cursor: pointer; }
 .ex li.mine-ex { display: grid; grid-template-columns: 1fr auto; }
 .ex li.mine-ex .rm { width: auto; color: #C2C5E0; padding: 5px 7px; }
 
+/* class room: the room button, the shared sections in the sidebar, people as coloured dots */
+.top .roombtn { margin-left: auto; display: flex; align-items: center; gap: 7px; background: none; border: 1px solid rgba(255,255,255,.3); border-radius: 5px; color: #C2C5E0; padding: 4px 10px; font-size: 12.5px; white-space: nowrap; max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
+.top .roombtn:hover { color: #fff; background: rgba(255,255,255,.12); }
+.top .roombtn.on { color: #fff; border-color: rgba(255,255,255,.55); }
+.top .roombtn + .opts { margin-left: 0; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; border: 1px solid rgba(255,255,255,.7); vertical-align: middle; }
+.dot.online { background: #90CA42; } .dot.connecting { background: #E0A800; } .dot.offline { background: #A9ADD0; } .dot.closed { background: #FF8A80; }
+#side-room { border-bottom: 1px solid rgba(255,255,255,.18); padding-bottom: 10px; }
+#side-room .acts { margin-top: 8px; }
+.room-line { margin: 0 16px 4px; font-size: 12.5px; color: #C2C5E0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.room-line b { color: #fff; overflow-wrap: anywhere; }
+.room-note { margin: 2px 16px 6px; font-size: 12px; color: #FFD3CE; overflow-wrap: anywhere; }
+.room-note.calm { color: #C2C5E0; }
+.people { margin: 2px 16px 6px; display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 12px; color: #E6E7F5; }
+.people span { display: inline-flex; align-items: center; gap: 4px; }
+.ds .pick .dot { margin-left: 5px; }
+.ds small.bad { color: #FFB4AB; }
+.side label.chk { display: flex; gap: 6px; align-items: center; font-size: 12.5px; color: #E6E7F5; }
+.side .room-out { color: #fff; }
+.bar .title.shared::before { content: "● "; color: var(--ok); }
+
 /* dialogs */
 dialog { border: 1px solid var(--border); border-radius: 10px; padding: 0; background: var(--bg); color: var(--text); width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 48px); box-shadow: 0 18px 60px rgba(0,0,0,.35); }
 dialog::backdrop { background: rgba(20, 19, 43, .55); }
@@ -143,7 +164,7 @@ dialog .body.one { display: block; }
 dialog .f { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--muted); }
 dialog .f.full { grid-column: 1 / -1; }
 dialog .f b { color: var(--text); font-weight: 600; }
-dialog input, dialog textarea { padding: 6px 8px; border: 1px solid var(--border); border-radius: 5px; background: var(--bg); color: var(--text); width: 100%; }
+dialog input, dialog textarea, dialog select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 5px; background: var(--bg); color: var(--text); width: 100%; }
 dialog textarea { font: 12.5px/1.45 var(--mono); min-height: 3.4em; resize: vertical; }
 dialog pre { font: 12px/1.5 var(--mono); background: var(--bg-alt); padding: 10px; border-radius: 6px; overflow: auto; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 #card-dlg { width: min(1140px, calc(100vw - 32px)); }
@@ -287,6 +308,7 @@ table.report td:nth-child(3) { min-width: 250px; }
 .pill { flex: none; padding: 1px 8px; border-radius: 999px; font-weight: 600; background: var(--tint); }
 .status.ok .pill { background: var(--ok-bg); color: var(--ok); }
 .status.err .pill { background: var(--err-bg); color: var(--err); }
+.status.warn .pill { background: var(--err-bg); color: var(--err); }
 .status .txt { overflow-wrap: anywhere; color: var(--muted); max-height: 5.8em; overflow: auto; font-family: var(--mono); font-size: 12px; }
 .status.err .txt { color: var(--err); }
 [hidden] { display: none !important; }
@@ -344,10 +366,13 @@ a.iri:hover { text-decoration: underline; }
       <button id="mode-query" type="button">Query KG</button>
       <button id="mode-guide" type="button">Guide</button>
     </nav>
+    <button class="roombtn" id="room-btn" type="button" title="Write data, shapes and queries together with the class">Class room</button>
     <label class="opts" title="Show the tools beginners rarely need: other graphs, downloads, the dataset card, CSV and links"><input type="checkbox" id="all-opts"> All options</label>
   </header>
 
   <aside class="pane side" aria-label="Datasets and examples" hidden>
+
+    <div id="side-room" hidden></div>
 
     <div id="side-create" hidden>
       <h2 class="adv">Your graph</h2>
@@ -433,7 +458,7 @@ a.iri:hover { text-decoration: underline; }
   <section class="pane home" id="home" aria-label="Welcome">
     <div class="home-in">
       <h1>Knowledge Graphs playground</h1>
-      <p class="lead">Write RDF, check it with SHACL and ask it questions with SPARQL. Everything runs in this page; nothing is sent to a server.</p>
+      <p class="lead">Write RDF, check it with SHACL and ask it questions with SPARQL. Everything runs in this page; nothing is sent to a server unless you join a class room.</p>
       <p>The four hands-on of the course run here. Their steps are on the slides and in the <a href="#tab=guide" data-go="guide">Guide</a>.</p>
       <div class="modes">
         <article>
@@ -558,6 +583,21 @@ a.iri:hover { text-decoration: underline; }
   <li>A table wider than its pane has a scrollbar above and below it.</li>
 </ul>
 
+<h2>Class room</h2>
+<p>In a class room, everyone writes in the same data, shapes and queries, and sees the others type. The teacher gives a room name, or a link that holds it.</p>
+<ol>
+  <li>Press <b>Class room</b> in the top bar, type the room name and your name, and press <b>Join</b>.</li>
+  <li>In Create KG, Validate KG and Query KG, the sidebar lists the shared sections of that tab. Click one to edit it with the others, or press <b>+ New section</b>.</li>
+  <li><b>My text</b> takes you back to your own text, which stays in this browser.</li>
+</ol>
+<ul>
+  <li>Each data section is read on its own. The <b>class graph</b> joins the sections that are valid; a section with a mistake is marked with its line and left out until it is fixed.</li>
+  <li>To check the class graph, pick <b>Class graph</b> in Validate KG. <b>Validate with all shared shapes</b> uses every shapes section, one at a time, and names the section behind each result.</li>
+  <li>The starters, the course queries and the broken files always go to your own text, never into a shared section.</li>
+  <li>Undo (Ctrl+Z) takes back your own typing, not the others'.</li>
+  <li>The room server keeps a room in memory until nobody has used it for a day. If the server restarts, the pages still open send their copy back. Download the sections at the end with the buttons under the list.</li>
+</ul>
+
 <div class="adv">
 <h2>Links that open a query</h2>
 <p>Worksheets and slides can link straight into this page. The query is loaded, not run: the reader presses <b>Run</b>. The part after <code>#</code> takes:</p>
@@ -567,6 +607,8 @@ a.iri:hover { text-decoration: underline; }
   <tr><td><code>url</code></td><td>a <code>.rete</code> file to open and query instead of the built-in graph</td></tr>
   <tr><td><code>view</code></td><td><code>table</code> (default), <code>cards</code> or <code>map</code></td></tr>
   <tr><td><code>tab</code></td><td><code>welcome</code>, <code>create</code>, <code>validate</code>, <code>query</code> or <code>guide</code>; a link with <code>q</code> or <code>url</code> opens Query KG</td></tr>
+  <tr><td><code>room</code></td><td>a class room to join: the page asks for your name first</td></tr>
+  <tr><td><code>server</code></td><td>the room server (<code>wss://…</code>), when it is not the one built into the page</td></tr>
 </table>
 <pre><code>index.html#view=cards&amp;q=SELECT%20%3Fs%20WHERE%20%7B%20%3Fs%20a%20%3Chttps%3A%2F%2Fschema.org%2FRecipe%3E%20%7D</code></pre>
 
@@ -576,7 +618,7 @@ a.iri:hover { text-decoration: underline; }
 node src/rete/check-lab.mjs   # drive the page in a browser                  (or: just check-rete)</code></pre>
 <ul>
   <li><code>build-rete.sh</code> concatenates the ontology, the SKOS value lists and the instance data from <code>src/data/</code> and runs <code>rete build</code>. It uses the rete command-line tool at the version pinned in the script and downloads the release binary, checked against its SHA-256 sum, when that version is not installed.</li>
-  <li><code>build-lab.mjs</code> inlines the engine (<code>rete-graph</code> from npm, same version), the <code>.rete</code> file, the course queries, the course shapes, the broken files in <code>src/hands-on/h2-validate/buggy/</code>, the starters and prompts of the hands-on and a world outline into the template <code>src/rete/lab.html</code> and writes <code>docs/index.html</code>, this page.</li>
+  <li><code>build-lab.mjs</code> inlines the engine (<code>rete-graph</code> from npm, same version), the class room client (<code>src/room/client/</code>, bundled with esbuild), the <code>.rete</code> file, the course queries, the course shapes, the broken files in <code>src/hands-on/h2-validate/buggy/</code>, the starters and prompts of the hands-on and a world outline into the template <code>src/rete/lab.html</code> and writes <code>docs/index.html</code>, this page.</li>
   <li>The file format is not stable before rete 1.0: the command-line tool and the engine in the page must be the same version. Rebuild after changing the data, the queries or either version.</li>
 </ul>
 </div>
@@ -586,7 +628,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   This page, its build and check scripts and the map query <code>q20</code> were written with an AI coding assistant:
   <b>Claude Fable 5.2</b> (<code>claude-fable-5-2</code>, Anthropic) running in Claude Code, directed by a course maintainer.
   The hands-on section of this guide, the Hands-on 1 and 2 starters and the saving of the Create KG text were added later with
-  <b>Claude Opus 5.5</b> (<code>claude-opus-5-5</code>, Anthropic), also in Claude Code.
+  <b>Claude Opus 5.5</b> (<code>claude-opus-5-5</code>, Anthropic), also in Claude Code. So were the class room and its room server.
 </p>
 <ul>
   <li><b>Strategy.</b> Two sub-agents worked in parallel before any code was written: one read the rete repository (file format, command-line tool, JavaScript API, hosting rules), the other mapped this repository (site, hands-on files, tests, build). The main agent then wrote the code and the text from their reports.</li>
@@ -597,7 +639,8 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
 
 <footer>
   Part of the <a href="https://github.com/sdsc-ordes/rdf-training">knowledge graphs course</a> · engine <a href="https://github.com/caviri/rete">rete</a> ·
-  world outline from <a href="https://github.com/topojson/world-atlas">world-atlas</a> (Natural Earth, public domain)
+  world outline from <a href="https://github.com/topojson/world-atlas">world-atlas</a> (Natural Earth, public domain) ·
+  class room on <a href="https://github.com/yjs/yjs">Yjs</a>, y-websocket, y-protocols and lib0 (MIT, Kevin Jahns)
 </footer>
     </div>
   </section>
@@ -711,8 +754,35 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   </form>
 </dialog>
 
+<dialog id="room-dlg" aria-labelledby="room-h">
+  <form method="dialog" novalidate>
+    <header><h2 id="room-h">Class room</h2><p>Write data, shapes and queries together. Everyone in the room sees a shared section change as it is typed. What you write in a shared section is sent to the room server, which keeps it in memory until nobody has used the room for a day.</p></header>
+    <div class="body">
+      <label class="f"><b>Room</b><input id="room-name" maxlength="48" autocomplete="off" spellcheck="false" placeholder="kg-1208-x7f2"></label>
+      <label class="f"><b>Your name</b><input id="room-me" maxlength="40" autocomplete="nickname" spellcheck="false"></label>
+      <label class="f full" id="room-server-f"><b>Room server</b><input id="room-server" spellcheck="false" autocomplete="off" placeholder="wss://…"></label>
+      <p class="hint f full">Your teacher gives the room name. To start a room of your own, <a href="#" id="room-make">make a new name</a> and share it.</p>
+    </div>
+    <div class="err" id="room-err" role="alert"></div>
+    <footer><button class="btn left" id="room-leave" type="button" hidden>Leave the room</button><button class="btn" value="cancel">Cancel</button><button class="btn primary" id="room-join" type="button">Join</button></footer>
+  </form>
+</dialog>
+
+<dialog id="room-new-dlg" aria-labelledby="room-new-h">
+  <form method="dialog" novalidate>
+    <header><h2 id="room-new-h">New shared section</h2><p>Everyone in the room can see and edit it.</p></header>
+    <div class="body">
+      <label class="f"><b>Name</b><input id="room-new-name" maxlength="40"></label>
+      <label class="f"><b>Start with</b><select id="room-new-start"></select></label>
+    </div>
+    <div class="err" id="room-new-err" role="alert"></div>
+    <footer><button class="btn" value="cancel">Cancel</button><button class="btn primary" id="room-new-ok" type="button">Create</button></footer>
+  </form>
+</dialog>
+
 <script type="application/json" id="lab-data">__LAB_DATA__</script>
 <script>__RETE_ENGINE__</script>
+<script>__ROOM_CLIENT__</script>
 <script>
 (() => {
   "use strict";
@@ -733,6 +803,10 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   const fmtSize = (n) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(0)} KB` : `${(n / 1048576).toFixed(1)} MB`);
 
   const state = { card: {}, userExamples: [], views: { create: "graph", validate: "table", query: "table" }, report: null, bug: null, stale: { query: false, validate: false }, pointAtShapes: false, pos: new Map(), mode: "home", datasets: [], active: null, result: null, own: null, example: null, scratch: null };
+  // Class room: `api` is the joined room (null when not in one); `bound` the shared section each editor shows
+  // (null: the person's own text); `priv` that own text, kept while a shared section is shown.
+  const classRoom = { api: null, server: "", bound: { d: null, s: null, q: null }, priv: { d: "", s: "", q: "" }, cache: new Map(), classNo: 0, statuses: new Map(), shapeStatuses: new Map(), shapesAll: false, withRecipes: false, baseNq: null, ready: false };
+  const inRoom = () => Boolean(classRoom.api);
   const shown = () => (state.mode === "create" ? state.own : state.mode === "validate" ? state.report : state.result); // what the results pane displays
   let seq = 0;
 
@@ -925,14 +999,14 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
       el("li", { class: ds.id === state.active ? "on" : "" },
         el("button", { class: "pick", title: ds.url || ds.origin, "aria-pressed": String(ds.id === state.active), onclick: () => { state.active = ds.id; renderDatasets(); if (!(state.mode in MODES)) setMode("query"); outdated("query"); syncHash(); } },
           el("b", {}, ds.name), el("small", {}, `${fmtInt(ds.quads)} ${ds.quads === 1 ? "triple" : "triples"} · ${fmtSize(ds.bytes.length)} · ${ds.origin}`)),
-        ds.id === "builtin" ? el("span") : el("button", { class: "icon adv", title: "Remove from memory", "aria-label": `Remove ${ds.name}`, onclick: () => removeDataset(ds.id) }, "✕"),
+        ds.id === "builtin" || ds.id === "class" ? el("span") : el("button", { class: "icon adv", title: "Remove from memory", "aria-label": `Remove ${ds.name}`, onclick: () => removeDataset(ds.id) }, "✕"),
         el("div", { class: "dl adv" }, "⬇", [["rete", ".rete"], ["ttl", "Turtle"], ["jsonld", "JSON-LD"]].map(([as, label]) =>
           el("button", { "data-as": as, title: `Download ${ds.name} as ${label}`, onclick: () => download(ds, as) }, label)),
           curated(ds) ? el("button", { "data-as": "card", title: `Show the dataset card of ${ds.name}`, onclick: () => showCard(ds) }, "card") : null))));
     renderExamples();
     onLabel();
     const combine = $("combine"), keep = combine.value;
-    combine.replaceChildren(el("option", { value: "" }, "nothing"), ...state.datasets.filter((d) => d.id !== "scratch").map((d) => el("option", { value: d.id }, d.name)));
+    combine.replaceChildren(el("option", { value: "" }, "nothing"), ...state.datasets.filter((d) => d.id !== "scratch" && !(d.id === "class" && classRoom.bound.d)).map((d) => el("option", { value: d.id }, d.name)));
     combine.value = [...combine.options].some((o) => o.value === keep) ? keep : "";
     const target = $("v-target"), was = target.value;
     target.replaceChildren(...state.datasets.map((d) => el("option", { value: d.id }, d.name)));
@@ -1143,7 +1217,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   // Return the graph built, or nothing when the text is empty, not valid or already replaced by a newer edit.
   async function buildData() {
     const text = $("d").value, mine = ++buildNo;
-    try { localStorage.setItem(DATA_KEY, text); } catch { /* storage blocked or full: the editor still works */ }
+    if (!classRoom.bound.d) try { localStorage.setItem(DATA_KEY, text); } catch { /* storage blocked or full: the editor still works */ }
     if (!text.trim()) {
       setStatus("d-status", "", "empty", "Write Turtle or JSON-LD: it is parsed as you type.");
       if (state.scratch) removeDataset("scratch");
@@ -1162,7 +1236,8 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
       const card = cardJson(); // with a card, the engine's card-writing build is used
       const bytes = card ? rete.wasm.build_with_card(src, srcFmt, card) : base ? await rete.build(src, srcFmt) : plain;
       if (mine !== buildNo) return; // a newer edit is already being built
-      const ds = await addDataset(`${state.card.title || "My graph"}${base ? ` + ${base.name}` : ""}`, "built here", bytes, { id: "scratch" });
+      const shared = boundSection("d");
+      const ds = await addDataset(`${shared ? `Section ${shared.name}` : state.card.title || "My graph"}${base ? ` + ${base.name}` : ""}`, "built here", bytes, { id: "scratch" });
       state.scratch = ds;
       const px = fmt === "ttl" ? Object.fromEntries([...text.matchAll(/^\s*@?prefix\s+([\w-]*):\s*<([^>]*)>/gim)].map((m) => [m[1], m[2]])) : {};
       state.own = { kind: "select", vars: triples.vars, px, rows: triples.rows.map((r) => Object.fromEntries(triples.vars.map((v) => [v, parseTerm(r[v])]))) };
@@ -1191,9 +1266,9 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   }
   const validationTarget = () => state.datasets.find((d) => d.id === $("v-target").value) || active();
   function validate() {
-    const ds = validationTarget(), text = $("s").value;
+    const ds = validationTarget(), text = $("s").value, all = inRoom() && classRoom.shapesAll;
     if (!ds) { setStatus("s-status", "", "no graph", "Add or create a graph first."); return; }
-    if (!text.trim()) {
+    if (!all && !text.trim()) {
       state.report = null;
       setStatus("s-status", "", "empty", "Write SHACL shapes in Turtle, then press Validate.");
       if (state.mode === "validate") { renderResult(); onLabel(); }
@@ -1201,17 +1276,20 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     }
     const t0 = performance.now();
     try {
-      const raw = ds.graph.shacl(text), ms = performance.now() - t0;
-      const vars = ["severity", "focus", "message", "path", "value", "shape", "constraint"];
+      const raw = all ? labRoom.validateEach(ds.graph, shapeSections()) : ds.graph.shacl(text), ms = performance.now() - t0;
+      const vars = [...(all ? ["section"] : []), "severity", "focus", "message", "path", "value", "shape", "constraint"];
       const rows = raw.results.map((r) => ({
+        section: all ? { kind: "literal", value: r.sections.join(", "), lang: null, datatype: null } : null,
         severity: reportTerm(r.resultSeverity), focus: reportTerm(r.focusNode), path: reportTerm(r.resultPath), value: reportTerm(r.valueNode),
         message: r.resultMessage && r.resultMessage.length ? { kind: "literal", value: [].concat(r.resultMessage)[0], lang: null, datatype: null } : null,
         shape: reportTerm(r.sourceShape), constraint: reportTerm(r.sourceConstraintComponent),
       }));
       state.report = { kind: "report", conforms: raw.conforms, target: ds.name, raw, vars, rows, px: { sh: SH } };
       const nodes = new Set(raw.results.map((r) => r.focusNode)).size, time = `${ms < 10 ? ms.toFixed(1) : ms.toFixed(0)} ms`;
-      if (raw.conforms) setStatus("s-status", "ok", "✓ conforms", `${ds.name} · ${fmtInt(ds.quads)} triples checked · ${time}`);
-      else setStatus("s-status", "err", `✗ ${rows.length} ${rows.length === 1 ? "result" : "results"}`, `${ds.name} · ${nodes} ${nodes === 1 ? "node breaks" : "nodes break"} the shapes · ${time}`);
+      const from = all ? ` · ${shapesNote(raw.statuses)}` : "";
+      if (all) { classRoom.shapeStatuses = raw.statuses; renderRoom(); }
+      if (raw.conforms) setStatus("s-status", "ok", "✓ conforms", `${ds.name} · ${fmtInt(ds.quads)} triples checked${from} · ${time}`);
+      else setStatus("s-status", all ? "warn" : "err", `✗ ${rows.length} ${rows.length === 1 ? "result" : "results"}`, `${ds.name} · ${nodes} ${nodes === 1 ? "node breaks" : "nodes break"} the shapes${from} · ${time}`);
       state.stale.validate = false;
       if (state.mode === "validate") { renderResult(); onLabel(); dim(); }
     } catch (e) {
@@ -1722,6 +1800,272 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
       `${n} nodes · ${links.length} of ${r.rows.length} triples drawn${r.rows.length > GRAPH_MAX ? ` (the first ${GRAPH_MAX})` : ""} · blue: things · green: classes · boxes: literal values`));
   }
 
+  // ---- class room: sections shared with the class through the room server --
+  // In a room, each editor shows either the person's own text or one shared section, which everyone in the
+  // room can edit at the same time. Starters, course examples and files always go to the person's own text.
+  // Each data section is parsed on its own, so a typo in one section never breaks the class graph.
+  const ED_KIND = { d: "data", s: "shapes", q: "query" };
+  const KIND_ED = { data: "d", shapes: "s", query: "q" };
+  const NAME_KEY = "rete-lab-name";
+  const turtlePrefixes = () => Object.entries(PREFIXES).map(([p, ns]) => `@prefix ${p}: <${ns}> .`).join("\n");
+  // Run at once, then at most every `ms` while calls keep coming, and once more after the last call.
+  const throttle = (fn, ms) => {
+    let last = 0, timer = null;
+    return () => {
+      const wait = last + ms - Date.now();
+      if (wait <= 0) { last = Date.now(); fn(); }
+      else if (!timer) timer = setTimeout(() => { timer = null; last = Date.now(); fn(); }, wait);
+    };
+  };
+  // Edits by others arrive key by key: repaint a visible editor at most once per frame.
+  const frames = {};
+  function paintSoon(ed) {
+    if (frames[ed]) return;
+    frames[ed] = requestAnimationFrame(() => { frames[ed] = 0; if (!$(`${ed}-ed`).hidden) paint(ed); });
+  }
+  // A trailing debounce never fires while others keep typing; a throttle rebuilds every 400 ms.
+  const buildSoon = throttle(() => buildData(), 400);
+  // The text of editor `ed` changed without an input event: a section was shown or left, or someone else typed.
+  function changedHere(ed, byOthers) {
+    if (ed === "d") { if (byOthers) buildSoon(); else buildData(); }
+    else if (ed === "s") { marks.s = []; if (!byOthers || !state.stale.validate) outdated("validate"); }
+    else { if (!byOthers || !state.stale.query) outdated("query"); syncHash(); }
+    paintSoon(ed);
+  }
+  // Show shared section `id` in editor `ed`; the person's own text is kept aside until useLocal.
+  function bindEditor(ed, id) {
+    if (!inRoom() || !classRoom.api.get(id)) return;
+    const cur = classRoom.bound[ed];
+    if (cur && cur.id === id) return;
+    if (cur) cur.binding.destroy(); else classRoom.priv[ed] = $(ed).value;
+    classRoom.bound[ed] = { id, binding: classRoom.api.bind($(ed), id, { onRemote: () => changedHere(ed, true) }) };
+    $(ed).scrollTop = 0;
+    if (ed === "d") { $("fmt").value = "auto"; state.bug = null; renderBugs(); }
+    if (ed === "q") state.example = null;
+    changedHere(ed, false);
+    afterBinding();
+  }
+  // Show the person's own text again in editor `ed`.
+  function useLocal(ed) {
+    const cur = classRoom.bound[ed];
+    if (!cur) return;
+    cur.binding.destroy();
+    classRoom.bound[ed] = null;
+    $(ed).value = classRoom.priv[ed];
+    $(ed).scrollTop = 0;
+    classRoom.priv[ed] = "";
+    changedHere(ed, false);
+    afterBinding();
+  }
+  function afterBinding() { renderDatasets(); renderRoom(); edTitle(); tellFocus(); }
+  const boundSection = (ed) => (inRoom() && classRoom.bound[ed] ? classRoom.api.get(classRoom.bound[ed].id) : null);
+  function edTitle() {
+    if (!(state.mode in MODES)) return;
+    const x = boundSection(MODES[state.mode].ed);
+    $("ed-title").textContent = x ? `Shared · ${x.name}${x.trashed ? " (in the trash)" : ""}` : MODES[state.mode].title;
+    $("ed-title").classList.toggle("shared", Boolean(x));
+  }
+  // Tell the others which tab and section this person is in.
+  function tellFocus() {
+    if (!inRoom()) return;
+    const b = state.mode in MODES ? classRoom.bound[MODES[state.mode].ed] : null;
+    classRoom.api.setFocus({ mode: state.mode, section: b ? b.id : null });
+  }
+  const liveSections = (kind) => classRoom.api.list(kind).filter((x) => !x.trashed).map((x) => ({ id: x.id, name: x.name, text: x.text.toString() }));
+  const shapeSections = () => (inRoom() ? liveSections("shapes") : []);
+  const insertAtTop = (ed, text) => { const ta = $(ed); ta.setRangeText(text, 0, 0, "preserve"); ta.dispatchEvent(new Event("input")); };
+
+  // The class graph: every shared data section that parses, each with its own blank nodes, as dataset "class".
+  async function buildClass() {
+    if (!inRoom()) return;
+    const mine = ++classRoom.classNo, api = classRoom.api;
+    const { nq, statuses } = await labRoom.unionSections(liveSections("data"), rete, classRoom.cache);
+    if (mine !== classRoom.classNo || classRoom.api !== api) return;
+    classRoom.statuses = statuses;
+    const base = classRoom.withRecipes ? state.datasets.find((d) => d.id === "builtin") : null;
+    if (base && !classRoom.baseNq) classRoom.baseNq = await nquads(base.graph, "b");
+    const src = (base ? classRoom.baseNq : "") + nq;
+    if (!src.trim()) {
+      if (state.datasets.some((d) => d.id === "class")) removeDataset("class");
+    } else {
+      const bytes = await rete.build(src, "nq");
+      if (mine !== classRoom.classNo || classRoom.api !== api) return;
+      await addDataset(`Class graph${base ? ` + ${base.name}` : ""}`, `room ${api.room}`, bytes, { id: "class" });
+    }
+    if (state.active === "class") outdated("query");
+    if ($("v-target").value === "class") outdated("validate");
+    if ($("combine").value === "class") buildData();
+    renderRoom();
+  }
+  const buildClassSoon = throttle(() => buildClass(), 500);
+  function shapesNote(statuses) {
+    const list = liveSections("shapes"), broken = list.filter((x) => statuses.get(x.id) && !statuses.get(x.id).ok);
+    const used = list.length - broken.length;
+    return `${used} shared shapes ${used === 1 ? "section" : "sections"}${broken.length ? `; left out, not valid: ${broken.map((x) => `${x.name} (line ${statuses.get(x.id).line ?? "?"})`).join(", ")}` : ""}`;
+  }
+
+  // ---- class room: sidebar, dialogs, joining and leaving ------------------------
+  const STATE_TEXT = {
+    connecting: "Connecting. A room server that was asleep can take a minute to wake up.",
+    offline: "Offline. Your edits are kept here and sent when the connection is back.",
+  };
+  const renderRoomSoon = throttle(() => renderRoom(), 250);
+  function sectionMeta(kind, x) {
+    const st = kind === "data" ? classRoom.statuses.get(x.id) : kind === "shapes" ? classRoom.shapeStatuses.get(x.id) : null;
+    if (st && !st.ok) return [`✗ not valid${st.line ? `, line ${st.line}` : ""} · by ${x.author}`, true];
+    if (st && kind === "data") return [`${fmtInt(st.triples)} ${st.triples === 1 ? "triple" : "triples"} · by ${x.author}`, false];
+    return [`by ${x.author}`, false];
+  }
+  function renderRoomButton() {
+    const b = $("room-btn"), api = classRoom.api;
+    b.classList.toggle("on", Boolean(api));
+    if (!api) { b.replaceChildren("Class room"); b.title = "Write data, shapes and queries together with the class"; return; }
+    const n = api.people().length;
+    b.replaceChildren(el("i", { class: `dot ${api.status.state}` }), `${api.room} · ${n}`);
+    b.title = `Class room ${api.room}: ${api.status.state}, ${n} ${n === 1 ? "person" : "people"} online`;
+  }
+  function classGraphBlock() {
+    const ds = state.datasets.find((d) => d.id === "class"), list = liveSections("data");
+    const broken = list.filter((x) => classRoom.statuses.get(x.id) && !classRoom.statuses.get(x.id).ok).length;
+    return [
+      el("h2", {}, "Class graph"),
+      el("div", { class: "acts" },
+        el("small", { class: "wide" }, ds ? `${fmtInt(ds.quads)} triples from ${list.length - broken} ${list.length - broken === 1 ? "section" : "sections"}${broken ? `; ${broken} not valid, left out` : ""}` : "No triples yet."),
+        el("label", { class: "chk wide" }, el("input", { type: "checkbox", id: "room-recipes", checked: classRoom.withRecipes, onchange: (e) => { classRoom.withRecipes = e.target.checked; buildClass(); } }), `with ${LAB.kgName}`),
+        el("button", { class: "btn primary wide", id: "room-query", type: "button", disabled: !ds, onclick: () => { state.active = "class"; renderDatasets(); setMode("query"); outdated("query"); syncHash(); } }, "Query the class graph →")),
+    ];
+  }
+  function renderRoom() {
+    renderRoomButton();
+    const box = $("side-room"), api = classRoom.api;
+    box.hidden = !api || !(state.mode in MODES);
+    if (box.hidden) return;
+    const ed = MODES[state.mode].ed, kind = ED_KIND[ed], bound = classRoom.bound[ed], people = api.people(), st = api.status;
+    const dot = (p) => el("i", { class: "dot", style: `background:${p.colour}`, title: p.name });
+    const here = (id) => people.filter((p) => !p.me && p.focus && p.focus.section === id).map(dot);
+    const sections = api.list(kind), live = sections.filter((x) => !x.trashed), gone = sections.filter((x) => x.trashed);
+    const item = (x) => {
+      const [meta, bad] = sectionMeta(kind, x), on = Boolean(bound && bound.id === x.id);
+      return el("li", { class: on ? "on" : "", "data-section": x.id },
+        el("button", { class: "pick", title: `${x.name}, started by ${x.author}`, "aria-pressed": String(on), onclick: () => bindEditor(ed, x.id) },
+          el("b", {}, x.name, here(x.id)), el("small", { class: bad ? "bad" : "" }, meta)),
+        el("button", { class: "icon", type: "button", title: "Move to the trash; anyone in the room can restore it", "aria-label": `Move ${x.name} to the trash`, onclick: () => api.trash(x.id) }, "✕"));
+    };
+    box.replaceChildren(...[
+      el("h2", {}, "Class room"),
+      el("div", { class: "room-line" }, el("i", { class: `dot ${st.state}` }), el("b", {}, api.room), `· ${st.state}`),
+      st.state === "closed" ? el("div", { class: "room-note" }, st.detail) : STATE_TEXT[st.state] ? el("div", { class: "room-note calm" }, STATE_TEXT[st.state]) : null,
+      el("div", { class: "people", "aria-label": "Online in this room" }, people.map((p) => el("span", {}, dot(p), p.me ? `${p.name} (you)` : p.name))),
+      el("h2", {}, { data: "Shared data", shapes: "Shared shapes", query: "Shared queries" }[kind]),
+      el("ul", { class: "ds", id: "room-sections" },
+        el("li", { class: bound ? "" : "on" }, el("button", { class: "pick", "aria-pressed": String(!bound), onclick: () => useLocal(ed) },
+          el("b", {}, kind === "query" ? "My query" : "My text"), el("small", {}, "only in this browser"))),
+        live.map(item)),
+      el("div", { class: "acts" },
+        el("button", { class: "btn", id: "room-new", type: "button", disabled: !classRoom.ready, title: "Add a section everyone in the room can edit", onclick: () => newSection(kind) }, "+ New section"),
+        kind !== "query" && bound ? el("button", { class: "btn", type: "button", title: "Insert the course prefixes at the top", onclick: () => insertAtTop(ed, `${turtlePrefixes()}\n\n`) }, "+ prefixes") : null),
+      kind === "data" ? classGraphBlock() : null,
+      kind === "shapes" ? el("div", { class: "acts" }, el("select", { id: "room-shapes", "aria-label": "Shapes to validate with", onchange: (e) => { classRoom.shapesAll = e.target.value === "all"; outdated("validate"); } },
+        el("option", { value: "editor" }, "Validate with the shapes in the editor"), el("option", { value: "all" }, "Validate with all shared shapes"))) : null,
+      gone.length ? el("details", {}, el("summary", {}, `Trash (${gone.length})`), el("ul", { class: "ds" }, gone.map((x) => el("li", {},
+        el("button", { class: "pick", title: `Restore ${x.name}`, onclick: () => api.restore(x.id) }, el("b", {}, `↺ ${x.name}`), el("small", {}, `by ${x.author}`)))))) : null,
+      el("div", { class: "acts" }, el("small", { class: "wide" }, "Download every shared section"),
+        [["data", "ttl", "Data"], ["shapes", "ttl", "Shapes"], ["query", "rq", "Queries"]].map(([k, ext, label]) =>
+          el("button", { class: "btn", type: "button", title: `All shared ${k === "query" ? "queries" : k}, one section after the other`, onclick: () => save(`${api.room}-${k}`, ext, labRoom.joinSections(liveSections(k)), "text/plain") }, label))),
+    ].flat().filter((kid) => kid != null)); // replaceChildren, unlike el, would write null and arrays as text
+    if (kind === "shapes") $("room-shapes").value = classRoom.shapesAll ? "all" : "editor";
+  }
+
+  let newKind = "data";
+  const ownText = (ed) => (classRoom.bound[ed] ? classRoom.priv[ed] : $(ed).value);
+  function newSection(kind) {
+    newKind = kind;
+    const own = ownText(KIND_ED[kind]);
+    const options = kind === "query"
+      ? [["own", "my query"], ["prefixes", "the course prefixes"], ["empty", "nothing"]]
+      : [["prefixes", "the course prefixes"], ["own", kind === "data" ? "my data" : "my shapes"], ["empty", "nothing"]];
+    const usable = options.filter(([v]) => v !== "own" || own.trim());
+    $("room-new-start").replaceChildren(...usable.map(([v, label]) => el("option", { value: v }, label)));
+    $("room-new-name").value = kind === "query" ? queryTitle(own, "").replace(/^Example $/, "") || "Query" : classRoom.api.name;
+    $("room-new-h").textContent = { data: "New shared data", shapes: "New shared shapes", query: "New shared query" }[kind];
+    $("room-new-err").textContent = "";
+    $("room-new-dlg").showModal();
+    $("room-new-name").select();
+  }
+  $("room-new-ok").onclick = () => {
+    const kind = newKind, ed = KIND_ED[kind], name = $("room-new-name").value.trim(), start = $("room-new-start").value;
+    if (!name) { $("room-new-name").focus(); return; }
+    const text = start === "own" ? ownText(ed) : start === "prefixes" ? (kind === "query" ? `${prefixBlock}\n\n` : `${turtlePrefixes()}\n\n`) : "";
+    try {
+      const id = classRoom.api.create(kind, name, text);
+      $("room-new-dlg").close();
+      bindEditor(ed, id);
+    } catch (e) { $("room-new-err").textContent = shortError(e); }
+  };
+
+  function openRoomDialog(name, server) {
+    let me = "";
+    try { me = localStorage.getItem(NAME_KEY) || ""; } catch { /* storage blocked */ }
+    $("room-name").value = name || (inRoom() ? classRoom.api.room : "");
+    $("room-me").value = inRoom() ? classRoom.api.name : me;
+    $("room-server").value = server || classRoom.server || LAB.roomServer;
+    // with a server built in, its address is one of the options beginners rarely need
+    $("room-server-f").classList.toggle("adv", Boolean(LAB.roomServer) && $("room-server").value === LAB.roomServer);
+    $("room-leave").hidden = !inRoom();
+    $("room-err").textContent = "";
+    $("room-dlg").showModal();
+    ([$("room-name"), $("room-me"), $("room-server")].find((i) => !i.value) || $("room-join")).focus();
+  }
+  function joinRoomAs(name, me, server) {
+    const api = labRoom.joinRoom({ server, room: name, name: me });
+    Object.assign(classRoom, { api, server, ready: false, cache: new Map(), statuses: new Map(), shapeStatuses: new Map(), baseNq: null });
+    api.onStatus(() => renderRoom());
+    api.onPeople(renderRoomSoon);
+    api.onChange(({ ids }) => {
+      const kinds = new Set([...ids].map((id) => api.get(id)?.kind));
+      if (kinds.has("data")) buildClassSoon();
+      if (kinds.has("shapes") && classRoom.shapesAll && !state.stale.validate) outdated("validate");
+      renderRoomSoon();
+      edTitle();
+    });
+    api.synced.then(() => {
+      if (classRoom.api !== api) return;
+      classRoom.ready = true;
+      buildClass();
+      renderRoom();
+    }, () => { /* refused: the status says why */ });
+    renderRoom(); tellFocus(); syncHash();
+    if (!(state.mode in MODES)) setMode("create");
+  }
+  function leaveRoom() {
+    if (!inRoom()) return;
+    for (const ed of ["d", "s", "q"]) useLocal(ed);
+    classRoom.api.leave();
+    Object.assign(classRoom, { api: null, ready: false, shapesAll: false });
+    if (state.datasets.some((d) => d.id === "class")) removeDataset("class");
+    renderRoom(); renderDatasets(); syncHash();
+  }
+  $("room-btn").onclick = () => openRoomDialog();
+  $("room-make").onclick = (e) => { e.preventDefault(); $("room-name").value = labRoom.newRoomName(); };
+  $("room-join").onclick = () => {
+    const name = labRoom.roomName($("room-name").value), me = $("room-me").value.trim(), server = $("room-server").value.trim();
+    const err = !name ? "A room name has 3 to 48 letters, digits and dashes."
+      : !me ? "Give your name: the others see it next to your sections."
+      : !/^wss?:\/\/\S+$/.test(server) ? "The room server is an address that starts with wss:// (or ws:// on this computer)."
+      : "";
+    if (err) { $("room-err").textContent = err; return; }
+    try { localStorage.setItem(NAME_KEY, me); } catch { /* storage blocked: the name is asked again next time */ }
+    if (inRoom() && classRoom.api.room === name && classRoom.server === server && classRoom.api.name === me) { $("room-dlg").close(); return; }
+    leaveRoom();
+    try { joinRoomAs(name, me, server); } catch (e) { $("room-err").textContent = shortError(e); return; }
+    $("room-dlg").close();
+  };
+  $("room-leave").onclick = () => { leaveRoom(); $("room-dlg").close(); };
+  // Enter in a field joins, instead of closing the dialog
+  for (const id of ["room-dlg", "room-new-dlg"]) $(id).addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); $(id === "room-dlg" ? "room-join" : "room-new-ok").click(); }
+  });
+
   // ---- tabs, examples, link state -----------------------------------------
   // Welcome: what this is. Create KG: write Turtle or JSON-LD, see its triples. Query KG: write SPARQL, see the answer.
   const MODES = {
@@ -1750,14 +2094,15 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     dim();
     mineInfo();
     if (state.mode === "create") {
-      if (!$("d").value) $("d").value = LAB.starterTurtle;
+      if (!$("d").value && !classRoom.bound.d) $("d").value = LAB.starterTurtle;
       buildData();
-    } else if (state.mode === "validate" && !$("s").value) {
+    } else if (state.mode === "validate" && !$("s").value && !classRoom.bound.s) {
       $("s").value = LAB.shapes;
       outdated("validate");
     }
     onLabel();
     paint(MODES[state.mode].ed);
+    edTitle(); renderRoom(); tellFocus();
   }
   // Create KG previews the graph (drawing or triples), Validate KG lists the results of the report,
   // Query KG shows an answer (table, cards or map).
@@ -1775,6 +2120,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     renderResult();
   }
   function loadExample(ex) {
+    useLocal("q");
     state.example = ex.id;
     $("q").value = ex.query;
     for (const b of $("examples").querySelectorAll("button[data-id]")) b.classList.toggle("on", b.dataset.id === ex.id);
@@ -1787,6 +2133,8 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     const p = new URLSearchParams(), ds = active();
     if (ds && ds.url) p.set("url", ds.url);
     if (state.views.query !== "table") p.set("view", state.views.query);
+    if (inRoom()) p.set("room", classRoom.api.room);
+    if (inRoom() && classRoom.server !== LAB.roomServer) p.set("server", classRoom.server);
     p.set("q", $("q").value);
     return `${location.href.split("#")[0]}#${p}`;
   }
@@ -1860,7 +2208,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   $("s").addEventListener("input", () => { marks.s = []; });
   $("s").addEventListener("input", () => outdated("validate"));
   $("v-target").onchange = () => { renderBugs(); outdated("validate"); };
-  const loadShapes = (text) => { marks.s = []; $("s").value = text; $("s").scrollTop = 0; outdated("validate"); };
+  const loadShapes = (text) => { useLocal("s"); marks.s = []; $("s").value = text; $("s").scrollTop = 0; outdated("validate"); };
   const run = {
     query: () => { runQuery(); syncHash(); },
     validate: () => {
@@ -1888,9 +2236,10 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   $("views").onclick = (e) => { if (e.target.dataset.view) { setView(e.target.dataset.view); syncHash(); } };
   $("fmt").onchange = buildData;
   $("combine").onchange = buildData;
-  $("prefixes").onclick = () => { $("q").value = `${prefixBlock}\n\n${$("q").value}`; outdated("query"); syncHash(); };
+  $("prefixes").onclick = () => { const ta = $("q"); ta.setRangeText(`${prefixBlock}\n\n`, 0, 0, "preserve"); ta.dispatchEvent(new Event("input")); };
   // Replace the Create KG text. A broken file loaded before is no longer what the editor holds.
   function loadData(text, fmt = "auto") {
+    useLocal("d");
     $("d").value = text; $("fmt").value = fmt; $("d").scrollTop = 0;
     state.bug = null; renderBugs();
     return buildData();
@@ -1907,6 +2256,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   const STARTERS = [LAB.handsOn1, LAB.handsOn2, LAB.starterTurtle, LAB.starterJsonld, LAB.courseTurtle, ...LAB.buggy.map((bug) => bug.ttl)];
   function startFrom(text, { before, after, note = "The text in the editor is replaced." } = {}) {
     const go = async () => { before?.(); const ds = await loadData(text); after?.(ds); };
+    useLocal("d"); // the question is about the person's own text, which the new text replaces
     const cur = $("d").value;
     if (!cur.trim() || STARTERS.includes(cur)) go();
     else ask("Replace your text?", `${note} Graphs already in memory are kept.`, "Replace", go);
@@ -1919,6 +2269,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   $("d-course").onclick = () => startFrom(LAB.courseTurtle, { before: () => setView("classes") });
   $("d-open").onclick = () => $("file").click();
   $("d-new").onclick = () => {
+    useLocal("d");
     if (!$("d").value.trim() && !cardJson()) { loadData(""); return; }
     ask("Start a new graph?", "The text in the editor and the dataset card are cleared. Graphs already in memory are kept.", "New empty graph", () => { state.card = {}; loadData(""); });
   };
@@ -1994,6 +2345,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     const tab = { welcome: "home", create: "create", validate: "validate", query: "query", guide: "guide" }[p.get("tab")];
     if (p.has("q") || p.has("url")) setMode("query"); else if (tab) setMode(tab);
     if (p.get("url")) await openUrl(p.get("url"));
+    if (p.get("room")) openRoomDialog(p.get("room"), p.get("server"));
   })();
 })();
 </script>
