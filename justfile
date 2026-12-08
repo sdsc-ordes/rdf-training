@@ -103,7 +103,7 @@ room-login:
     uvx --from 'huggingface_hub>=1,<2' hf auth login
 
 # Log in first with `just room-login`. An upload restarts the Space and empties its rooms.
-# Upload _space/ to a Hugging Face Space, e.g. sdsc-ordes/rete-lab-room; never during a class.
+# Upload _space/ to a Hugging Face Space, e.g. <user>/rete-lab-room; never during a class.
 room-deploy space: room-space
     uvx --from 'huggingface_hub>=1,<2' hf upload {{space}} _space . --repo-type space --commit-message "Deploy the room server"
 

@@ -44,7 +44,7 @@ Nothing connects until someone joins: a link with `#room=<name>` opens the join 
 | `tools/images/room.Containerfile` | the Space's Dockerfile |
 
 The lab offers the room server named by `ROOM_SERVER` at build time; the Pages workflow takes it from the
-repository variable `ROOM_SERVER`, e.g. `wss://sdsc-ordes-rete-lab-room.hf.space`. Without it, the join
+repository variable `ROOM_SERVER`, e.g. `wss://<user>-rete-lab-room.hf.space`. Without it, the join
 dialog asks for the address. For a local run: `just room-serve`, then join with server `ws://localhost:7860`.
 
 Before a class: open the Space page to wake it, check `https://<space>.hf.space/health`, pick a room name

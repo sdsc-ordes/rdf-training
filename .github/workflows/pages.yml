@@ -39,7 +39,7 @@ jobs:
       # rebuild the lab from src/data first: `just build` copies docs/index.html into _site/lab/
       - run: just rete
         env:
-          # the room server the published lab offers, e.g. wss://sdsc-ordes-rete-lab-room.hf.space;
+          # the room server the published lab offers, e.g. wss://<user>-rete-lab-room.hf.space;
           # a repository variable, empty until the Space exists (the join dialog then asks for it)
           ROOM_SERVER: ${{ vars.ROOM_SERVER }}
       - run: just build

@@ -37,8 +37,10 @@ just room-setup                         # npm ci of this folder
 just test-js                            # tests, with the client's
 just room-serve                         # ws://localhost:7860
 just room-login                         # once: a Hugging Face token that may write to the Space
-just room-deploy sdsc-ordes/rete-lab-room   # stage _space/ and upload it
+just room-deploy <user>/rete-lab-room   # stage _space/ and upload it
 ```
 
-Docker Spaces need a paid Hugging Face plan (PRO, Team or Enterprise). A Space on free CPU sleeps after
-48 hours without visits: open its page before a class to wake it. Each upload restarts the Space.
+Docker Spaces need a paid Hugging Face plan (PRO, Team or Enterprise). Create the Space on the website first
+(SDK Docker, CPU basic, Public): an upload to a missing Space creates a Gradio Space, and browsers cannot send
+a token to a private one. A Space on free CPU sleeps after 48 hours without visits: open its page before a
+class to wake it. Each upload restarts the Space.
