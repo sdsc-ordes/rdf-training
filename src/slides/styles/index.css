@@ -62,6 +62,15 @@ html.dark .caveat { background: #3A1E1E; border-left-color: #E57373; }
 .uri-sets code { font-size: 0.68rem; }
 .uri-row { display: grid; grid-template-columns: 3fr 2fr; gap: 0.5rem; }
 
+/* One IRI split into its parts, each underlined and captioned; the green part says what kind of resource it is. */
+.iri-parts { display: flex; flex-direction: column; gap: 0.8rem; margin: 0.9rem 0 0.7rem; }
+.iri { display: flex; font-family: var(--sdsc-font-mono); font-size: 0.8rem; }
+.iri > span { display: flex; flex-direction: column; padding: 0.15rem 0.1rem 0; border-top: 3px solid var(--sdsc-primary); color: var(--sdsc-content-heading); }
+.iri > span + span { margin-left: 0.15rem; }
+.iri small { margin-top: 0.15rem; font-family: var(--sdsc-font-body); font-size: 0.66rem; color: var(--sdsc-text-grey); }
+.iri .iri-base { border-top-color: var(--sdsc-border); color: var(--sdsc-text-grey); }
+.iri .iri-kind { border-top-color: var(--sdsc-accent-green); font-weight: 600; }
+
 /* One worked example on an exercise slide: a sentence and a small triple on one line. */
 .mini-example { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.6rem; font-size: 0.85rem; }
 .mini-example .spo { margin: 0; font-size: 0.7rem; }

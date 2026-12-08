@@ -2,34 +2,37 @@
 minutes: 2
 ---
 
-# IRI patterns
+# The IRIs in this course
 
-Every IRI in this course starts with `https://sdsc-ordes.github.io/rdf-training/`
+<div class="iri-parts">
+  <div class="iri">
+    <span class="iri-base">https://sdsc-ordes.github.io/rdf-training/<small>a domain we control</small></span>
+    <span class="iri-kind">id/<small>data</small></span>
+    <span>food/<small>kind of thing</small></span>
+    <span>fuji-apple<small>its name</small></span>
+  </div>
+  <div class="iri">
+    <span class="iri-base">https://sdsc-ordes.github.io/rdf-training/<small>the same domain</small></span>
+    <span class="iri-kind">vocab/<small>vocabulary</small></span>
+    <span>recipes<small>which vocabulary</small></span>
+    <span>#Food<small>the term</small></span>
+  </div>
+</div>
 
-<table class="compact">
-  <thead><tr><th>Resource</th><th>Pattern</th><th>Example</th></tr></thead>
-  <tbody>
-    <tr><td>Thing: a food, recipe or person</td><td><code>/id/{type}/{name}</code></td><td><code>…/id/food/fuji-apple</code></td></tr>
-    <tr><td>Term: a class or property</td><td><code>/vocab/{vocabulary}#{term}</code></td><td><code>…/vocab/recipes#Food</code></td></tr>
-    <tr><td>Document about a thing</td><td><code>/doc/{name}</code></td><td><code>example.com/doc/alice</code> describes <code>example.com/id/alice</code></td></tr>
-  </tbody>
-</table>
-
-- A person and the web page about them are two resources with two IRIs. The server answers a request for `/id/alice` with HTTP 303 and the address of `/doc/alice`
-- Hash IRIs (`#Food`) suit a small vocabulary whose terms change together: one request for `…/vocab/recipes` returns every term. Slash IRIs (`/fuji-apple`) suit large or growing sets of things
-- Version, status, author and file extensions (`.ttl`, `.php`) stay out of the IRI. The version goes into the data: `owl:versionInfo "0.2"`
+- `id/` is for data: every food, recipe and person gets its own IRI, and the list grows with each new recipe
+- `vocab/` is for classes and properties. The vocabulary is small and changes as a whole, so its terms share one document and differ only after the `#`
+- No version number in an IRI. If version 2 moved `rec:Food` to `…/vocab/v2/recipes#Food`, data written for version 1 would no longer match it. The version is a statement in the data: `owl:versionInfo "0.2"`
 
 <p class="fine">Sources: W3C Cool URIs 2008 · Berners-Lee 1998</p>
 
 <!--
-food: and rec: abbreviate the /id/food/ and /vocab/recipes# namespaces (Turtle, next slide).
-Thing vs document: Cool URIs for the Semantic Web, sections 3 and 4.2. /id/alice is Alice the person, /doc/alice a document about her.
-A 303 "See Other" tells the client that the IRI names something that is not itself a web page.
-GitHub Pages, which hosts this course, cannot send a 303, so the course IRIs do not resolve; a redirect service such as w3id.org can.
-Hash vs slash: Cool URIs section 4.4, "Hash URIs should be preferred for rather small and stable sets of resources that evolve together",
-with RDF Schema vocabularies and OWL ontologies as the ideal case. Large data sets use slash IRIs, and a SPARQL endpoint alongside.
-Versions: the ontology IRI …/vocab/recipes stays the same from release to release, and owl:versionInfo says which release it is.
-OWL 2 also has owl:versionIRI to name one release of the ontology document; terms such as rec:Food keep their IRIs.
-Berners-Lee (1998) also lists subject among the things to leave out. /id/food/ puts a type into the IRI: keep such segments broad, or use opaque IDs such as wd:Q29.
+Why split data and vocabulary: they differ in size, owner and pace of change. You can also tell from an IRI whether it names a thing or a term.
+Cool URIs for the Semantic Web, section 4.4: hash IRIs "should be preferred for rather small and stable sets of resources that evolve together",
+with RDF Schema vocabularies and OWL ontologies as the ideal case. Large data sets use slash IRIs: each thing has its own address.
+A client looking up rec:Food drops #Food and fetches …/vocab/recipes, which returns the whole vocabulary in one request.
+Versions: same IRI = same thing (previous slide), so a new IRI per release breaks every link to the old one. OWL 2 also has owl:versionIRI to name one release; the terms keep their IRIs.
+Berners-Lee (1998) also leaves out author, status (draft, final), file extensions and software (cgi, .php). A creation date is fine, because it never changes: rdf: is …/1999/02/22-rdf-syntax-ns#.
+Cool URIs also separates a thing from the web page about it: /id/alice is the person, /doc/alice a page about her, and the server answers the first with a 303 redirect to the second.
+GitHub Pages cannot send a 303, so the course IRIs do not resolve; a redirect service such as w3id.org can.
 The principles in one list: "Choosing IRIs" in module 3.
 -->
