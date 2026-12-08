@@ -361,3 +361,22 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 .slidev-layout table.checks td.no { color: var(--rule-no); }
 .slidev-layout table.checks th:not(:first-child) { text-align: center; }
 .slidev-layout table.checks small { display: block; font-size: 0.62rem; font-weight: 400; color: var(--sdsc-text-grey); }
+/* Graph RAG overview: small chip diagrams. */
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin-top: 0.4rem; }
+.chips span { padding: 0.15rem 0.5rem; border: 1px solid var(--sdsc-primary); border-radius: 0.3rem; background: var(--sdsc-light-blue-bg); font-size: 0.78rem; }
+.chips i { font-style: normal; color: var(--sdsc-text-grey); }
+.chips span.hl { background: var(--sdsc-primary); color: var(--sdsc-text-on-dark); }
+.chips span.ok, .chips span.no { position: relative; padding-left: 1.3rem; background: none; }
+.chips span.ok { border-color: var(--rule-ok); }
+.chips span.no { border-color: var(--rule-no); }
+.chips span.ok::before, .chips span.no::before { position: absolute; left: 0.4rem; font-weight: 700; }
+.chips span.ok::before { content: "\2713"; color: var(--rule-ok); }
+.chips span.no::before { content: "\2717"; color: var(--rule-no); }
+.slidev-layout .breaks p.q { margin: 0.2rem 0 0.5rem; font-style: italic; }
+.squares { display: grid; grid-template-columns: repeat(8, 0.8rem); gap: 0.25rem; margin-top: 0.4rem; }
+.squares i { width: 0.8rem; height: 0.8rem; border: 1px solid var(--sdsc-primary); border-radius: 0.15rem; }
+.squares i.on { background: var(--sdsc-primary); }
+.squares.all i { background: var(--sdsc-light-blue-bg); }
+.slidev-layout .breaks p.cap { margin-top: 0.3rem; font-size: 0.72rem; color: var(--sdsc-text-grey); }
+.slidev-layout .ways p.lbl { margin-top: 0.6rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sdsc-text-grey); }
+.ways-end { justify-content: center; margin-top: 0.9rem; }
