@@ -85,10 +85,6 @@ url = "https://doi.org/10.1007/978-3-319-68204-4_9"
 text = "Genomics England. Exomiser. Research Environment documentation, 2024."
 url = "https://re-docs.genomicsengland.co.uk/exomiser/"
 
-["Google KG Search API"]
-text = "Google. Knowledge Graph Search API. Google for Developers."
-url = "https://developers.google.com/knowledge-graph"
-
 ["Google Search Central"]
 text = "Google. Introduction to structured data markup in Google Search. Google Search Central."
 url = "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
@@ -196,10 +192,6 @@ url = "https://arxiv.org/abs/2503.05388"
 ["Lohmann et al. 2016"]
 text = "S. Lohmann et al. Visualizing ontologies with VOWL. Semantic Web 7(4), 2016."
 url = "https://doi.org/10.3233/SW-150200"
-
-["Maignan 2025"]
-text = "C. Maignan. Bridging physical and digital: the IKEA knowledge graph. Semantic Data Europe, June 2025."
-url = "https://backend.henrystewartconferences.com/session/events-semantic-data-europe-2025-bridging-physical-and-digital-ikea-knowledge-graph"
 
 ["metaphactory"]
 text = "metaphacts. metaphactory: visual modelling that produces OWL and SHACL."
@@ -340,10 +332,6 @@ url = "https://shacl-play.sparna.fr/play/"
 text = "ULB Darmstadt. shacl-form: HTML input forms generated from SHACL shapes."
 url = "https://github.com/ULB-Darmstadt/shacl-form"
 
-["Singhal 2012"]
-text = "A. Singhal. Introducing the Knowledge Graph: things, not strings. Google blog, 16 May 2012."
-url = "https://blog.google/products/search/introducing-knowledge-graph-things-not/"
-
 ["Smedley et al. 2021"]
 text = "100,000 Genomes Project Pilot Investigators (D. Smedley et al.). 100,000 Genomes pilot on rare-disease diagnosis in health care: preliminary report. NEJM 385, 2021."
 url = "https://doi.org/10.1056/NEJMoa2035790"
@@ -351,10 +339,6 @@ url = "https://doi.org/10.1056/NEJMoa2035790"
 ["Smith et al. 2021"]
 text = "D. P. Smith et al. Expert-augmented computational drug repurposing identified baricitinib as a treatment for COVID-19. Frontiers in Pharmacology 12, 2021."
 url = "https://doi.org/10.3389/fphar.2021.709856"
-
-["Stein 2025"]
-text = "R. Stein. Expanding AI Overviews and introducing AI Mode. Google blog, 5 March 2025."
-url = "https://blog.google/products/search/ai-mode-search/"
 
 ["Stellato et al. 2020"]
 text = "A. Stellato et al. VocBench 3: a collaborative Semantic Web editor for ontologies, thesauri and lexicons. Semantic Web 11(5), 2020."

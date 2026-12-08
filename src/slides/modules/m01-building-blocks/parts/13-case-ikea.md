@@ -35,5 +35,6 @@ Stack: Turtle files in Git, SHACL checks, a triplestore, and a property graph fo
 Kari: once the reason is captured, it can be reused elsewhere, for example in image recognition.
 She ended with two open questions: how to make rule writing usable for non-technical experts, and whether LLMs could suggest connections for experts to validate.
 She gives no results or metrics.
-The use-case module has a second IKEA slide.
+The graph belongs to Inter IKEA Systems (the franchisor). Kari built it as lead ontologist from 2021, after Zalando. Next target: EU Digital Product Passports.
+C. Maignan's talk at Semantic Data Europe 2025, "Bridging physical and digital: the IKEA knowledge graph", covers the same graph.
 -->

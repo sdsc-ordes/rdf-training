@@ -299,3 +299,21 @@ html.dark .fn.bb { outline-color: #E57373; }
 .nerd-legend { margin-top: 1.6rem; font-size: 0.85rem; color: var(--sdsc-text-grey); }
 /* SKOS slide: a short listing next to the concept diagram. */
 .skos-top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.2rem; align-items: center; }
+/* Use-case slides: a diagram, a row of steps or a bar chart in place of the picture. */
+.case-diagram { display: flex; justify-content: center; }
+.steps { display: flex; align-items: center; gap: 0.6rem; }
+.step { flex: 1; padding: 0.8rem 0.7rem; border: 1px solid var(--sdsc-primary); border-radius: 0.4rem; background: var(--sdsc-light-blue-bg); text-align: center; }
+.step b { display: block; font-family: var(--sdsc-font-heading); font-size: 2rem; line-height: 1.1; color: var(--sdsc-primary); }
+.step span { display: block; margin-top: 0.3rem; font-size: 0.78rem; line-height: 1.3; }
+.step-arrow { font-size: 1.4rem; color: var(--sdsc-text-grey); }
+/* Bar chart: one accent series against grey baselines (validated pair), every bar named and labelled. */
+.bars { --bar-base: #B5B5B5; }
+html.dark .bars { --bar-base: #5E5E5E; }
+.slidev-layout .bars p.bars-head { margin: 0.9rem 0 0.3rem; font-size: 0.8rem; color: var(--sdsc-text-grey); }
+.slidev-layout .bars p.bars-head:first-child { margin-top: 0; }
+.bar { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 0.6rem; margin: 0.25rem 0; font-size: 0.85rem; }
+.bar .track { display: flex; align-items: center; gap: 0.4rem; }
+.bar .track i { display: block; height: 0.9rem; border-radius: 0 4px 4px 0; background: var(--bar-base); }
+.bar.hl .track i { background: var(--sdsc-primary); }
+.bar .track b { font-weight: 600; }
+.slidev-layout p.case-note { margin-top: 0.8rem; font-size: 0.8rem; color: var(--sdsc-text-grey); }

@@ -27,4 +27,8 @@ The 45 million domains carry more than 450 billion schema.org objects (schema.or
 The +25% is Google's case study: Rotten Tomatoes added structured data to 100,000 pages and measured a 25% higher click-through rate than pages without.
 Other case studies on the same Google page: Food Network 35% more visits after converting 80% of its pages; Nestlé 82% higher click-through rate for rich results.
 Google's Recipe rich result needs only name and image; totalTime, recipeIngredient, aggregateRating and nutrition are recommended.
+Google's own Knowledge Graph: 500 million entities and 3.5 billion facts at launch in 2012; 500 billion facts about 5 billion entities in 2020 (blog.google/products/search/introducing-knowledge-graph-things-not, Sullivan 2020).
+Its sources include Freebase, Wikipedia, licensed data and website markup; its internal storage is not public. It feeds knowledge panels, and Google says AI Mode (2025) draws on it too (blog.google/products/search/ai-mode-search).
+Freebase came with the Metaweb acquisition (2010) and closed in 2015; its data moved to Wikidata. Figures like "1.6 trillion facts" online are third-party estimates.
+Ask: who has added schema.org markup to a website? They have contributed to this graph.
 -->
