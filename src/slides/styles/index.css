@@ -317,3 +317,12 @@ html.dark .bars { --bar-base: #5E5E5E; }
 .bar.hl .track i { background: var(--sdsc-primary); }
 .bar .track b { font-weight: 600; }
 .slidev-layout p.case-note { margin-top: 0.8rem; font-size: 0.8rem; color: var(--sdsc-text-grey); }
+/* LLM failure slide: what the LLM writes, and what catches it. */
+.catch-rows { margin-top: 1rem; }
+.catch-rows > div { display: grid; grid-template-columns: 9.5rem 1fr 1.5rem 1fr; align-items: center; gap: 0.6rem; padding: 0.45rem 0; border-top: 1px solid var(--sdsc-border); font-size: 0.9rem; }
+.catch-rows > .catch-head { padding: 0 0 0.2rem; border-top: 0; font-size: 0.72rem; color: var(--sdsc-text-grey); }
+.catch-rows b { font-family: var(--sdsc-font-heading); font-weight: 600; color: var(--sdsc-content-heading); }
+.catch-rows i { font-style: normal; color: var(--sdsc-text-grey); text-align: center; }
+.catch-rows .no, .catch-rows .no code { color: var(--rule-no); }
+.catch-rows .ok { color: var(--rule-ok); }
+.catch-rows small { margin-left: 0.3rem; font-size: 0.7rem; color: var(--sdsc-text-grey); }

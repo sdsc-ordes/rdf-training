@@ -4,27 +4,16 @@ minutes: 2
 
 # How LLMs get RDF wrong
 
-<div class="sdsc-features">
-  <div class="sdsc-feature">
-    <h3>Invented terms</h3>
-    <p><code>schema:PescatarianDiet</code> sounds right but does not exist. Closed shapes and lists of allowed values catch it.</p>
-  </div>
-  <div class="sdsc-feature">
-    <h3>Broken syntax</h3>
-    <p>Undeclared prefixes and unescaped quotes: the file does not even parse. The parser stops it before validation.</p>
-  </div>
-  <div class="sdsc-feature">
-    <h3>Wrong datatypes</h3>
-    <p><code>"25 min"</code> instead of a duration; <code>30.5</code> is a decimal, not a double. <code>sh:datatype</code> catches both.</p>
-  </div>
-  <div class="sdsc-feature">
-    <h3>Plausible but false</h3>
-    <p>Coordinates for a site in Switzerland that point to San Francisco. Only checks that know the domain catch this.</p>
-  </div>
+<div class="catch-rows">
+  <div class="catch-head"><span></span><span>The LLM writes</span><span></span><span>Caught by</span></div>
+  <div><b>Invented term</b><code class="no">schema:PescatarianDiet</code><i>→</i><span class="ok">closed shape, <code>sh:in</code> list</span></div>
+  <div><b>Broken syntax</b><code class="no">"the "best" rösti"</code><i>→</i><span class="ok">the parser</span></div>
+  <div><b>Wrong datatype</b><code class="no">"25 min"</code><i>→</i><span class="ok"><code>sh:datatype xsd:duration</code></span></div>
+  <div><b>Plausible but false</b><span class="no"><code>37.77, -122.42</code> <small>San Francisco, for a Swiss site</small></span><i>→</i><span class="ok">only a check that knows the domain</span></div>
 </div>
 
 <div class="sdsc-takeaway">
-  <h3>LLMs can't think</h3>
+  <h3>What LLMs miss</h3>
   <ul>
     <li><b>Implicit knowledge:</b> vegan is a stricter diet than vegetarian</li>
     <li><b>Reasoning and logic:</b> so vegetarians can eat vegan recipes too</li>
@@ -34,6 +23,7 @@ minutes: 2
 <p class="fine">Sources: schema.org</p>
 
 <!--
+The rows: an invented class that sounds right; unescaped quotes and undeclared prefixes, so the file does not even parse; a duration written as text (and 30.5, which Turtle reads as an xsd:decimal, where the shape asks for xsd:double); coordinates that parse and validate but point to the wrong continent.
 Never trust Wikidata IDs an LLM writes from memory: look them up.
 The vegan example is b11 under Broken data to try in the RETE lab (Validate KG): an LLM's first attempt tags the gazpacho schema:VeganDiet without schema:VegetarianDiet, so a query for the vegetarian tag misses it. No course shape asks for the vegetarian tag, so validation does not report it; q09 works the diet out from the ingredients.
 -->
