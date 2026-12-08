@@ -4,38 +4,27 @@ minutes: 2
 
 # The web: schema.org in recipe pages
 
-<div class="dsci case">
-<div>
-
-```mermaid {scale: 0.62}
-graph LR
-  subgraph page [Recipe page]
-    direction TB
-    H["Text for people<br/>Rösti, ready in 40 min"]
-    J["JSON-LD for machines<br/>schema:Recipe<br/>schema:totalTime PT40M"]
-  end
-  page --> S["Google · Microsoft<br/>Yandex · Pinterest"]
-  S --> R["Rich result<br/>image, cooking time,<br/>rating"]
-```
-
-</div>
-<div class="dsci-text">
-  <h3>Problem</h3>
-  <p>A search engine sees a recipe page as text and has to guess which number is the cooking time.</p>
-  <h3>Why RDF</h3>
-  <p>Google, Microsoft, Yahoo and Yandex founded schema.org as one vocabulary for all of them, so a site describes a page once. JSON-LD sits in its own block apart from the visible text, and each key stands for an IRI such as <code>schema:totalTime</code>.</p>
-  <h3>Scale</h3>
-  <p>More than 45 million web domains used schema.org in 2024. Google reports that Rotten Tomatoes pages with structured data had a 25% higher click-through rate.</p>
-</div>
+<div class="case-shot">
+  <img src="/img/google-structured-data-explainer.png" alt="Three browser windows: a Google result for 'apple pie recipe' showing a card with image, rating 4.8 from 13K reviews, 3 ingredients and 1 h 30 min; the page source with a JSON-LD schema.org Recipe block; and the recipe web page. Lines connect name, image, aggregateRating, totalTime and recipeIngredient in the JSON-LD to the parts of the result card." />
+  <div class="sdsc-kpis">
+    <div class="sdsc-kpi"><b>45 million</b><span>web domains use schema.org (2024)</span></div>
+    <div class="sdsc-kpi"><b>+25%</b><span>clicks on Rotten Tomatoes pages with markup</span></div>
+    <div class="sdsc-kpi"><b>4</b><span>search companies founded it: Google, Microsoft, Yahoo, Yandex</span></div>
+  </div>
 </div>
 
 <p class="fine">Sources: schema.org 2026 · Google Search Central · W3C JSON-LD 1.1</p>
+<p class="fine">Image: Google Search Central, CC BY 4.0</p>
 
 <!--
 Live demo here: view source on a recipe page and find the JSON-LD block.
-JSON-LD is an RDF syntax: the @context maps each key to an IRI, so "totalTime" means https://schema.org/totalTime.
+The picture, right to left: the recipe page people see; its source, with a JSON-LD block that labels name, image, rating, time and ingredients;
+and the Google result built from those labels.
+Problem: without markup, a search engine sees the page as text and has to guess which number is the cooking time.
+Why RDF: one shared vocabulary for all the search engines, so a site describes a page once. JSON-LD is an RDF syntax:
+the @context maps each key to an IRI, so "totalTime" means https://schema.org/totalTime. It sits in its own block, apart from the visible text.
+The 45 million domains carry more than 450 billion schema.org objects (schema.org's figure). Version 30.1 (2026) has 826 types and 1,540 properties.
+The +25% is Google's case study: Rotten Tomatoes added structured data to 100,000 pages and measured a 25% higher click-through rate than pages without.
+Other case studies on the same Google page: Food Network 35% more visits after converting 80% of its pages; Nestlé 82% higher click-through rate for rich results.
 Google's Recipe rich result needs only name and image; totalTime, recipeIngredient, aggregateRating and nutrition are recommended.
-schema.org version 30.1 (2026) has 826 types and 1,540 properties. The 45 million domains carry more than 450 billion schema.org objects (schema.org's figure).
-Google's other case studies on the same page: Food Network 35% more visits after converting 80% of its pages; Nestlé 82% higher click-through rate for rich results.
-Google says all three formats (JSON-LD, Microdata, RDFa) work, and recommends JSON-LD because it is not mixed into the visible text.
 -->
