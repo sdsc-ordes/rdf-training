@@ -458,8 +458,9 @@ check(await page.evaluate(() => [...document.querySelectorAll('img, link[href], 
 
 // --- class room: two windows share sections through the room server -----------
 check(sockets.length === 0, 'no WebSocket opens until someone joins a room', sockets.join(' '))
+const roomPassword = 'tulip anchor'
 const roomServer = spawn(process.execPath, [join(root, 'src/room/server/main.mjs')], {
-  env: { ...process.env, PORT: '0', HOST: '127.0.0.1', ROOM_ORIGINS: 'http://localhost:*', ROOM_ALLOW_FILE: '1' },
+  env: { ...process.env, PORT: '0', HOST: '127.0.0.1', ROOM_ORIGINS: 'http://localhost:*', ROOM_ALLOW_FILE: '1', ROOM_PASSWORD: roomPassword },
   stdio: ['ignore', 'pipe', 'inherit'],
 })
 process.on('exit', () => roomServer.kill())
@@ -474,12 +475,17 @@ const roomName = `kg-check-${Date.now().toString(36)}`
 const roomLink = `${pathToFileURL(join(root, 'docs/index.html')).href}#room=${roomName}&server=${encodeURIComponent(roomUrl)}`
 const until = (p, fn, arg) => p.waitForFunction(fn, arg, { timeout: 10000 })
 const online = (p) => until(p, () => document.querySelector('#room-btn .dot.online'))
-async function joinAs(p, name) {
+// Open the room link in a fresh page, as a participant does, and press Join.
+async function tryJoin(p, name, key) {
   await p.goto('about:blank')
   await p.goto(roomLink)
   await p.locator('#room-dlg').waitFor()
   await p.locator('#room-me').fill(name)
+  await p.locator('#room-key').fill(key)
   await p.locator('#room-join').click()
+}
+async function joinAs(p, name) {
+  await tryJoin(p, name, roomPassword)
   await online(p)
 }
 const pick = (p, name) => p.locator('#room-sections li', { hasText: name }).locator('.pick').click()
@@ -497,8 +503,12 @@ async function typeAtEnd(p, id, text) {
 const same = (p, id, text) => until(p, ([i, t]) => document.getElementById(i).value === t, [id, text])
 
 const ann = page
+await tryJoin(ann, 'Ann', 'tulip')
+await until(ann, () => document.getElementById('room-dlg').open && /password is wrong/.test(document.getElementById('room-err').textContent))
+check(await ann.locator('#side-room').isHidden() && (await ann.locator('#room-key').inputValue()) === '', 'a wrong class password asks again, says why and is forgotten')
 await joinAs(ann, 'Ann')
-check((await ann.locator('#room-btn').innerText()).trim() === `${roomName} · 1`, 'joining from a room link takes only a name', await ann.locator('#room-btn').innerText())
+check((await ann.locator('#room-btn').innerText()).trim() === `${roomName} · 1`, 'joining from a room link takes a name and the class password', await ann.locator('#room-btn').innerText())
+check(!(await ann.evaluate(() => location.href)).includes('tulip') && await ann.evaluate(() => sessionStorage.getItem('rete-lab-room-password')) === roomPassword, 'the tab keeps the class password and the link never holds it')
 await ann.locator('#mode-create').click()
 await newSection(ann, 'Pasta')
 check((await ann.locator('#d').inputValue()).startsWith('@prefix rdf:'), 'a new data section starts with the course prefixes')

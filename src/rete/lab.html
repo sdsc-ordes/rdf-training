@@ -584,9 +584,9 @@ a.iri:hover { text-decoration: underline; }
 </ul>
 
 <h2>Class room</h2>
-<p>In a class room, everyone writes in the same data, shapes and queries, and sees the others type. The teacher gives a room name, or a link that holds it.</p>
+<p>In a class room, everyone writes in the same data, shapes and queries, and sees the others type. The teacher gives a link that holds the room name, and the class password.</p>
 <ol>
-  <li>Press <b>Class room</b> in the top bar, type the room name and your name, and press <b>Join</b>.</li>
+  <li>Open the link, or press <b>Class room</b> in the top bar and type the room name. Type your name and the class password, and press <b>Join</b>. This tab keeps the password until you close it; the link never holds it.</li>
   <li>In Create KG, Validate KG and Query KG, the sidebar lists the shared sections of that tab. Click one to edit it with the others, or press <b>+ New section</b>.</li>
   <li><b>My text</b> takes you back to your own text, which stays in this browser.</li>
 </ol>
@@ -760,8 +760,9 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     <div class="body">
       <label class="f"><b>Room</b><input id="room-name" maxlength="48" autocomplete="off" spellcheck="false" placeholder="kg-1208-x7f2"></label>
       <label class="f"><b>Your name</b><input id="room-me" maxlength="40" autocomplete="nickname" spellcheck="false"></label>
+      <label class="f full"><b>Class password</b><input id="room-key" type="password" maxlength="200" autocomplete="off" spellcheck="false" placeholder="from your teacher, when the room server asks for one"></label>
       <label class="f full" id="room-server-f"><b>Room server</b><input id="room-server" spellcheck="false" autocomplete="off" placeholder="wss://…"></label>
-      <p class="hint f full">Your teacher gives the room name. To start a room of your own, <a href="#" id="room-make">make a new name</a> and share it.</p>
+      <p class="hint f full">Your teacher gives the room link and the class password. To start a room of your own, <a href="#" id="room-make">make a new name</a> and share it.</p>
     </div>
     <div class="err" id="room-err" role="alert"></div>
     <footer><button class="btn left" id="room-leave" type="button" hidden>Leave the room</button><button class="btn" value="cancel">Cancel</button><button class="btn primary" id="room-join" type="button">Join</button></footer>
@@ -805,7 +806,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   const state = { card: {}, userExamples: [], views: { create: "graph", validate: "table", query: "table" }, report: null, bug: null, stale: { query: false, validate: false }, pointAtShapes: false, pos: new Map(), mode: "home", datasets: [], active: null, result: null, own: null, example: null, scratch: null };
   // Class room: `api` is the joined room (null when not in one); `bound` the shared section each editor shows
   // (null: the person's own text); `priv` that own text, kept while a shared section is shown.
-  const classRoom = { api: null, server: "", bound: { d: null, s: null, q: null }, priv: { d: "", s: "", q: "" }, cache: new Map(), classNo: 0, statuses: new Map(), shapeStatuses: new Map(), shapesAll: false, withRecipes: false, baseNq: null, ready: false };
+  const classRoom = { api: null, server: "", bound: { d: null, s: null, q: null }, priv: { d: "", s: "", q: "" }, cache: new Map(), classNo: 0, statuses: new Map(), shapeStatuses: new Map(), shapesAll: false, withRecipes: false, baseNq: null, ready: false, key: "" };
   const inRoom = () => Boolean(classRoom.api);
   const shown = () => (state.mode === "create" ? state.own : state.mode === "validate" ? state.report : state.result); // what the results pane displays
   let seq = 0;
@@ -1807,6 +1808,12 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   const ED_KIND = { d: "data", s: "shapes", q: "query" };
   const KIND_ED = { data: "d", shapes: "s", query: "q" };
   const NAME_KEY = "rete-lab-name";
+  // The class password is kept for this tab only (sessionStorage), so it does not outlive the class in the browser.
+  const PASSWORD_KEY = "rete-lab-room-password";
+  const storedPassword = () => { try { return sessionStorage.getItem(PASSWORD_KEY) || ""; } catch { return ""; } };
+  const storePassword = (key) => {
+    try { if (key) sessionStorage.setItem(PASSWORD_KEY, key); else sessionStorage.removeItem(PASSWORD_KEY); } catch { /* storage blocked: asked again after a reload */ }
+  };
   const turtlePrefixes = () => Object.entries(PREFIXES).map(([p, ns]) => `@prefix ${p}: <${ns}> .`).join("\n");
   // Run at once, then at most every `ms` while calls keep coming, and once more after the last call.
   const throttle = (fn, ms) => {
@@ -2003,22 +2010,23 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     } catch (e) { $("room-new-err").textContent = shortError(e); }
   };
 
-  function openRoomDialog(name, server) {
+  function openRoomDialog(name, server, err = "") {
     let me = "";
     try { me = localStorage.getItem(NAME_KEY) || ""; } catch { /* storage blocked */ }
     $("room-name").value = name || (inRoom() ? classRoom.api.room : "");
     $("room-me").value = inRoom() ? classRoom.api.name : me;
+    $("room-key").value = classRoom.key || storedPassword();
     $("room-server").value = server || classRoom.server || LAB.roomServer;
     // with a server built in, its address is one of the options beginners rarely need
     $("room-server-f").classList.toggle("adv", Boolean(LAB.roomServer) && $("room-server").value === LAB.roomServer);
     $("room-leave").hidden = !inRoom();
-    $("room-err").textContent = "";
-    $("room-dlg").showModal();
-    ([$("room-name"), $("room-me"), $("room-server")].find((i) => !i.value) || $("room-join")).focus();
+    $("room-err").textContent = err;
+    if (!$("room-dlg").open) $("room-dlg").showModal();
+    ([$("room-name"), $("room-me"), $("room-key"), $("room-server")].find((i) => !i.value) || $("room-join")).focus();
   }
-  function joinRoomAs(name, me, server) {
-    const api = labRoom.joinRoom({ server, room: name, name: me });
-    Object.assign(classRoom, { api, server, ready: false, cache: new Map(), statuses: new Map(), shapeStatuses: new Map(), baseNq: null });
+  function joinRoomAs(name, me, server, key) {
+    const api = labRoom.joinRoom({ server, room: name, name: me, key });
+    Object.assign(classRoom, { api, server, key, ready: false, cache: new Map(), statuses: new Map(), shapeStatuses: new Map(), baseNq: null });
     api.onStatus(() => renderRoom());
     api.onPeople(renderRoomSoon);
     api.onChange(({ ids }) => {
@@ -2033,7 +2041,14 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
       classRoom.ready = true;
       buildClass();
       renderRoom();
-    }, () => { /* refused: the status says why */ });
+    }, () => {
+      // refused before getting in (password, page or limits): leave, and ask again with the reason
+      if (classRoom.api !== api) return;
+      const { detail, code } = api.status;
+      leaveRoom();
+      if (code === labRoom.WRONG_PASSWORD) { classRoom.key = ""; storePassword(""); }
+      openRoomDialog(name, server, detail);
+    });
     renderRoom(); tellFocus(); syncHash();
     if (!(state.mode in MODES)) setMode("create");
   }
@@ -2048,16 +2063,17 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   $("room-btn").onclick = () => openRoomDialog();
   $("room-make").onclick = (e) => { e.preventDefault(); $("room-name").value = labRoom.newRoomName(); };
   $("room-join").onclick = () => {
-    const name = labRoom.roomName($("room-name").value), me = $("room-me").value.trim(), server = $("room-server").value.trim();
+    const name = labRoom.roomName($("room-name").value), me = $("room-me").value.trim(), server = $("room-server").value.trim(), key = $("room-key").value.trim();
     const err = !name ? "A room name has 3 to 48 letters, digits and dashes."
       : !me ? "Give your name: the others see it next to your sections."
       : !/^wss?:\/\/\S+$/.test(server) ? "The room server is an address that starts with wss:// (or ws:// on this computer)."
       : "";
     if (err) { $("room-err").textContent = err; return; }
     try { localStorage.setItem(NAME_KEY, me); } catch { /* storage blocked: the name is asked again next time */ }
-    if (inRoom() && classRoom.api.room === name && classRoom.server === server && classRoom.api.name === me) { $("room-dlg").close(); return; }
+    storePassword(key);
+    if (inRoom() && classRoom.api.room === name && classRoom.server === server && classRoom.api.name === me && classRoom.key === key) { $("room-dlg").close(); return; }
     leaveRoom();
-    try { joinRoomAs(name, me, server); } catch (e) { $("room-err").textContent = shortError(e); return; }
+    try { joinRoomAs(name, me, server, key); } catch (e) { $("room-err").textContent = shortError(e); return; }
     $("room-dlg").close();
   };
   $("room-leave").onclick = () => { leaveRoom(); $("room-dlg").close(); };

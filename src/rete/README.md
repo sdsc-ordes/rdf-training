@@ -47,6 +47,8 @@ The lab offers the room server named by `ROOM_SERVER` at build time; the Pages w
 repository variable `ROOM_SERVER`, e.g. `wss://<user>-rete-lab-room.hf.space`. Without it, the join
 dialog asks for the address. For a local run: `just room-serve`, then join with server `ws://localhost:7860`.
 
-Before a class: open the Space page to wake it, check `https://<space>.hf.space/health`, pick a room name
-(**make a new name** in the dialog) and share the link. At the end, download the sections from the sidebar:
+Before a class: set the class password as the Space secret `ROOM_PASSWORD` (this restarts the Space), check
+`https://<space>.hf.space/health` (it wakes the Space and shows `"password":true`), pick a room name
+(**make a new name** in the dialog) and give the class the link and, separately, the password. The link never
+holds the password; the lab keeps it in the tab (sessionStorage). At the end, download the sections from the sidebar:
 the server keeps rooms in memory only, and drops a room nobody used for a day.
