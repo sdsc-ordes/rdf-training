@@ -4,25 +4,46 @@ minutes: 2
 
 # Tools for modelling
 
-<table class="compact tight">
-  <thead><tr><th>Tool</th><th>For</th></tr></thead>
-  <tbody>
-    <tr><td>Protégé, WebProtégé</td><td>Ontology editor with reasoners; WebProtégé runs in the browser, for teams</td></tr>
-    <tr><td>VocBench 3</td><td>Web editor for OWL ontologies and SKOS thesauri, used for EuroVoc and AGROVOC</td></tr>
-    <tr><td>VS Code + RDF extensions</td><td>Writing Turtle and SPARQL with highlighting and checks</td></tr>
-    <tr><td>Chowlk</td><td>Draw the model in diagrams.net, convert it to OWL</td></tr>
-    <tr><td>LinkML</td><td>Model in YAML, generate RDF, SHACL, JSON Schema and Python</td></tr>
-    <tr><td>SHACL Play!</td><td>Write shapes in a spreadsheet, document and draw them (more in module 4)</td></tr>
-    <tr><td>WebVOWL</td><td>Seeing an ontology as a diagram</td></tr>
-    <tr><td>pyLODE, Widoco</td><td>Publishing documentation pages for a vocabulary</td></tr>
-    <tr><td>TopBraid EDG, metaphactory, PoolParty</td><td>Commercial platforms for teams</td></tr>
-    <tr><td>Any LLM</td><td>A first draft, which you then check (module 5)</td></tr>
-  </tbody>
-</table>
+<div class="toolgrid">
+  <div class="tgroup">
+    <h3>Edit</h3>
+    <div class="tools">
+      <span class="tool"><b>Protégé</b><small>+ WebProtégé, with reasoners</small></span>
+      <span class="tool"><b>VocBench 3</b><small>OWL and SKOS, on the web</small></span>
+      <span class="tool"><b>VS Code</b><small>+ RDF extensions</small></span>
+    </div>
+  </div>
+  <div class="tgroup">
+    <h3>Draw or generate</h3>
+    <div class="tools">
+      <span class="tool"><b>Chowlk</b><small>diagram → OWL</small></span>
+      <span class="tool"><b>LinkML</b><small>YAML → RDF, SHACL, JSON Schema</small></span>
+      <span class="tool"><b>SHACL Play!</b><small>spreadsheet → shapes</small></span>
+      <span class="tool"><b>Any LLM</b><small>a first draft to check</small></span>
+    </div>
+  </div>
+  <div class="tgroup">
+    <h3>View and document</h3>
+    <div class="tools">
+      <span class="tool"><b>WebVOWL</b><small>ontology as a diagram</small></span>
+      <span class="tool"><b>pyLODE</b><small>documentation pages</small></span>
+      <span class="tool"><b>Widoco</b><small>documentation pages</small></span>
+    </div>
+  </div>
+  <div class="tgroup">
+    <h3>Team platforms, commercial</h3>
+    <div class="tools">
+      <span class="tool"><b>TopBraid EDG</b></span>
+      <span class="tool"><b>metaphactory</b></span>
+      <span class="tool"><b>PoolParty</b></span>
+    </div>
+  </div>
+</div>
 
 <p class="fine">Sources: Musen 2015 · Tudorache et al. 2013 · Stellato et al. 2020 · Chávez-Feria et al. 2022 · LinkML · SHACL Play! · Lohmann et al. 2016 · Garijo 2017 · TopBraid EDG · metaphactory · PoolParty</p>
 
 <!--
+Tools in the picture: Protégé and WebProtégé (WebProtégé runs in the browser, for teams); VocBench 3 (web editor for OWL ontologies and SKOS thesauri, used for EuroVoc and AGROVOC); VS Code with RDF extensions for Turtle and SPARQL; Chowlk (draw in diagrams.net, convert to OWL); LinkML (model in YAML, generate RDF, SHACL, JSON Schema and Python); SHACL Play! (write shapes in a spreadsheet, document and draw them, more in module 4); WebVOWL; pyLODE and Widoco for documentation pages; TopBraid EDG, metaphactory, PoolParty as commercial platforms; any LLM for a first draft (module 5).
 Start with a text editor and Turtle; move to Protégé when you need OWL reasoning,
 to LinkML when your users think in tables and JSON.
 WebProtégé has a free public instance at webprotege.stanford.edu. VocBench: the EU Publications Office maintains EuroVoc with it (op.europa.eu/web/eu-vocabularies/vocbench), FAO maintains AGROVOC.

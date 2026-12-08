@@ -391,3 +391,13 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 .slidev-layout .costs h3 { margin: 0 0 0.4rem; font-size: 1rem; }
 .slidev-layout .costs p { margin: 0.35rem 0; font-size: 0.82rem; }
 .costs p b { display: block; font-family: var(--sdsc-font-heading); font-weight: 600; color: var(--sdsc-content-heading); }
+/* Tools slides: tools grouped by task, as tiles with a logo where one exists. */
+.toolgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1.4rem; margin-top: 0.8rem; }
+.slidev-layout .tgroup h3 { margin: 0 0 0.35rem; font-size: 0.9rem; color: var(--sdsc-content-heading); }
+.tools { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.tool { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.5rem; min-width: 8.5rem; padding: 0.3rem 0.6rem; border: 1px solid var(--sdsc-border); border-radius: 0.35rem; }
+.tool img { grid-row: span 2; width: 1.8rem; height: 1.8rem; object-fit: contain; }
+.tool b { font-size: 0.82rem; font-weight: 600; }
+.tool small { grid-column: 2; font-size: 0.66rem; line-height: 1.25; color: var(--sdsc-text-grey); }
+.tool:not(:has(img)) { grid-template-columns: 1fr; }
+.tool:not(:has(img)) small { grid-column: 1; }

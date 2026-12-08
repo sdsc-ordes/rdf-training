@@ -4,18 +4,44 @@ minutes: 2
 
 # Tools for writing shapes
 
-<table class="compact">
-  <thead><tr><th>Need</th><th>Tools</th></tr></thead>
-  <tbody>
-    <tr><td>Model classes and shapes in a web editor</td><td>TopBraid EDG (now TQ Data Foundation), metaphactory · both commercial</td></tr>
-    <tr><td>Write shapes in a spreadsheet</td><td>SHACL Play! Excel template, DCTAP with tap2shacl (beta)</td></tr>
-    <tr><td>Generate from a YAML model</td><td>LinkML (<code>gen-shacl</code>)</td></tr>
-    <tr><td>Generate from an OWL ontology</td><td>Astrea (research prototype), SHACL Play! conversion rules</td></tr>
-    <tr><td>Derive from existing data</td><td>sheXer, QSE, SHACL Play!</td></tr>
-    <tr><td>Document and draw shapes</td><td>SHACL Play!: documentation pages and UML diagrams</td></tr>
-    <tr><td>Data entry forms from shapes</td><td>shacl-form</td></tr>
-  </tbody>
-</table>
+<div class="toolgrid">
+  <div class="tgroup">
+    <h3>Web editors, commercial</h3>
+    <div class="tools">
+      <span class="tool"><b>TopBraid EDG</b><small>now TQ Data Foundation</small></span>
+      <span class="tool"><b>metaphactory</b></span>
+    </div>
+  </div>
+  <div class="tgroup">
+    <h3>From a spreadsheet</h3>
+    <div class="tools">
+      <span class="tool"><b>SHACL Play!</b><small>Excel template</small></span>
+      <span class="tool"><b>DCTAP</b><small>tap2shacl, beta</small></span>
+    </div>
+  </div>
+  <div class="tgroup">
+    <h3>From a model</h3>
+    <div class="tools">
+      <span class="tool"><b>LinkML</b><small>YAML, gen-shacl</small></span>
+      <span class="tool"><b>Astrea</b><small>OWL, research prototype</small></span>
+    </div>
+  </div>
+  <div class="tgroup">
+    <h3>From existing data</h3>
+    <div class="tools">
+      <span class="tool"><b>sheXer</b></span>
+      <span class="tool"><b>QSE</b></span>
+      <span class="tool"><b>SHACL Play!</b><small>generator</small></span>
+    </div>
+  </div>
+  <div class="tgroup">
+    <h3>Docs and forms</h3>
+    <div class="tools">
+      <span class="tool"><b>SHACL Play!</b><small>pages and UML diagrams</small></span>
+      <span class="tool"><b>shacl-form</b><small>data entry forms</small></span>
+    </div>
+  </div>
+</div>
 
 <p class="fine">Sources: TopBraid EDG · metaphactory · SHACL Play! · DCTAP · LinkML · Cimmino et al. 2020 · Fernández-Álvarez et al. 2022 · Rabbani et al. 2023 · shacl-form</p>
 
