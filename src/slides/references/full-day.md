@@ -158,6 +158,7 @@ class: references
 <ul class="refs">
   <li><b>Savelchev &amp; Guillermin 2019</b> · U. Savelchev, M. Guillermin. Using Amazon Neptune to build a fashion knowledge graph. AWS Finland meetup, September 2019 (slides). <a href="https://www.slideshare.net/alterrebe/aws-finland-september-meetup-using-amazon-neptune-to-build-fashion-knowledge-graph">www.slideshare.net/alterrebe/aws-finland-september-meetup-using-amazon-neptune-to-build-fashion-knowledge-graph</a></li>
   <li><b>schema.org</b> · schema.org vocabulary, including RestrictedDiet values such as VeganDiet. <a href="https://schema.org/RestrictedDiet">schema.org/RestrictedDiet</a></li>
+  <li><b>schema.org 2026</b> · schema.org, version 30.1, September 2026. Founders, usage (45 million domains in 2024) and vocabulary size (826 types, 1,540 properties). <a href="https://schema.org/">schema.org/</a></li>
   <li><b>schema.org Recipe</b> · schema.org. Recipe type. <a href="https://schema.org/Recipe">schema.org/Recipe</a></li>
   <li><b>Sequeda et al. 2023</b> · J. Sequeda, D. Allemang, B. Jacob. A benchmark to understand the role of knowledge graphs on large language model&#x27;s accuracy for question answering on enterprise SQL databases. arXiv:2311.07509, 2023. <a href="https://arxiv.org/abs/2311.07509">arxiv.org/abs/2311.07509</a></li>
   <li><b>SHACL Play!</b> · Sparna. SHACL Play!: free, open-source SHACL tools (Excel to SHACL, shapes from data, documentation, UML diagrams). <a href="https://shacl-play.sparna.fr/play/">shacl-play.sparna.fr/play/</a></li>
@@ -167,7 +168,6 @@ class: references
   <li><b>Smith et al. 2021</b> · D. P. Smith et al. Expert-augmented computational drug repurposing identified baricitinib as a treatment for COVID-19. Frontiers in Pharmacology 12, 2021. <a href="https://doi.org/10.3389/fphar.2021.709856">doi.org/10.3389/fphar.2021.709856</a></li>
   <li><b>Stein 2025</b> · R. Stein. Expanding AI Overviews and introducing AI Mode. Google blog, 5 March 2025. <a href="https://blog.google/products/search/ai-mode-search/">blog.google/products/search/ai-mode-search/</a></li>
   <li><b>Stellato et al. 2020</b> · A. Stellato et al. VocBench 3: a collaborative Semantic Web editor for ontologies, thesauri and lexicons. Semantic Web 11(5), 2020. <a href="https://doi.org/10.3233/SW-200370">doi.org/10.3233/SW-200370</a></li>
-  <li><b>Sullivan 2020</b> · D. Sullivan. A reintroduction to our Knowledge Graph and knowledge panels. Google blog, 20 May 2020. <a href="https://blog.google/products/search/about-knowledge-graph-and-knowledge-panels/">blog.google/products/search/about-knowledge-graph-and-knowledge-panels/</a></li>
 </ul>
 
 ---
@@ -177,6 +177,7 @@ class: references
 # References (9/11)
 
 <ul class="refs">
+  <li><b>Sullivan 2020</b> · D. Sullivan. A reintroduction to our Knowledge Graph and knowledge panels. Google blog, 20 May 2020. <a href="https://blog.google/products/search/about-knowledge-graph-and-knowledge-panels/">blog.google/products/search/about-knowledge-graph-and-knowledge-panels/</a></li>
   <li><b>TopBraid EDG</b> · TopQuadrant. TQ Data Foundation (formerly TopBraid EDG) 9.2 documentation: ontology how-to guidance. <a href="https://docs.topquadrant.com/9.2/user_guide/guidance_specific_to_asset_collection_type/working_with_ontologies/ontology_how_to_guidance.html">docs.topquadrant.com/9.2/user_guide/guidance_specific_to_asset_collection_type/working_with_ontologies/ontology_how_to_guidance.html</a></li>
   <li><b>Touré et al. 2023</b> · V. Touré et al. FAIRification of health-related data using semantic web technologies in the Swiss Personalized Health Network. Scientific Data 10, 2023. <a href="https://doi.org/10.1038/s41597-023-02028-y">doi.org/10.1038/s41597-023-02028-y</a></li>
   <li><b>Traag et al. 2019</b> · V. A. Traag, L. Waltman, N. J. van Eck. From Louvain to Leiden: guaranteeing well-connected communities. Scientific Reports 9, 5233, 2019. <a href="https://doi.org/10.1038/s41598-019-41695-z">doi.org/10.1038/s41598-019-41695-z</a></li>
@@ -188,7 +189,6 @@ class: references
   <li><b>W3C JSON-LD 1.1</b> · JSON-LD 1.1, and JSON-LD 1.1 Processing Algorithms and API. W3C Recommendations, 2020. <a href="https://www.w3.org/TR/json-ld11/">www.w3.org/TR/json-ld11/</a></li>
   <li><b>W3C KGC RML</b> · RML-Core: the RDF Mapping Language. W3C Knowledge Graph Construction Community Group report. <a href="https://w3id.org/rml/core/spec">w3id.org/rml/core/spec</a></li>
   <li><b>W3C OWL 2 Conformance</b> · OWL 2 Web Ontology Language conformance (second edition). W3C Recommendation, 2012. Section 2.1.1: syntactic conformance of OWL 2 DL, EL, QL and RL documents. <a href="https://www.w3.org/TR/owl2-conformance/">www.w3.org/TR/owl2-conformance/</a></li>
-  <li><b>W3C OWL 2 Overview</b> · OWL 2 Web Ontology Language document overview (second edition). W3C Recommendation, 2012. <a href="https://www.w3.org/TR/owl2-overview/">www.w3.org/TR/owl2-overview/</a></li>
 </ul>
 
 ---
@@ -198,6 +198,7 @@ class: references
 # References (10/11)
 
 <ul class="refs">
+  <li><b>W3C OWL 2 Overview</b> · OWL 2 Web Ontology Language document overview (second edition). W3C Recommendation, 2012. <a href="https://www.w3.org/TR/owl2-overview/">www.w3.org/TR/owl2-overview/</a></li>
   <li><b>W3C OWL 2 Profiles</b> · OWL 2 Web Ontology Language Profiles (second edition). W3C Recommendation, 2012. Section 4.3: reasoning in OWL 2 RL using rules. <a href="https://www.w3.org/TR/owl2-profiles/">www.w3.org/TR/owl2-profiles/</a></li>
   <li><b>W3C PROV-O</b> · PROV-O: the PROV Ontology. W3C Recommendation, 2013. <a href="https://www.w3.org/TR/prov-o/">www.w3.org/TR/prov-o/</a></li>
   <li><b>W3C RDF 1.1 Concepts</b> · RDF 1.1 Concepts and Abstract Syntax. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf11-concepts/">www.w3.org/TR/rdf11-concepts/</a></li>
@@ -209,7 +210,6 @@ class: references
   <li><b>W3C SHACL 1.2</b> · SHACL 1.2 Core. W3C Working Draft, 2 November 2026. <a href="https://www.w3.org/TR/shacl12-core/">www.w3.org/TR/shacl12-core/</a></li>
   <li><b>W3C SHACL 1.2 Inference Rules</b> · SHACL 1.2 Inference Rules. W3C Working Draft, 28 October 2026. <a href="https://www.w3.org/TR/shacl12-inference-rules/">www.w3.org/TR/shacl12-inference-rules/</a></li>
   <li><b>W3C SHACL-AF</b> · SHACL Advanced Features (rules, node expressions, functions). W3C Working Group Note, 2017. <a href="https://www.w3.org/TR/shacl-af/">www.w3.org/TR/shacl-af/</a></li>
-  <li><b>W3C SKOS</b> · SKOS Simple Knowledge Organization System Reference. W3C Recommendation, 2009. <a href="https://www.w3.org/TR/skos-reference/">www.w3.org/TR/skos-reference/</a></li>
 </ul>
 
 ---
@@ -219,6 +219,7 @@ class: references
 # References (11/11)
 
 <ul class="refs">
+  <li><b>W3C SKOS</b> · SKOS Simple Knowledge Organization System Reference. W3C Recommendation, 2009. <a href="https://www.w3.org/TR/skos-reference/">www.w3.org/TR/skos-reference/</a></li>
   <li><b>W3C SPARQL 1.1</b> · SPARQL 1.1 Query Language, Federated Query and Protocol. W3C Recommendations, 2013. <a href="https://www.w3.org/TR/sparql11-overview/">www.w3.org/TR/sparql11-overview/</a></li>
   <li><b>W3C SPARQL 1.2</b> · SPARQL 1.2 Query Language. W3C Working Draft, 1 November 2026. <a href="https://www.w3.org/TR/sparql12-query/">www.w3.org/TR/sparql12-query/</a></li>
   <li><b>W3C SPARQL 1.2 RL</b> · SPARQL 1.2 RL: a Datalog-style rules language for RDF. W3C Working Draft, 31 October 2026. <a href="https://www.w3.org/TR/sparql12-rl/">www.w3.org/TR/sparql12-rl/</a></li>

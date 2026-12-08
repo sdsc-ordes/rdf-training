@@ -9,11 +9,11 @@ minutes: 1
     <h3>Open knowledge</h3>
     <p>Wikidata gives one identifier to every place, person and food, in every language.</p>
   </div>
-  <div class="sdsc-feature">
+  <div class="sdsc-feature hl">
     <h3>The web</h3>
     <p>Recipe sites embed schema.org data so search engines understand them.</p>
   </div>
-  <div class="sdsc-feature">
+  <div class="sdsc-feature hl">
     <h3>Health research</h3>
     <p>Swiss hospitals share clinical data through the SPHN RDF schema.</p>
   </div>
@@ -25,7 +25,7 @@ minutes: 1
     <h3>Search</h3>
     <p>Google's Knowledge Graph fills the knowledge panels next to search results.</p>
   </div>
-  <div class="sdsc-feature">
+  <div class="sdsc-feature hl">
     <h3>Retail</h3>
     <p>IKEA recommends accessories for its products from rules written by interior designers.</p>
   </div>
@@ -43,6 +43,7 @@ minutes: 1
 
 <!--
 Don't walk through all eight; the point is how many sectors use graphs.
-Google, IKEA, Zalando and Netflix each get a slide in the use-case module (full formats).
+The three highlighted cards (web, health research, IKEA) get a slide each, next.
+Google, IKEA, Zalando and Netflix also get a slide in the use-case module (full formats).
 Ask the room for one more example.
 -->

@@ -316,6 +316,10 @@ url = "https://www.slideshare.net/alterrebe/aws-finland-september-meetup-using-a
 text = "schema.org vocabulary, including RestrictedDiet values such as VeganDiet."
 url = "https://schema.org/RestrictedDiet"
 
+["schema.org 2026"]
+text = "schema.org, version 30.1, September 2026. Founders, usage (45 million domains in 2024) and vocabulary size (826 types, 1,540 properties)."
+url = "https://schema.org/"
+
 ["schema.org Recipe"]
 text = "schema.org. Recipe type."
 url = "https://schema.org/Recipe"
