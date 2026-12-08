@@ -15,6 +15,10 @@ src: ./parts/10-iris.md
 ---
 
 ---
+src: ./parts/11-iri-patterns.md
+---
+
+---
 src: ./parts/04-turtle.md
 ---
 
