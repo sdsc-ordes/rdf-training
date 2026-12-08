@@ -20,7 +20,7 @@ recipe:rosti rec:cuisine cuisine:swiss .
 </div>
 <div>
 
-```mermaid {scale: 0.75}
+```mermaid {scale: 0.58}
 graph LR
   R["recipe:rosti"] -->|rec:cuisine| S["cuisine:swiss"]
   T["cuisine:ticinese"] -->|skos:broader| S

@@ -47,7 +47,7 @@ minutes: 2
 
 ```mermaid {scale: 0.8}
 graph LR
-  M["one domain model<br/>RDF, SHACL"] -->|generates| G["GraphQL"]
+  M["one domain model<br/>RDF, SHACL"] --> G["GraphQL"]
   M --> A["Avro"]
   M --> I["Iceberg"]
   M --> S["SQL"]

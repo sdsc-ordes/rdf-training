@@ -99,7 +99,7 @@ html.dark { --rule-ok: #A9D77F; --rule-no: #E57373; --rule-warn: #EDB459; }
 .slidev-layout .code-popup pre { padding: 0.5rem 0.7rem !important; }
 /* Two listings side by side in a code popup, each under a small label. */
 /* The path query popup: a long SPARQL listing, so the popup starts under the title. */
-.path-popup { top: 5.2rem; }
+.path-popup { top: 4.8rem; bottom: auto; --slidev-code-font-size: 0.5rem; --slidev-code-line-height: 12px; }
 .popup-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.3rem; }
 .slidev-layout .code-popup p.lbl { margin-top: 0.2rem; font-size: 0.7rem; color: var(--sdsc-text-grey); }
 .slidev-layout .code-popup :is(pre, code) { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -270,7 +270,7 @@ html.dark .fn.bb { outline-color: #E57373; }
 .case-shot .sdsc-kpi b { font-size: 2rem; }
 .case-shot .sdsc-kpi span { font-size: 0.78rem; margin-top: 0.3rem; }
 /* With a comparison table under the picture and the numbers: a smaller picture, the table across both columns. */
-.case-shot.with-table > img { max-height: 14rem; }
+.case-shot.with-table > img { max-height: 12.5rem; }
 .case-shot.with-table > table { grid-column: 1 / -1; margin: 0; }
 /* A figure and a small diagram side by side in the picture cell. */
 .case-pair { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; align-items: center; }
@@ -278,7 +278,7 @@ html.dark .fn.bb { outline-color: #E57373; }
 
 /* Four ways to make statements about statements: 2 x 2 cards, each a short listing and two tags
    (what it describes; how well it is supported: .ok green, .warn amber, .no red). */
-.sdsc-features.stmt-cards { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 0.8rem 1rem; margin-top: 0.7rem; --slidev-code-font-size: 0.62rem; --slidev-code-margin: 0.3rem 0 0; }
+.sdsc-features.stmt-cards { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 0.6rem 1rem; margin-top: 0.4rem; --slidev-code-font-size: 0.62rem; --slidev-code-margin: 0.3rem 0 0; }
 .stmt-cards .sdsc-feature { padding: 0.5rem 0.8rem 0.6rem; }
 .stmt-cards .sdsc-feature h3 { margin-bottom: 0.1rem; }
 .slidev-layout .stmt-cards pre { padding: 0.4rem 0.6rem !important; }
@@ -406,7 +406,7 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 .slidev-layout .repair + .sdsc-features { margin-top: 1rem; }
 .sdsc-feature del { text-decoration-color: var(--rule-no); }
 /* A link that opens the slide's query in the RETE lab, for a live demo. */
-.slidev-layout p.lab-link { margin-top: 0.6rem; font-size: 0.85rem; }
+.slidev-layout p.lab-link { position: absolute; top: 1.9rem; right: 3.4rem; margin: 0; font-size: 0.85rem; }
 .slidev-layout p.lab-link a { padding: 0.2rem 0.6rem; border: 1px solid var(--sdsc-primary); border-radius: 0.3rem; color: var(--sdsc-primary); text-decoration: none; }
 /* Open Pulse: pipeline strip on the left, the four provenance questions on the right. */
 .op { display: grid; grid-template-columns: 2fr 3fr; gap: 1.6rem; align-items: start; margin-top: 0.4rem; }
@@ -434,3 +434,6 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 .slidev-layout .case-why p { margin: 0.15rem 0 0.8rem; font-size: 0.82rem; line-height: 1.4; }
 .slidev-layout .case-why p:last-child { margin-bottom: 0; }
 .case-shot:has(.case-why) { grid-template-columns: 1fr 18rem; }
+/* Use-case diagrams shrink to their column instead of pushing the text off the slide. */
+.case-diagram { min-width: 0; }
+.case-diagram svg { max-width: 100%; height: auto; }

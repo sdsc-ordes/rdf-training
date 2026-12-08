@@ -1,6 +1,7 @@
 ---
 layout: two-cols-header
 class: code-small
+layoutClass: no-prefixes
 minutes: 3
 ---
 

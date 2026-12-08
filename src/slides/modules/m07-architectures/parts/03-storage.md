@@ -4,7 +4,7 @@ minutes: 4
 
 # Where triples live
 
-<table class="compact">
+<table class="compact tight">
   <thead><tr><th>Triplestore</th><th>Known for</th></tr></thead>
   <tbody>
     <tr><td>GraphDB (Graphwise)</td><td>Workbench UI, reasoning, free edition, LLM integrations</td></tr>
