@@ -297,3 +297,5 @@ html.dark .fn.bb { outline-color: #E57373; }
 .nerd::after { content: "NERD"; position: absolute; top: 1.3rem; right: 1.6rem; z-index: 5; }
 .nerd-tag { display: inline-block; line-height: 1.4; vertical-align: 0.1em; }
 .nerd-legend { margin-top: 1.6rem; font-size: 0.85rem; color: var(--sdsc-text-grey); }
+/* SKOS slide: a short listing next to the concept diagram. */
+.skos-top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.2rem; align-items: center; }
