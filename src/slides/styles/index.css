@@ -401,3 +401,15 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 .tool small { grid-column: 2; font-size: 0.66rem; line-height: 1.25; color: var(--sdsc-text-grey); }
 .tool:not(:has(img)) { grid-template-columns: 1fr; }
 .tool:not(:has(img)) small { grid-column: 1; }
+/* Feeding the report back: one error through the loop, LLM output, report, repair. */
+.slidev-layout p.repair-lead { margin: 0.2rem 0 0.6rem; font-size: 0.95rem; }
+.repair { display: grid; grid-template-columns: 1fr 1.2rem 1.3fr 1.2rem 1fr; align-items: start; gap: 0.5rem; --slidev-code-font-size: 0.66rem; }
+.repair > i { align-self: center; font-style: normal; font-size: 1.2rem; color: var(--sdsc-text-grey); text-align: center; }
+.slidev-layout .repair p.lbl { margin: 0 0 0.3rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sdsc-text-grey); }
+.repair dl { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.6rem; margin: 0; padding: 0.5rem 0.7rem; border-left: 0.22rem solid var(--sdsc-primary); background: var(--sdsc-background-alt); font-size: 0.72rem; }
+.repair dt { color: var(--sdsc-text-grey); }
+.repair dd { margin: 0; }
+.repair dd.ours { font-weight: 600; }
+.slidev-layout .repair p.default { margin-top: 0.4rem; font-size: 0.66rem; color: var(--sdsc-text-grey); }
+.slidev-layout .repair + .sdsc-features { margin-top: 1rem; }
+.sdsc-feature del { text-decoration-color: var(--rule-no); }
