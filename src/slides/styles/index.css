@@ -380,17 +380,9 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 .slidev-layout .breaks p.cap { margin-top: 0.3rem; font-size: 0.72rem; color: var(--sdsc-text-grey); }
 .slidev-layout .ways p.lbl { margin-top: 0.6rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sdsc-text-grey); }
 .ways-end { justify-content: center; margin-top: 0.9rem; }
-/* Evidence and costs: which approach wins per question type, then where the cost falls. */
-.wins { display: flex; justify-content: center; gap: 1.4rem; margin-top: 0.6rem; }
-.wins > div { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
-.wins span { padding: 0.15rem 0.5rem; border: 1px solid var(--sdsc-border); border-radius: 0.3rem; }
-.wins i { font-style: normal; color: var(--sdsc-text-grey); }
-.wins b { color: var(--sdsc-primary); }
-.costs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 1.2rem; }
-.costs > div { padding: 0.6rem 0.9rem; border-top: 0.22rem solid var(--sdsc-primary); background: var(--sdsc-background-alt); }
-.slidev-layout .costs h3 { margin: 0 0 0.4rem; font-size: 1rem; }
-.slidev-layout .costs p { margin: 0.35rem 0; font-size: 0.82rem; }
-.costs p b { display: block; font-family: var(--sdsc-font-heading); font-weight: 600; color: var(--sdsc-content-heading); }
+/* Graph RAG against vector RAG: which approach answers each question type better. */
+.better .win { padding: 0.05rem 0.5rem; border-radius: 0.3rem; background: var(--sdsc-primary); color: var(--sdsc-text-on-dark); font-weight: 600; }
+.better .win.alt { background: var(--sdsc-light-blue-bg); color: var(--sdsc-content-heading); }
 /* Tools slides: tools grouped by task, as tiles with a logo where one exists. */
 .toolgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1.4rem; margin-top: 0.8rem; }
 .slidev-layout .tgroup h3 { margin: 0 0 0.35rem; font-size: 0.9rem; color: var(--sdsc-content-heading); }
