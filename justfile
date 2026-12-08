@@ -98,7 +98,11 @@ room-space:
     cp src/room/server/{package.json,package-lock.json,app.mjs,main.mjs,README.md} _space/
     cp tools/images/room.Containerfile _space/Dockerfile
 
-# Log in first with `hf auth login`. An upload restarts the Space and empties its rooms.
+# Log in to Hugging Face once, with a token that may write to the Space; the token is kept in ~/.cache/huggingface.
+room-login:
+    uvx --from 'huggingface_hub>=1,<2' hf auth login
+
+# Log in first with `just room-login`. An upload restarts the Space and empties its rooms.
 # Upload _space/ to a Hugging Face Space, e.g. sdsc-ordes/rete-lab-room; never during a class.
 room-deploy space: room-space
     uvx --from 'huggingface_hub>=1,<2' hf upload {{space}} _space . --repo-type space --commit-message "Deploy the room server"

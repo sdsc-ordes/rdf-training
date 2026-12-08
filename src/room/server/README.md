@@ -36,7 +36,8 @@ From the repository root:
 just room-setup                         # npm ci of this folder
 just test-js                            # tests, with the client's
 just room-serve                         # ws://localhost:7860
-just room-deploy sdsc-ordes/rete-lab-room   # stage _space/ and upload it; hf auth login first
+just room-login                         # once: a Hugging Face token that may write to the Space
+just room-deploy sdsc-ordes/rete-lab-room   # stage _space/ and upload it
 ```
 
 Docker Spaces need a paid Hugging Face plan (PRO, Team or Enterprise). A Space on free CPU sleeps after
