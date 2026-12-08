@@ -10,6 +10,7 @@ src/site/.vitepress/dist/
 
 # build output
 _site/
+_space/
 src/data/build/
 
 # python

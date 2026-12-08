@@ -1,0 +1,43 @@
+---
+title: RETE lab room server
+sdk: docker
+app_port: 7860
+pinned: false
+license: apache-2.0
+short_description: Shared sections for the class room of the RETE lab
+---
+
+# RETE lab room server
+
+Yjs WebSocket server for the class room of the [RETE lab](https://sdsc-ordes.github.io/rdf-training/lab/):
+participants of the knowledge graph course co-edit Turtle data, SHACL shapes and SPARQL queries.
+The sync protocol is y-websocket's; `app.mjs` adds an Origin allow-list, room names, limits and
+dropping idle rooms. Rooms live in memory only: a restart empties them, and the labs still open send
+their copy back when they reconnect.
+
+| Path | Answer |
+|---|---|
+| `/` | a page saying the server is awake |
+| `/health` | `{"status":"ok","rooms":n,"clients":n}` |
+| `/<room>` | the WebSocket of a room (3 to 48 lower-case letters, digits and dashes) |
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PORT`, `HOST` | `7860`, `0.0.0.0` | where to listen; `PORT=0` picks a free port |
+| `ROOM_ORIGINS` | `https://sdsc-ordes.github.io,http://localhost:*,http://127.0.0.1:*` | browser origins allowed to connect; `:*` is any port |
+| `ROOM_ALLOW_FILE` | unset | `1` also lets labs opened from disk connect |
+| `ROOM_MAX_ROOMS` | `100` | rooms at once; one more is refused with close code 4429 |
+| `ROOM_MAX_CLIENTS` | `80` | people in a room |
+| `ROOM_IDLE_HOURS` | `24` | a room nobody joined for this long is dropped |
+
+From the repository root:
+
+```sh
+just room-setup                         # npm ci of this folder
+just test-js                            # tests, with the client's
+just room-serve                         # ws://localhost:7860
+just room-deploy sdsc-ordes/rete-lab-room   # stage _space/ and upload it; hf auth login first
+```
+
+Docker Spaces need a paid Hugging Face plan (PRO, Team or Enterprise). A Space on free CPU sleeps after
+48 hours without visits: open its page before a class to wake it. Each upload restarts the Space.

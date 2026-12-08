@@ -14,6 +14,7 @@ shell:
 setup:
     uv sync --locked
     npm ci
+    just room-setup
 
 # Format Python code.
 format:
@@ -72,5 +73,35 @@ rete:
 check-rete *args:
     node src/rete/check-lab.mjs {{args}}
 
+# Install the room server's packages from its own lockfile.
+room-setup:
+    npm ci --prefix src/room/server
+
+# Run the JavaScript tests of the class room: text binding, class graph, room client and server.
+test-js:
+    node --test 'src/room/client/*.test.mjs' 'src/room/server/*.test.mjs'
+
+# Run the room server here, on ws://localhost:7860; labs opened from disk may join.
+room-serve:
+    ROOM_ALLOW_FILE=1 node src/room/server/main.mjs
+
+# Build the room server image with podman, from the folder staged for the Space.
+room-image: room-space
+    podman build -t rete-lab-room _space
+
+# Stage the Hugging Face Space in _space/: the server, its lockfile, the Dockerfile and the Space card.
+room-space:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    rm -rf _space
+    mkdir -p _space
+    cp src/room/server/{package.json,package-lock.json,app.mjs,main.mjs,README.md} _space/
+    cp tools/images/room.Containerfile _space/Dockerfile
+
+# Log in first with `hf auth login`. An upload restarts the Space and empties its rooms.
+# Upload _space/ to a Hugging Face Space, e.g. sdsc-ordes/rete-lab-room; never during a class.
+room-deploy space: room-space
+    uvx --from 'huggingface_hub>=1,<2' hf upload {{space}} _space . --repo-type space --commit-message "Deploy the room server"
+
 # Run every check CI runs.
-check: lint test cross-check build check-slides check-rete
+check: lint test test-js cross-check build check-slides check-rete
