@@ -1,8 +1,9 @@
-// Assemble docs/index.html: the template src/rete/lab.html with the rete engine, the recipe graph,
-// the course queries, the starters and prompts of the hands-on and a world outline inlined, so the page
-// works from any host or from disk.
+// Assemble docs/index.html: the template src/rete/lab.html with the rete engine, the class room client,
+// the recipe graph, the course queries, the starters and prompts of the hands-on and a world outline inlined,
+// so the page works from any host or from disk.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { buildSync } from 'esbuild'
 import { feature } from 'topojson-client'
 
 const root = new URL('../..', import.meta.url).pathname
@@ -11,6 +12,22 @@ const mod = (...parts) => readFileSync(join(root, 'node_modules', ...parts), 'ut
 
 const engine = mod('rete-graph/dist/rete-graph.min.js')
 const { version } = JSON.parse(mod('rete-graph/package.json'))
+
+// The class room client (src/room/client) with Yjs and y-websocket, as one script that sets `labRoom`.
+// It opens a connection only when someone joins a room.
+const roomClient = buildSync({
+  entryPoints: [join(root, 'src/room/client/room.mjs')],
+  bundle: true,
+  format: 'iife',
+  globalName: 'labRoom',
+  platform: 'browser',
+  target: 'es2022',
+  minify: true,
+  write: false,
+}).outputFiles[0].text
+// The room server the lab offers; ROOM_SERVER overrides it, and #server= in the lab's address does too.
+// Empty until the Hugging Face Space exists: the join dialog then asks for the server address.
+const roomServer = process.env.ROOM_SERVER ?? ''
 
 const prefixes = Object.fromEntries([...read('src/data/prefixes.ttl').matchAll(/@prefix (\w+):\s*<([^>]+)>/g)].map((m) => [m[1], m[2]]))
 
@@ -178,6 +195,7 @@ const data = {
   promptFix,
   promptGenerate,
   kgName: 'Recipes',
+  roomServer,
   kg: readFileSync(join(root, 'docs/data/recipes.rete')).toString('base64'),
 }
 
@@ -185,5 +203,6 @@ const data = {
 const html = read('src/rete/lab.html')
   .replace('__LAB_DATA__', () => JSON.stringify(data).replace(/</g, '\\u003c'))
   .replace('__RETE_ENGINE__', () => engine.replace(/<\/script/gi, '<\\/script'))
+  .replace('__ROOM_CLIENT__', () => roomClient.replace(/<\/script/gi, '<\\/script'))
 writeFileSync(join(root, 'docs/index.html'), html)
-console.log(`docs/index.html: ${(html.length / 1048576).toFixed(1)} MB, rete-graph ${version}, ${examples.length} queries, ${buggy.length} broken files, world outline ${(world.length / 1024).toFixed(0)} KB`)
+console.log(`docs/index.html: ${(html.length / 1048576).toFixed(1)} MB, rete-graph ${version}, room client ${(roomClient.length / 1024).toFixed(0)} KB, ${examples.length} queries, ${buggy.length} broken files, world outline ${(world.length / 1024).toFixed(0)} KB`)
