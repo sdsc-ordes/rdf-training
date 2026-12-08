@@ -64,11 +64,12 @@ def render(deck: Path) -> str:
         items = []
         for label in page:
             ref = refs[label]
-            url = html.escape(ref["url"])
-            items.append(
-                f"  <li><b>{html.escape(label)}</b> · {html.escape(ref['text'])} "
-                f'<a href="{url}">{url.removeprefix("https://").removeprefix("http://")}</a></li>'
-            )
+            # An internal source, such as a project presentation, has no URL.
+            link = ""
+            if "url" in ref:
+                url = html.escape(ref["url"])
+                link = f' <a href="{url}">{url.removeprefix("https://").removeprefix("http://")}</a>'
+            items.append(f"  <li><b>{html.escape(label)}</b> · {html.escape(ref['text'])}{link}</li>")
         note = "\n\n<!--\nGenerated from src/slides/references.toml: just refs\n-->" if n == 1 else ""
         slides.append(
             f'---\nclass: references\n---\n\n# {title}\n\n<ul class="refs">\n' + "\n".join(items) + f"\n</ul>{note}\n"
@@ -77,8 +78,9 @@ def render(deck: Path) -> str:
 
 
 def urls() -> str:
-    """Map each label to its URL, as JSON for the source links on the slides."""
-    return json.dumps({label: ref["url"] for label, ref in references().items()}, indent=2, ensure_ascii=False) + "\n"
+    """Map each label that has a URL to it, as JSON for the source links on the slides."""
+    links = {label: ref["url"] for label, ref in references().items() if "url" in ref}
+    return json.dumps(links, indent=2, ensure_ascii=False) + "\n"
 
 
 def decks() -> list[Path]:
