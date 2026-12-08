@@ -29,6 +29,9 @@ jobs:
       - run: npm ci
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      # the room server has its own lockfile; check-rete runs it for the class room checks
+      - run: just room-setup
+      - run: just test-js
       - run: just cross-check
       - run: just build
       - run: npx playwright install --with-deps chromium

@@ -25,8 +25,8 @@ const roomClient = buildSync({
   minify: true,
   write: false,
 }).outputFiles[0].text
-// The room server the lab offers; ROOM_SERVER overrides it, and #server= in the lab's address does too.
-// Empty until the Hugging Face Space exists: the join dialog then asks for the server address.
+// The room server the lab offers, from ROOM_SERVER (in CI, the repository variable of that name);
+// #server= in the lab's address overrides it. When empty, the join dialog asks for the address.
 const roomServer = process.env.ROOM_SERVER ?? ''
 
 const prefixes = Object.fromEntries([...read('src/data/prefixes.ttl').matchAll(/@prefix (\w+):\s*<([^>]+)>/g)].map((m) => [m[1], m[2]]))
