@@ -41,3 +41,7 @@ src: ./parts/03-vote.md
 ---
 src: ./parts/09-democrasci.md
 ---
+
+---
+src: ./parts/12-mobiko.md
+---

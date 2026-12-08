@@ -281,6 +281,9 @@ url = "https://doi.org/10.14778/3579075.3579078"
 text = "J. Rayfield. BBC World Cup 2010 dynamic semantic publishing. BBC Internet Blog, 12 July 2010."
 url = "https://www.bbc.co.uk/blogs/bbcinternet/2010/07/bbc_world_cup_2010_dynamic_sem.html"
 
+["Remlinger 2026"]
+text = "C. Remlinger. Mobiko: enhanced Q&A in biodiversity using knowledge graphs. SDSC project presentation, 17 November 2026 (internal)."
+
 ["RECOVERY 2022"]
 text = "RECOVERY Collaborative Group. Baricitinib in patients admitted to hospital with COVID-19 (RECOVERY). The Lancet 400(10349), 2022."
 url = "https://doi.org/10.1016/S0140-6736(22)01109-6"
