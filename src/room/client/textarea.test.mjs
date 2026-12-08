@@ -105,8 +105,11 @@ test('two people end with the same text in both textareas and both docs', () => 
   }), { numRuns: 300 })
 })
 
+// Only a undoes here: when b undoes deleting a's text, Yjs adds that text back as b's, beyond a's undo.
+const stepsUndoneByA = steps.map((s) => s.filter(([who, [kind]]) => !(who === 'b' && kind === 'undo')))
+
 test('undo takes back only your own typing', () => {
-  fc.assert(fc.property(steps, (s) => {
+  fc.assert(fc.property(stepsUndoneByA, (s) => {
     const { a, b } = play(s)
     for (let i = 0; i < 100; i++) a.binding.undo()
     deliver(a, b)
