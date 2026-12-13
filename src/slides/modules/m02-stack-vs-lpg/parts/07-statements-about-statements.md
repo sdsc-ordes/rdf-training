@@ -5,7 +5,7 @@ class: no-prefixes nerd
 
 # Statements about statements
 
-"Alice rated Rösti 5 stars", four ways:
+<p class="stmt-lead">A property graph keeps the stars on the edge, <code>-[:RATED {stars: 5}]-></code>; RDF has four ways:</p>
 
 <div class="sdsc-features stmt-cards">
 <div class="sdsc-feature">
@@ -63,6 +63,7 @@ ex:r1 rdf:subject person:alice ;
 <p class="fine">Sources: Noy & Rector 2006 · W3C RDF 1.1 Concepts · W3C RDF Schema 1.1 · W3C RDF 1.2</p>
 
 <!--
+Context: the previous slide showed the gap. A triple has three slots, so a fact about the triple itself (stars, confidence, source, date) needs one of these patterns.
 Extra node (the "n-ary relation" pattern): the rating is a thing with its own properties. Works in every RDF tool today.
 Drawback: no standard link to the triple it describes; each project invents its own terms (ex:by, ex:of).
 Wikidata uses it for every statement: a statement node holds the value, qualifiers such as pq:P585 (point in time) and references (prov:wasDerivedFrom).

@@ -22,29 +22,28 @@ food:gruyere a rec:HardCheese .
 
 ::right::
 
-## OWL: property chains
+## OWL: inverse properties
 
 ```turtle
-rec:grownIn owl:propertyChainAxiom
-    ( rec:grownIn schema:containedInPlace ) .
-food:fuji-apple rec:grownIn wd:Q29 .      # Spain
-wd:Q29 schema:containedInPlace wd:Q46 .   # Europe
+rec:usedIn owl:inverseOf rec:hasIngredient .
+recipe:caesar-salad
+    rec:hasIngredient food:worcestershire-sauce .
 
-# Inferred: food:fuji-apple rec:grownIn wd:Q46 .
+# Inferred: food:worcestershire-sauce
+#     rec:usedIn recipe:caesar-salad .
 ```
 
 ::bottom::
 
 - RDFS also infers from subproperties, domain and range
-- OWL adds inverse and transitive properties, equivalence, disjointness and cardinality
+- OWL also has transitive properties, equivalence, disjointness and cardinality
 - A reasoner adds facts and rejects no data; SHACL checks data, and SHACL rules can infer many of the same facts (module 4)
 
 <p class="fine">Sources: W3C RDF 1.1 Semantics · W3C OWL 2 Overview</p>
 
 <!--
-The chain reads: if X is grown in Y, and Y is contained in Z, then X is grown in Z. Applied again, it climbs any depth of places.
-"Which ingredients are grown in Europe?" then needs no knowledge of which countries are in Europe at query time.
-Checked with the owlrl reasoner (OWL 2 RL rule prp-spo2).
-You can also follow the hierarchy at query time with a property path (a/rdfs:subClassOf*),
+The inverse lets a query start from either side: "which recipes use Worcestershire sauce?" follows rec:usedIn from the sauce.
+Checked with the owlrl reasoner (OWL 2 RL rule prp-inv2).
+You can also follow the hierarchy at query time with a property path (a/rdfs:subClassOf*), or an edge backwards with ^rec:hasIngredient,
 which is what our hands-on queries do: no reasoner needed.
 -->

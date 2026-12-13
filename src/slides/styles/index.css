@@ -34,12 +34,7 @@
 .caveat { background: #FDECEA; border-left: 0.22rem solid #C62828; padding: 0.5rem 0.9rem; margin: 0.8rem 0; font-size: 0.85rem; }
 html.dark .caveat { background: #3A1E1E; border-left-color: #E57373; }
 
-/* Where the terms fit: nested boxes, left half kinds of, right half parts of. */
-.terms { display: grid; grid-template-columns: 2fr auto 3fr; gap: 0.8rem; align-items: start; margin-top: 0.6rem; font-size: 0.85rem; }
-.terms-head { margin: 0 0 0.4rem; font-family: var(--sdsc-font-heading); font-weight: 600; color: var(--sdsc-content-heading); }
-.terms-head span { font-family: var(--sdsc-font-body); font-weight: 400; color: var(--sdsc-text-grey); font-size: 0.8rem; }
-.terms-arrow { align-self: start; margin-top: 6rem; padding: 0 0.9rem 0.25rem 0.2rem; position: relative; border-bottom: 2px solid var(--sdsc-primary); color: var(--sdsc-primary); }
-.terms-arrow::after { content: ""; position: absolute; right: -2px; bottom: -6px; border-left: 9px solid var(--sdsc-primary); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+/* Nested boxes: a box inside a box is a kind of it or a part of it. */
 .terms-row { display: grid; grid-template-columns: 2fr 3fr; gap: 0.5rem; align-items: start; }
 .tbox { padding: 0.3rem 0.6rem 0.4rem; margin-top: 0.3rem; border-radius: 0.35rem; line-height: 1.3; }
 .tbox b { font-family: var(--sdsc-font-heading); font-weight: 600; color: var(--sdsc-content-heading); }
@@ -472,3 +467,39 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 .timeline > div::before { content: ""; position: absolute; top: 0.12rem; left: 0; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--sdsc-primary); }
 .timeline b { display: block; font-family: var(--sdsc-font-heading); font-weight: 600; color: var(--sdsc-content-heading); }
 .timeline span { display: block; margin-top: 0.15rem; font-size: 0.74rem; line-height: 1.35; color: var(--sdsc-text-grey); }
+/* A prefix and the part of the IRI it stands for, marked alike. */
+.pfx-demo code { font-size: 0.78em; }
+.pfx-demo mark { padding: 0 0.1em; border-radius: 0.15em; background: var(--sdsc-light-blue-bg); color: inherit; }
+/* IRI rules: five rules in two columns; style choices in one column. */
+.iri-rules.five { grid-template-rows: repeat(3, auto); }
+.iri-rules.style { grid-template-rows: none; grid-auto-flow: row; margin-top: 1.4rem; }
+/* Anatomy of an IRI: each part underlined in a colour, a legend names the parts. */
+.iri-anatomy { margin-top: 1.2rem; }
+.slidev-layout .iri-anatomy p.iri-line { margin: 0 0 0.7rem; }
+.slidev-layout .iri-line > code { padding: 0; background: none; font-size: 1rem; }
+.iri-line span { padding-bottom: 0.1rem; border-bottom: 0.22rem solid; }
+.iri-line .s1 { border-color: var(--voc-1); } .iri-line .s2 { border-color: var(--voc-2); } .iri-line .s3 { border-color: var(--voc-3); } .iri-line .s4 { border-color: var(--voc-4); }
+.iri-line .s123 { border-image: linear-gradient(90deg, var(--voc-1), var(--voc-2), var(--voc-3)) 1; }
+.iri-line small { margin-left: 1rem; font-size: 0.72rem; color: var(--sdsc-text-grey); }
+.iri-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 0.2rem; font-size: 0.78rem; }
+.iri-legend i { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.4rem; border-radius: 0.15rem; vertical-align: -0.1rem; }
+.iri-legend i.s1 { background: var(--voc-1); } .iri-legend i.s2 { background: var(--voc-2); } .iri-legend i.s3 { background: var(--voc-3); } .iri-legend i.s4 { background: var(--voc-4); }
+/* What a knowledge graph contains: the listing on the left, the nested parts on the right. */
+.kg-parts { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.2rem; align-items: start; margin-top: 0.4rem; }
+.slidev-layout .kg-parts pre { margin: 0; }
+.kg-boxes { font-size: 0.85rem; }
+/* Where a knowledge graph is stored: the two kinds of graph database side by side, with larger logos. */
+.tbox.store { margin-top: 1rem; font-size: 0.95rem; }
+.store .terms-row { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.store .tbox-logos { gap: 0.6rem; margin-top: 0.6rem; }
+.store .tbox-logos img { height: 2.2rem; max-width: 6rem; }
+.slidev-layout p.store-note { margin-top: 1.2rem; font-size: 0.9rem; }
+/* Languages and vocabularies: one example triple per row, grouped by what the terms describe. */
+.slidev-layout table.vocab-table tr.grp td { padding-top: 0.45rem; background: var(--sdsc-background-alt); font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--sdsc-text-grey); }
+.slidev-layout table.vocab-table code { font-size: 0.68rem; }
+/* Statements about statements: the property-graph edge that RDF has to match. */
+.slidev-layout p.stmt-lead { margin: 0.2rem 0 0.4rem; font-size: 0.85rem; }
+.stmt-lead code { font-size: 0.75rem; }
+/* A show-of-hands poll above a slide's content. */
+.slidev-layout p.poll { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.8rem; font-size: 0.85rem; color: var(--sdsc-text-grey); }
+.poll span { padding: 0.1rem 0.6rem; border: 1px solid var(--sdsc-primary); border-radius: 999px; color: var(--sdsc-content-heading); }
