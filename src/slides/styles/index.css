@@ -511,6 +511,20 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 .slidev-layout p.we-dont { position: relative; margin: 0.6rem 0 0; padding-left: 1.1rem; font-size: 0.78rem; }
 .we-dont::before { content: "\2717"; position: absolute; left: 0; font-weight: 700; color: var(--rule-no); }
 .we-dont code { text-decoration: line-through; text-decoration-color: var(--rule-no); }
+/* Large knowledge graphs: sizes as bars to scale, with what each graph is used for. */
+.big-kgs { --bar-base: #B5B5B5; }
+html.dark .big-kgs { --bar-base: #5E5E5E; }
+.big-kgs td small { display: block; font-size: 0.66rem; color: var(--sdsc-text-grey); }
+.slidev-layout .big-kgs td.sz { width: 13rem; font-weight: 600; white-space: nowrap; }
+.big-kgs td.sz > span { display: inline-block; width: 6.5rem; margin-right: 0.5rem; vertical-align: middle; }
+.big-kgs td.sz i { display: block; min-width: 2px; height: 0.8rem; border-radius: 0 3px 3px 0; background: var(--bar-base); }
+.big-kgs tr.hl td.sz i { background: var(--sdsc-primary); }
+.sdsc-kpis.big-kpis { gap: 1.4rem; margin-top: 0.9rem; }
+.big-kpis .sdsc-kpi b { font-size: 1.6rem; }
+.big-kpis .sdsc-kpi span { margin-top: 0.3rem; font-size: 0.75rem; }
+/* Live query demo: the query on the left, the steps on the right. */
+.live-demo { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.4rem; align-items: start; margin-top: 0.6rem; --slidev-code-font-size: 0.62rem; }
+.slidev-layout .live-demo ol { font-size: 0.9rem; }
 /* Opening an IRI: the IRI, then the two answers it gives, each a link to open live. */
 .iri-open { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: center; margin-top: 0.4rem; }
 .iri-open a { display: block; padding: 0.3rem 0.6rem; border: 1px solid var(--sdsc-primary); border-radius: 0.3rem; background: var(--sdsc-light-blue-bg); font-family: var(--sdsc-font-mono); font-size: 0.7rem; color: var(--sdsc-content-heading); text-decoration: none; }
