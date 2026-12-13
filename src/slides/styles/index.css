@@ -503,3 +503,11 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 /* A show-of-hands poll above a slide's content. */
 .slidev-layout p.poll { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.8rem; font-size: 0.85rem; color: var(--sdsc-text-grey); }
 .poll span { padding: 0.1rem 0.6rem; border: 1px solid var(--sdsc-primary); border-radius: 999px; color: var(--sdsc-content-heading); }
+/* Worked example before hands-on 2: a question, its data, its terms. */
+.slidev-layout p.we-q { margin: 0 0 0.3rem; font-size: 0.85rem; }
+.we-q b { display: inline-block; margin-right: 0.5rem; padding: 0 0.45rem; border-radius: 0.25rem; background: var(--sdsc-secondary); color: var(--sdsc-text-on-dark); font-size: 0.72rem; }
+.slidev-layout p.we-step { margin: 0.5rem 0 0; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sdsc-text-grey); }
+.slidev-layout p.we-reuse { margin: 0.3rem 0 0; font-size: 0.8rem; }
+.slidev-layout p.we-dont { position: relative; margin: 0.6rem 0 0; padding-left: 1.1rem; font-size: 0.78rem; }
+.we-dont::before { content: "\2717"; position: absolute; left: 0; font-weight: 700; color: var(--rule-no); }
+.we-dont code { text-decoration: line-through; text-decoration-color: var(--rule-no); }
