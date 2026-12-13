@@ -298,5 +298,15 @@ minutes: 10
 </div>
 
 ---
+layout: section
+---
+
+# Backup
+
+---
+src: ./shared/iri-anatomy.md
+---
+
+---
 src: ./references/full-day.md
 ---

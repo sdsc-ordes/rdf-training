@@ -23,10 +23,6 @@ src: ./parts/11-iri-patterns.md
 ---
 
 ---
-src: ./parts/16-iri-style.md
----
-
----
 src: ./parts/04-turtle.md
 ---
 

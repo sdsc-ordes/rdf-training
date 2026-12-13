@@ -511,3 +511,14 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 .slidev-layout p.we-dont { position: relative; margin: 0.6rem 0 0; padding-left: 1.1rem; font-size: 0.78rem; }
 .we-dont::before { content: "\2717"; position: absolute; left: 0; font-weight: 700; color: var(--rule-no); }
 .we-dont code { text-decoration: line-through; text-decoration-color: var(--rule-no); }
+/* Opening an IRI: the IRI, then the two answers it gives, each a link to open live. */
+.iri-open { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: center; margin-top: 0.4rem; }
+.iri-open a { display: block; padding: 0.3rem 0.6rem; border: 1px solid var(--sdsc-primary); border-radius: 0.3rem; background: var(--sdsc-light-blue-bg); font-family: var(--sdsc-font-mono); font-size: 0.7rem; color: var(--sdsc-content-heading); text-decoration: none; }
+.iri-open a:hover { background: var(--sdsc-primary); color: var(--sdsc-text-on-dark); }
+.iri-open a small { display: block; font-family: var(--sdsc-font-body); font-size: 0.66rem; color: inherit; opacity: 0.75; }
+.iri-open .to { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 0.5rem; align-items: center; }
+.iri-open .to > span { font-size: 0.68rem; color: var(--sdsc-text-grey); }
+.iri-open .to > span::after { content: " \2192"; }
+/* Hands-on 1 answer in plain words: ten triples in two columns of pills. */
+.answer-triples { display: grid; grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 0 2rem; margin-top: 1rem; }
+.answer-triples .spo { margin: 0.45rem 0; font-size: 0.78rem; }

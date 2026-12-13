@@ -36,7 +36,7 @@ minutes: 2
 <p class="fine">Sources: W3C Cool URIs 2008 · schema.org style guide</p>
 
 <!--
-These are choices of style: either option works if the project sticks to it. The rules on the previous slide hold for every project.
+These are choices of style: either option works if the project sticks to it. The rules on "Rules for IRIs" hold for every project.
 The prefix food: stands for everything up to and including food/; food:fuji-apple is the whole IRI.
 Data apart from terms: vocabulary and data differ in size, owner and pace of change. This course uses /id/ for data and /vocab/ for terms.
 Readable or opaque: a readable IRI is wrong once the name changes; Wikidata's Q-numbers never need to. A middle way: build the IRI from a stable key such as a database ID.

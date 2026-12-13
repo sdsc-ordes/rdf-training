@@ -34,23 +34,16 @@ minutes: 3
 
 <div v-click class="popup side-quest iri-popup">
 <p><b>Opening an IRI</b></p>
-
-```mermaid {scale: 0.5}
-graph LR
-  I["wikidata.org/entity/Q29"] -->|browser| P["wikidata.org/wiki/Q29<br/>web page"]
-  I -->|RDF tool| T["…/EntityData/Q29.ttl<br/>Turtle"]
-```
-
-<p><code>owl:imports</code> loads an ontology the same way</p>
-
-```mermaid {scale: 0.5}
-graph LR
-  O["owl:imports<br/>purl.org/dc/terms/"] -->|redirect| D["dublincore.org/…<br/>dublin_core_terms.ttl"]
-```
-
+<div class="iri-open">
+  <a class="from" href="https://www.wikidata.org/entity/Q29" target="_blank">wikidata.org/entity/Q29</a>
+  <div class="to">
+    <span>browser</span><a href="https://www.wikidata.org/entity/Q29" target="_blank">wikidata.org/wiki/Q29<small>web page ↗</small></a>
+    <span>RDF tool</span><a href="https://www.wikidata.org/wiki/Special:EntityData/Q29.ttl?flavor=simple" target="_blank">…/EntityData/Q29.ttl<small>the triples behind it ↗</small></a>
+  </div>
+</div>
 </div>
 
-<p class="fine">Sources: W3C Cool URIs 2008 · Berners-Lee 1998 · Berners-Lee 2006 · w3id.org · W3C OWL 2 Structural Spec</p>
+<p class="fine">Sources: W3C Cool URIs 2008 · Berners-Lee 1998 · Berners-Lee 2006 · w3id.org</p>
 
 <!--
 Ordered by how much it costs to get the rule wrong: a changed IRI breaks every link to it, elsewhere too; an IRI that does not resolve yet can be fixed later.
@@ -63,11 +56,10 @@ Ordered by how much it costs to get the rule wrong: a changed IRI breaks every l
    Spain has a capital (Madrid) and a population. With one IRI for both, the graph would say that Spain is licensed CC0.
    DBpedia does the same: /resource/Berlin, /page/Berlin, /data/Berlin.ttl.
    On click, the popup: the server redirects (HTTP 303, "See Other") and picks the target from what the client asks for: HTML or Turtle.
-   owl:imports works the same way. OWL 2 says an ontology document SHOULD be accessible via its ontology IRI over HTTP, and imports retrieve it from there.
-   Dublin Core: purl.org/dc/terms/ goes through purl.org (a redirect service, now run by the Internet Archive) to dublincore.org,
-   which sends Turtle to tools and HTML to browsers. The hosting moved; the IRI that ontologies import stayed the same.
-   Importing an ontology IRI gets the current release; importing a version IRI (owl:versionIRI) pins one release.
+   Both boxes are links. "browser" opens the IRI itself, so the redirect to the web page happens live. "RDF tool" opens the Turtle the same IRI gives a program
+   (flavor=simple: only the main statements, about 5,000 lines; Chrome shows it as text, Firefox may download it). In a terminal:
+   curl -L -H "Accept: text/turtle" https://www.wikidata.org/entity/Q29
 5. Opening the IRI returns a description: HTML for people, RDF for programs (Linked Data rule 3). The DBpedia IRI does both; the URN names a book but cannot be opened.
    The course IRIs do not resolve yet: GitHub Pages cannot redirect.
-Style choices (data apart from terms, readable or opaque, naming) are on the next slide.
+Style choices (data apart from terms, readable or opaque, naming) are on the backup slide "Anatomy of an IRI" at the end of the deck.
 -->

@@ -29,8 +29,34 @@ How do you write the date so a computer can compare it?
 -->
 
 ---
+minutes: 2
+---
 
 # One possible answer
+
+<div class="answer-triples">
+<Triple s="Robin" p="job title" o="data engineer" literal />
+<Triple s="Robin" p="loves" o="apples" />
+<Triple s="Robin" p="loves" o="Fuji apples" />
+<Triple s="Fuji apples" p="grown in" o="Spain" />
+<Triple s="Fuji apples" p="grown in" o="France" />
+<Triple s="Spain" p="is in" o="Europe" />
+<Triple s="France" p="is in" o="Europe" />
+<Triple s="RDF course" p="taught by" o="Robin" />
+<Triple s="RDF course" p="takes place in" o="Zurich" />
+<Triple s="RDF course" p="starts on" o="12 March 2025" literal />
+</div>
+
+<!--
+The answer in plain words first: ten triples. Pills are things, dashed boxes are values.
+Ask: which objects did you make a thing, and which a value? Is "Fuji apples" a thing? Is "data engineer"?
+Things can be the subject of more triples (Spain is in Europe); values cannot. That is the test.
+Next slide: the same answer in Turtle, with names from schema.org and Wikidata.
+-->
+
+---
+
+# The same answer in Turtle
 
 ```turtle
 @prefix ex: <http://example.org/> .
