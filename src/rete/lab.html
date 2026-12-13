@@ -33,6 +33,8 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--primary-soft); outline-offset: 1px; }
 
 .app { --side: 264px; --edit: minmax(300px, .87fr); display: grid; grid-template-columns: var(--side) var(--edit) minmax(280px, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100vh; }
+/* Create KG is mostly typing, and the drawing scales to any width: the editor gets the larger share there */
+.app[data-mode=create] { --edit: minmax(320px, 1.2fr); }
 .app.collapsed { --side: 0px; }
 .app.collapsed .side { display: none; }
 .pane.side { grid-column: 1; } .pane.edit { grid-column: 2; } .pane.res { grid-column: 3; position: relative; }
@@ -68,6 +70,8 @@ button { cursor: pointer; }
 .side::-webkit-scrollbar { width: 8px; background: transparent; }
 .side::-webkit-scrollbar-thumb { background: rgba(255,255,255,.32); border-radius: 4px; }
 .side::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.5); }
+/* the first step on each tab, above everything else in its sidebar */
+.side .first { margin: 14px 16px 4px; padding-left: 9px; border-left: 3px solid #90CA42; font-size: 12.5px; line-height: 1.4; color: #E6E7F5; }
 .side h2, .side summary { margin: 14px 16px 6px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #C2C5E0; font-weight: 600; }
 .ds { list-style: none; margin: 0; padding: 0 8px; }
 .ds li { display: grid; grid-template-columns: 1fr auto; gap: 0 2px; align-items: center; border-radius: 6px; }
@@ -101,7 +105,8 @@ button { cursor: pointer; }
 
 /* home */
 .pane.home { grid-column: 1 / -1; overflow-y: auto; border: 0; }
-.home-in { max-width: 880px; margin: 0 auto; padding: 44px 24px 56px; }
+/* width: 100%, since auto margins in a flex column would shrink the page to its longest line */
+.home-in { width: 100%; max-width: 880px; margin: 0 auto; padding: 44px 24px 56px; }
 .home h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.15; color: var(--primary); }
 .home h2 { margin: 30px 0 6px; font-size: 19px; }
 .home p { margin: 8px 0; max-width: 72ch; }
@@ -116,6 +121,16 @@ button { cursor: pointer; }
 .go { margin-top: auto; align-self: flex-start; background: var(--primary); color: var(--bg); border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; }
 .go:hover { filter: brightness(1.1); }
 .home .links { margin-top: 16px; }
+/* Welcome: a small drawing of the page, to point at when introducing it */
+.tour { display: grid; grid-template-columns: 1fr 1.5fr 1.5fr; grid-template-rows: auto minmax(64px, 1fr) auto; margin-top: 12px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: 13px; line-height: 1.4; }
+.tour > div { padding: 9px 12px; }
+.tour .p-bar { grid-column: 1 / -1; background: var(--navy); color: #fff; }
+.tour .p-side { grid-row: 2 / 4; background: linear-gradient(160deg, var(--navy), var(--navy-2)); color: #fff; }
+.tour .p-ed { background: var(--bg); border-right: 1px solid var(--border); }
+.tour .p-st { background: var(--bg-alt); border-top: 1px solid var(--border); border-right: 1px solid var(--border); }
+.tour .p-res { grid-column: 3; grid-row: 2 / 4; background: var(--sea); }
+.tour .num { display: inline-grid; place-items: center; width: 19px; height: 19px; margin-right: 6px; border-radius: 50%; background: #90CA42; color: #14132B; font: 700 11.5px var(--sans); }
+@media (max-width: 600px) { .tour { grid-template-columns: 1fr; grid-template-rows: none; } .tour .p-side, .tour .p-res { grid-row: auto; grid-column: auto; } .tour .p-ed, .tour .p-st { border-right: 0; } }
 
 /* Create KG sidebar */
 .mine { margin: 0 16px; }
@@ -184,6 +199,9 @@ dialog .chip { display: inline-flex; align-items: center; gap: 4px; background: 
 dialog .chip button { border: 0; background: none; color: var(--muted); padding: 0 5px; border-radius: 50%; }
 dialog .chip button:hover { color: var(--err); }
 dialog .hint { font-size: 11.5px; color: var(--muted); }
+dialog .hint.full { grid-column: 1 / -1; margin: 0; }
+dialog .hint a { color: var(--primary); }
+dialog .f b .opt { font-weight: 400; color: var(--muted); }
 dialog .newq { display: grid; gap: 5px; border: 1px dashed var(--border); border-radius: 6px; padding: 8px; }
 dialog .newq div { display: flex; gap: 6px; justify-content: flex-end; }
 /* the card as a reader sees it */
@@ -375,13 +393,14 @@ a.iri:hover { text-decoration: underline; }
     <div id="side-room" hidden></div>
 
     <div id="side-create" hidden>
+      <p class="first">Press a starter, then write in the editor. The drawing on the right follows as you type.</p>
       <h2 class="adv">Your graph</h2>
       <div class="mine adv"><b id="my-name">My graph</b><small id="my-meta">Not built yet.</small></div>
 
       <h2>Start from</h2>
       <div class="acts">
         <button class="btn" id="d-h1" type="button" title="Hands-on 1: prefixes, the three sentences and one example triple">Hands-on 1</button>
-        <button class="btn" id="d-h2" type="button" title="Hands-on 2: a starter model with one class and one property">Hands-on 2</button>
+        <button class="btn" id="d-h2" type="button" title="Hands-on 2: a starter with one recipe and the terms it uses">Hands-on 2</button>
         <button class="btn" id="d-new" type="button">New empty graph</button>
         <button class="btn" id="d-example-ttl" type="button" title="Replace the text with a recipe in Turtle">Turtle example</button>
         <button class="btn" id="d-course" type="button" title="Replace the text with the whole recipe graph of the course: ontology, value lists and instance data">Course recipe graph</button>
@@ -409,6 +428,7 @@ a.iri:hover { text-decoration: underline; }
     </div>
 
     <div id="side-validate" hidden>
+      <p class="first">Choose the graph, keep or change the shapes in the editor, then press <b>Validate</b>.</p>
       <h2>Graph to validate</h2>
       <div class="acts"><select id="v-target" aria-label="Graph to validate"></select></div>
 
@@ -428,6 +448,7 @@ a.iri:hover { text-decoration: underline; }
     </div>
 
     <div id="side-query">
+    <p class="first">Pick a query below, guess its answer, then press <b>Run</b>.</p>
     <h2>Graphs in memory</h2>
     <ul class="ds" id="datasets"></ul>
 
@@ -477,6 +498,14 @@ a.iri:hover { text-decoration: underline; }
           <button class="go" id="go-query" type="button">Query the recipe graph →</button>
         </article>
       </div>
+      <h2>How the page works</h2>
+      <div class="tour" id="tour" aria-label="Parts of the page">
+        <div class="p-bar"><span class="num">1</span><b>Tabs</b> to switch between Create KG, Validate KG, Query KG and the Guide. <b>Class room</b> (top right) joins a room to write with others, one room per table.</div>
+        <div class="p-side"><span class="num">2</span><b>Sidebar:</b> where to start. Starters, graphs and example queries.</div>
+        <div class="p-ed"><span class="num">3</span><b>Editor:</b> write Turtle, SHACL shapes or SPARQL.</div>
+        <div class="p-st"><span class="num">4</span><b>Status line:</b> valid or not, and on which line.</div>
+        <div class="p-res"><span class="num">5</span><b>Result:</b> the drawing, the tables, the report or the answer. Create KG draws as you type; Validate and Run wait until you press them (Ctrl+Enter).</div>
+      </div>
       <div class="adv">
       <h2>The engine: rete</h2>
       <p><a href="https://github.com/caviri/rete" target="_blank" rel="noopener">rete</a> (Latin for “net”) stores a whole RDF graph in one immutable <code>.rete</code> file: the term dictionary, the sorted triple indexes and a dataset card. Put the file on any static host and clients run SPARQL against it where it sits, the idea of Parquet or PMTiles applied to RDF graphs.</p>
@@ -511,10 +540,11 @@ a.iri:hover { text-decoration: underline; }
 
 <h3>Hands-on 2 · Model the recipe domain <button class="go" data-go="create" type="button">Create KG →</button></h3>
 <ol>
-  <li>In <b>Create KG</b>, press <b>Hands-on 2</b> under <b>Start from</b>: a starter model with one class and one property.</li>
-  <li>Write two competency questions for a recipe site in the comments at the top.</li>
-  <li>Add the classes and properties the graph needs to answer them, following the pattern of the starter. Look for terms to reuse on <a href="https://schema.org/Recipe" target="_blank" rel="noopener">schema.org</a>, <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> or another resource.</li>
-  <li>The drawing shows your model. <b>By class</b> lists your classes and properties as tables.</li>
+  <li>In <b>Create KG</b>, press <b>Hands-on 2</b> under <b>Start from</b>: a starter with one recipe and the terms it uses.</li>
+  <li>Pick two competency questions, for example two of the five on the slides, and write them in the comments at the top.</li>
+  <li><b>Data first.</b> Write two or three recipes with the facts your questions need, following the example recipe.</li>
+  <li><b>Then the terms.</b> Define every class and property your data uses, following the pattern of the starter. Look for terms to reuse on <a href="https://schema.org/Recipe" target="_blank" rel="noopener">schema.org</a>, <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> or another resource.</li>
+  <li>The drawing shows your data and terms. <b>By class</b> lists your classes and properties as tables.</li>
 </ol>
 
 <h3>Hands-on 3 · Generate, validate, repair <button class="go" data-go="validate" type="button">Validate KG →</button></h3>
@@ -587,6 +617,7 @@ a.iri:hover { text-decoration: underline; }
 <p>In a class room, everyone writes in the same data, shapes and queries, and sees the others type. The teacher gives a link that holds the room name, and the class password.</p>
 <ol>
   <li>Open the link, or press <b>Class room</b> in the top bar and type the room name. Type your name and the class password, and press <b>Join</b>. This tab keeps the password until you close it; the link never holds it.</li>
+  <li>To work with your table only, type your table's number under <b>Table</b> before you join. Each table gets a room of its own; everyone at the table types the same number.</li>
   <li>In Create KG, Validate KG and Query KG, the sidebar lists the shared sections of that tab. Click one to edit it with the others, or press <b>+ New section</b>.</li>
   <li><b>My text</b> takes you back to your own text, which stays in this browser.</li>
 </ol>
@@ -607,7 +638,7 @@ a.iri:hover { text-decoration: underline; }
   <tr><td><code>url</code></td><td>a <code>.rete</code> file to open and query instead of the built-in graph</td></tr>
   <tr><td><code>view</code></td><td><code>table</code> (default), <code>cards</code> or <code>map</code></td></tr>
   <tr><td><code>tab</code></td><td><code>welcome</code>, <code>create</code>, <code>validate</code>, <code>query</code> or <code>guide</code>; a link with <code>q</code> or <code>url</code> opens Query KG</td></tr>
-  <tr><td><code>room</code></td><td>a class room to join: the page asks for your name first</td></tr>
+  <tr><td><code>room</code></td><td>a class room to join: the page asks for your name first; <code>kg-1208-x7f2-table-3</code> is the room of table 3</td></tr>
   <tr><td><code>server</code></td><td>the room server (<code>wss://…</code>), when it is not the one built into the page</td></tr>
 </table>
 <pre><code>index.html#view=cards&amp;q=SELECT%20%3Fs%20WHERE%20%7B%20%3Fs%20a%20%3Chttps%3A%2F%2Fschema.org%2FRecipe%3E%20%7D</code></pre>
@@ -756,13 +787,15 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
 
 <dialog id="room-dlg" aria-labelledby="room-h">
   <form method="dialog" novalidate>
-    <header><h2 id="room-h">Class room</h2><p>Write data, shapes and queries together. Everyone in the room sees a shared section change as it is typed. What you write in a shared section is sent to the room server, which keeps it in memory until nobody has used the room for a day.</p></header>
+    <header><h2 id="room-h">Class room</h2><p>Write data, shapes and queries together: everyone in the room sees a shared section change as it is typed.</p></header>
     <div class="body">
       <label class="f"><b>Room</b><input id="room-name" maxlength="48" autocomplete="off" spellcheck="false" placeholder="kg-1208-x7f2"></label>
+      <label class="f"><b>Table <span class="opt">(optional)</span></b><input id="room-table" maxlength="12" autocomplete="off" spellcheck="false" placeholder="e.g. 3"></label>
+      <p class="hint full">Each table gets a room of its own: everyone at your table types the same table number. Leave Table empty to join the whole class.</p>
       <label class="f"><b>Your name</b><input id="room-me" maxlength="40" autocomplete="nickname" spellcheck="false"></label>
-      <label class="f full"><b>Class password</b><input id="room-key" type="password" maxlength="200" autocomplete="off" spellcheck="false" placeholder="from your teacher, when the room server asks for one"></label>
+      <label class="f"><b>Class password</b><input id="room-key" type="password" maxlength="200" autocomplete="off" spellcheck="false" placeholder="from your teacher"></label>
       <label class="f full" id="room-server-f"><b>Room server</b><input id="room-server" spellcheck="false" autocomplete="off" placeholder="wss://…"></label>
-      <p class="hint f full">Your teacher gives the room link and the class password. To start a room of your own, <a href="#" id="room-make">make a new name</a> and share it.</p>
+      <p class="hint full">Your teacher gives the room link and the class password. To start a room of your own, <a href="#" id="room-make">make a new name</a> and share it. What you write in a shared section is sent to the room server, which keeps it in memory until nobody has used the room for a day.</p>
     </div>
     <div class="err" id="room-err" role="alert"></div>
     <footer><button class="btn left" id="room-leave" type="button" hidden>Leave the room</button><button class="btn" value="cancel">Cancel</button><button class="btn primary" id="room-join" type="button">Join</button></footer>
@@ -1923,12 +1956,14 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     if (st && kind === "data") return [`${fmtInt(st.triples)} ${st.triples === 1 ? "triple" : "triples"} · by ${x.author}`, false];
     return [`by ${x.author}`, false];
   }
+  // A table's room reads as its class room and its table: "kg-1208-x7f2 · table 3".
+  const roomLabel = (name) => { const { room, table } = labRoom.splitTableRoom(name); return table ? `${room} · table ${table}` : room; };
   function renderRoomButton() {
     const b = $("room-btn"), api = classRoom.api;
     b.classList.toggle("on", Boolean(api));
     if (!api) { b.replaceChildren("Class room"); b.title = "Write data, shapes and queries together with the class"; return; }
     const n = api.people().length;
-    b.replaceChildren(el("i", { class: `dot ${api.status.state}` }), `${api.room} · ${n}`);
+    b.replaceChildren(el("i", { class: `dot ${api.status.state}` }), `${roomLabel(api.room)} · ${n}`);
     b.title = `Class room ${api.room}: ${api.status.state}, ${n} ${n === 1 ? "person" : "people"} online`;
   }
   function classGraphBlock() {
@@ -1960,7 +1995,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     };
     box.replaceChildren(...[
       el("h2", {}, "Class room"),
-      el("div", { class: "room-line" }, el("i", { class: `dot ${st.state}` }), el("b", {}, api.room), `· ${st.state}`),
+      el("div", { class: "room-line" }, el("i", { class: `dot ${st.state}` }), el("b", {}, roomLabel(api.room)), `· ${st.state}`),
       st.state === "closed" ? el("div", { class: "room-note" }, st.detail) : STATE_TEXT[st.state] ? el("div", { class: "room-note calm" }, STATE_TEXT[st.state]) : null,
       el("div", { class: "people", "aria-label": "Online in this room" }, people.map((p) => el("span", {}, dot(p), p.me ? `${p.name} (you)` : p.name))),
       el("h2", {}, { data: "Shared data", shapes: "Shared shapes", query: "Shared queries" }[kind]),
@@ -2013,7 +2048,9 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   function openRoomDialog(name, server, err = "") {
     let me = "";
     try { me = localStorage.getItem(NAME_KEY) || ""; } catch { /* storage blocked */ }
-    $("room-name").value = name || (inRoom() ? classRoom.api.room : "");
+    const { room, table } = labRoom.splitTableRoom(name || (inRoom() ? classRoom.api.room : ""));
+    $("room-name").value = room;
+    $("room-table").value = table;
     $("room-me").value = inRoom() ? classRoom.api.name : me;
     $("room-key").value = classRoom.key || storedPassword();
     $("room-server").value = server || classRoom.server || LAB.roomServer;
@@ -2063,8 +2100,10 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   $("room-btn").onclick = () => openRoomDialog();
   $("room-make").onclick = (e) => { e.preventDefault(); $("room-name").value = labRoom.newRoomName(); };
   $("room-join").onclick = () => {
-    const name = labRoom.roomName($("room-name").value), me = $("room-me").value.trim(), server = $("room-server").value.trim(), key = $("room-key").value.trim();
-    const err = !name ? "A room name has 3 to 48 letters, digits and dashes."
+    const base = labRoom.roomName($("room-name").value), name = base && labRoom.tableRoom(base, $("room-table").value);
+    const me = $("room-me").value.trim(), server = $("room-server").value.trim(), key = $("room-key").value.trim();
+    const err = !base ? "A room name has 3 to 48 letters, digits and dashes."
+      : !name ? "With the table, the room name is longer than 48 characters: use a shorter room name or table."
       : !me ? "Give your name: the others see it next to your sections."
       : !/^wss?:\/\/\S+$/.test(server) ? "The room server is an address that starts with wss:// (or ws:// on this computer)."
       : "";
@@ -2091,6 +2130,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   };
   function setMode(mode) {
     state.mode = mode in MODES || mode === "guide" ? mode : "home";
+    document.querySelector(".app").dataset.mode = state.mode;
     const home = !(state.mode in MODES); // Welcome and Guide have the page to themselves
     for (const m of ["home", ...Object.keys(MODES), "guide"]) {
       if (m === state.mode) $(`mode-${m}`).setAttribute("aria-current", "page"); else $(`mode-${m}`).removeAttribute("aria-current");

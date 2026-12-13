@@ -29,6 +29,32 @@ export function newRoomName(prefix = 'kg', now = new Date(), random = randomId) 
   return roomName(`${prefix}-${day}-${random(4)}`)
 }
 
+// A table's room is the class room's name, `-table-` and the table: kg-1208-x7f2-table-3. The server sees
+// an ordinary room, so a table needs no link of its own and the class password still applies.
+const TABLE_ROOM = /^(.+)-table-([a-z0-9]{1,12})$/
+const MAX_TABLE = 12
+
+/** Return a table from free text: its letters and digits, without a leading word "table"; '' for none. */
+export function tableName(text) {
+  return String(text ?? '').trim().toLowerCase().replace(/^table\s+/, '').replace(/[^a-z0-9]+/g, '')
+}
+
+/**
+ * Return the room of table `table` in class room `room`, or the class room itself when `table` is empty.
+ * Return null when no valid room name can be made: a bad room name, or one too long with the table.
+ */
+export function tableRoom(room, table) {
+  const base = roomName(room), t = tableName(table)
+  if (!base || !t) return base
+  return t.length > MAX_TABLE ? null : roomName(`${base}-table-${t}`)
+}
+
+/** Split a room name into its class room and its table, which is '' for a class room. */
+export function splitTableRoom(name) {
+  const text = String(name ?? ''), m = TABLE_ROOM.exec(text)
+  return m && roomName(m[1]) === m[1] ? { room: m[1], table: m[2] } : { room: text, table: '' }
+}
+
 function randomId(length = 10) {
   const bytes = crypto.getRandomValues(new Uint8Array(length))
   return Array.from(bytes, (b) => 'abcdefghijklmnopqrstuvwxyz0123456789'[b % 36]).join('')

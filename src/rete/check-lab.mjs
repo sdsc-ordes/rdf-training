@@ -405,7 +405,8 @@ ex:salad a schema:Recipe ; rec:hasIngredient ex:tomato .
 ex:tomato a rec:Food .
 `
 await page.locator('#d').fill(ownData)
-await page.waitForFunction(() => /^9 triples/.test(document.querySelector('#d-status .txt').textContent))
+// the hands-on 2 starter holds 10 triples (one recipe, then the terms it uses); the LLM data adds 3
+await page.waitForFunction(() => /^13 triples/.test(document.querySelector('#d-status .txt').textContent))
 await page.locator('#mode-validate').click()
 await page.locator('#s').fill(`@prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix schema: <https://schema.org/> .
@@ -585,6 +586,20 @@ await ann.locator('#room-btn').click()
 await ann.locator('#room-leave').click()
 check(await ann.locator('#side-room').isHidden() && (await ann.locator('#d').inputValue()) === ownData && (await ann.locator('#datasets li', { hasText: 'Class graph' }).count()) === 0, 'leaving the room brings back your own text and drops the class graph')
 check(pastaText.includes('"Pasta"'), 'the shared sections were written in the room')
+
+// one room per table: the class room with a table number is a room of its own, behind the same password
+await ann.locator('#room-btn').click()
+await ann.locator('#room-name').fill(roomName)
+await ann.locator('#room-table').fill('3')
+await ann.locator('#room-join').click()
+await online(ann)
+await until(ann, () => document.getElementById('room-new') && !document.getElementById('room-new').disabled)
+await until(ann, (r) => location.hash.includes(`room=${r}`), `${roomName}-table-3`)
+check((await ann.locator('#room-btn').innerText()).trim() === `${roomName} · table 3 · 1` && !(await ann.locator('#side-room').innerText()).includes('Pasta'), 'a table number joins a room of that table, without the sections of the class room', await ann.locator('#room-btn').innerText())
+await ann.locator('#room-btn').click()
+check((await ann.locator('#room-name').inputValue()) === roomName && (await ann.locator('#room-table').inputValue()) === '3', 'and the join dialog shows the class room and the table apart')
+await shot('lab-room-join')
+await ann.locator('#room-leave').click()
 await bobContext.close()
 roomServer.kill()
 

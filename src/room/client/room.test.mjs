@@ -3,7 +3,8 @@ import { after, before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import WebSocket from 'ws'
-import { WRONG_PASSWORD, joinRoom, joinSections, newRoomName, roomName } from './room.mjs'
+import fc from 'fast-check'
+import { ROOM_NAME, WRONG_PASSWORD, joinRoom, joinSections, newRoomName, roomName, splitTableRoom, tableName, tableRoom } from './room.mjs'
 
 const MAIN = new URL('../server/main.mjs', import.meta.url).pathname
 /** WebSocket that sends an Origin header, as a browser on the lab's page does. */
@@ -42,6 +43,30 @@ test('room names are cleaned, checked and made unique', () => {
   assert.throws(() => join('Bad Name', 'ann'), /Room names/)
   assert.throws(() => joinRoom({ server: 'http://x', room: 'kg-ok', name: 'ann' }), /ws:\/\//)
   assert.throws(() => join('kg-ok', '  '), /your name/)
+})
+
+// room names as roomName makes them, and tables as tableName makes them
+const rooms = fc.stringMatching(ROOM_NAME).map(roomName).filter(Boolean)
+const tables = fc.stringMatching(/^[a-z0-9]{1,12}$/)
+
+test('a table gets a room of its own inside the class room, and the room name gives both back', () => {
+  assert.equal(tableRoom('kg-1208-x7f2', ' Table 3 '), 'kg-1208-x7f2-table-3')
+  assert.equal(tableRoom('kg-1208-x7f2', ''), 'kg-1208-x7f2')
+  assert.equal(tableRoom('a', '3'), null)
+  assert.equal(tableRoom('k'.repeat(45), '3'), null)
+  assert.equal(tableName('Table 12'), '12')
+  assert.deepEqual(splitTableRoom('kg-1208-x7f2'), { room: 'kg-1208-x7f2', table: '' })
+  fc.assert(fc.property(rooms, tables, (room, table) => {
+    const name = tableRoom(room, table)
+    if (room.length + '-table-'.length + table.length > 48) return name === null
+    return ROOM_NAME.test(name) && name !== room && JSON.stringify(splitTableRoom(name)) === JSON.stringify({ room, table })
+  }))
+  // any room name, also one that already holds a table, or `-table-` in the class room's own name
+  const named = fc.oneof(rooms, fc.tuple(rooms, tables).map(([r, t]) => `${r}-table-${t}`).filter((n) => ROOM_NAME.test(n)))
+  fc.assert(fc.property(named, (name) => {
+    const { room, table } = splitTableRoom(name)
+    return tableRoom(room, table) === name
+  }))
 })
 
 test('two people share sections, their names and texts, and see each other', async () => {

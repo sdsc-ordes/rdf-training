@@ -36,6 +36,8 @@ In a room, each editor shows the person's own text or one shared section, which 
 Each data section is parsed on its own: the class graph (dataset `class`) joins those that parse, and
 Validate KG can check a graph against every shared shapes section, each on its own.
 Nothing connects until someone joins: a link with `#room=<name>` opens the join dialog.
+A table number in the dialog's **Table** field joins `<name>-table-<number>`, an ordinary room of the server behind the
+same password, so each table can work in a room of its own from the one class link (`tableRoom` in `room.mjs`).
 
 | Where | What |
 |---|---|

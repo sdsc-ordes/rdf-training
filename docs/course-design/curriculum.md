@@ -51,8 +51,8 @@ Minutes = core / full. In the full day M09 runs before M08, so the day closes wi
 - Takeaway: *Start from your questions, reuse before you invent, turn queryable strings into things.*
 
 ### H1 Model the recipe domain (15 / 35) · hands-on 2
-- Core: pairs write two CQs and add classes + properties to the starter model (RETE lab, Create KG → Hands-on 2); reveal reference model
-- Full: underline nouns/verbs (5) → groups write the model in the RETE lab + schema.org lookup (15) → optional LLM class table, compare (bridge to M05) → reveal + discuss (10)
+- Core: pairs pick two CQs, write instance data that answers them, then define the classes + properties that data uses (RETE lab, Create KG → Hands-on 2); reveal reference model
+- Full: worked example, question → data → terms → groups write data first, then the terms it uses, in the RETE lab + schema.org lookup (20) → optional LLM class table, compare (bridge to M05) → two groups present, reveal + discuss (10)
 - Checkpoint: everyone continues with the reference vocabulary + shapes
 - Takeaway: *There's no single right model, but there is one that answers your questions.*
 
