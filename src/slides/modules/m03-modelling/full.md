@@ -7,10 +7,6 @@ src: ./parts/03-taxonomy-meronomy.md
 ---
 
 ---
-src: ./parts/07-fixed-lists.md
----
-
----
 src: ./parts/11-skos.md
 ---
 

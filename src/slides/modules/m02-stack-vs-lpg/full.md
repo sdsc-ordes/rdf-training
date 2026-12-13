@@ -19,10 +19,6 @@ src: ./parts/05-vocabularies.md
 ---
 
 ---
-src: ./parts/06-inference.md
----
-
----
 src: ./parts/02-rdf-vs-lpg.md
 ---
 

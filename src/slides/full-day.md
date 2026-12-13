@@ -308,5 +308,9 @@ src: ./shared/iri-anatomy.md
 ---
 
 ---
+src: ./shared/inference.md
+---
+
+---
 src: ./references/full-day.md
 ---

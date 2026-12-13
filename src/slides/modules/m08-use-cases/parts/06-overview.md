@@ -39,9 +39,10 @@ minutes: 3
   </div>
 </div>
 
-<p class="fine">Also Europeana and Linked Art (cultural heritage), Brick (buildings), FIBO (finance). Sources: Vrandečić & Krötzsch 2014 · schema.org Recipe · Emonet et al. 2024 · LINDAS · Kari 2023a · Touré et al. 2023 · Kari 2018a · Kari 2018b · Netflix 2025 · Europeana · Linked Art · Balaji et al. 2016 · EDM Council FIBO</p>
+<p class="fine">Sources: Vrandečić & Krötzsch 2014 · schema.org Recipe · Emonet et al. 2024 · LINDAS · Kari 2023a · Touré et al. 2023 · Kari 2018a · Kari 2018b · Netflix 2025 · Europeana · Linked Art · Balaji et al. 2016 · EDM Council FIBO</p>
 
 <!--
+Also, not on the cards: Europeana and Linked Art (cultural heritage), Brick (buildings), FIBO (finance).
 Dot vote: which case is closest to your work? Zoom into the top two; the highlighted cards have a slide each in this section.
 The web: the schema.org recipe markup from part 1 (building blocks).
 LINDAS statistical cubes feed visualize.admin.ch. Netflix generates GraphQL, Avro and SQL schemas from the one model. Zalando: search failed on "Beyonce" until the graph recorded that she designs the Ivy Park label.

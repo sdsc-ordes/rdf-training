@@ -205,5 +205,9 @@ src: ./shared/iri-anatomy.md
 ---
 
 ---
+src: ./shared/inference.md
+---
+
+---
 src: ./references/two-parts-1.md
 ---

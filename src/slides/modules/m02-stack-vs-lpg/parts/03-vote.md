@@ -4,8 +4,6 @@ minutes: 2
 
 # Which would you pick?
 
-<p class="poll">Hands up if you have used: <span>SQL</span><span>Neo4j or another graph database</span><span>a triplestore</span><span>JSON-LD or schema.org markup</span></p>
-
 1. Merge allergen data from five food suppliers <span v-click>→ **RDF**: shared IRIs and vocabularies</span>
 2. Real-time recommendations inside one shop app <span v-click>→ **Property graph**: fast local traversal</span>
 3. Publish open nutrition data for anyone to reuse <span v-click>→ **RDF / JSON-LD**: open standards, linkable</span>
@@ -79,7 +77,7 @@ SELECT * WHERE {
 <p class="fine">Sources: W3C RDF 1.1 Concepts · W3C JSON-LD 1.1 · W3C SHACL · W3C SPARQL 1.1 · Neo4j Cypher 25 · Neo4j GDS</p>
 
 <!--
-Start with the poll on top: who has used SQL, a graph database, a triplestore, JSON-LD? It tells you which comparisons will land.
+Optional opener, out loud: who has used SQL, a graph database such as Neo4j, a triplestore? It tells you which comparisons will land.
 Show of hands before each reveal. There are no wrong answers if people can give a reason.
 The fourth click shows the summary cards; the fifth, the same path query in Cypher and SPARQL.
 RDF: shared IRIs mean no key mapping when merging; W3C standards and JSON-LD for reuse; SHACL shapes run on any SHACL engine.
