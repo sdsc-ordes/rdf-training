@@ -566,7 +566,10 @@ html.dark .big-kgs { --bar-base: #5E5E5E; }
 .pg-svg text.lb { font-family: var(--sdsc-font-heading); font-size: 19px; font-weight: 600; fill: var(--sdsc-primary); }
 .pg-svg text.pr { font-family: var(--sdsc-font-mono); font-size: 15px; }
 /* JSON-LD next to Turtle: the JSON gets the wider column, since Slidev fixes the code font size. */
-.jsonld-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 1.6rem; margin-top: 0.8rem; }
+.jsonld-grid { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 1.2rem; margin-top: 0.8rem; }
+.jsonld-grid > div { min-width: 0; }
+.jsonld-grid > div { --slidev-code-font-size: 11px; }
+.jsonld-grid > div + div { --slidev-code-font-size: 10px; }
 .slidev-layout .jsonld-grid p.lbl { margin: 0 0 0.3rem; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sdsc-text-grey); }
 /* What a knowledge graph contains: each part in plain words, tagged like its box. */
 .kg-says { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 0.4rem; }
