@@ -40,7 +40,6 @@ recsh:RecipeShape a sh:NodeShape ;
       <div class="tbox tbox-3"><b>Shapes</b><small>what valid data looks like (SHACL)</small></div>
     </div>
   </div>
-  <p class="terms-note">The schema is triples too, so one SPARQL query can cover data and schema.</p>
 </div>
 </div>
 

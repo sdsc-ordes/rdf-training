@@ -19,7 +19,7 @@ minutes: 3
   <div><b>2026</b><span>RDF 1.2: statements about statements</span></div>
 </div>
 
-<p class="more-link">More history: Tim Berners-Lee, <i>This Is for Everyone</i> (2025), his memoir of the web</p>
+<p class="more-link rdf-more">More history: Tim Berners-Lee, <i>This Is for Everyone</i> (2025), his memoir of the web</p>
 
 <p class="fine">Sources: Lassila & Swick 1999 · Berners-Lee et al. 2001 · Berners-Lee 2006 · W3C RDF 1.1 Concepts · W3C JSON-LD 1.1 · W3C RDF 1.2 · Berners-Lee & Witt 2025</p>
 

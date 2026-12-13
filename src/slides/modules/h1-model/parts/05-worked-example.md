@@ -19,9 +19,6 @@ recipe:rosti a schema:Recipe ;
 <p class="we-step">2 · Terms</p>
 <p class="we-reuse"><code>schema:Recipe</code> and <code>schema:totalTime</code> exist on schema.org: nothing to define</p>
 
-<p class="we-step">Avoid</p>
-<p class="we-dont"><code>food:tomato rec:grownIn "Spain"</code>: text cannot link to Wikidata</p>
-
 ::right::
 
 <p class="we-q"><b>Harder</b> Which recipes use ingredients grown in Spain?</p>
@@ -34,14 +31,15 @@ food:tomato a rec:Food ;
     rec:grownIn wd:Q29 .
 ```
 
+<p class="we-step">Avoid</p>
+<p class="we-dont"><code>food:tomato rec:grownIn "Spain"</code>: text cannot link to Wikidata</p>
 <p class="we-step">2 · Terms</p>
 
 ```turtle
 rec:Food a rdfs:Class .
 rec:hasIngredient a rdf:Property ;
     rdfs:domain schema:Recipe ; rdfs:range rec:Food .
-rec:grownIn a rdf:Property ;
-    rdfs:domain rec:Food .
+rec:grownIn a rdf:Property ; rdfs:domain rec:Food .
 ```
 
 
@@ -49,6 +47,6 @@ rec:grownIn a rdf:Property ;
 The order in hands-on 2: write the data a question needs first, then define every class and property that data uses.
 Data first shows which facts are missing; terms written before any data tend to be classes nobody uses.
 Easy: everything comes from schema.org, so step 2 is a lookup. Harder: three terms of our own, each with a domain or range.
-The crossed-out line is the most common mistake: a string where a thing belongs. "Spain" cannot be merged with Wikidata or queried for its continent.
+The crossed-out line under the harder question is the most common mistake: a string where a thing belongs. "Spain" cannot be merged with Wikidata or queried for its continent.
 Questions 1 and 3 of the five; groups pick two of the five for the hands-on.
 -->

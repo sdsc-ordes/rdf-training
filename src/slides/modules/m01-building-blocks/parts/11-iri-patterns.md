@@ -49,6 +49,7 @@ minutes: 3
 Ordered by how much it costs to get the rule wrong: a changed IRI breaks every link to it, elsewhere too; an IRI that does not resolve yet can be fixed later.
 1. Data elsewhere links to the IRI. Leave out version, status (draft, final), author, department, file extension and software (.php, cgi).
    A creation date is fine, because it never changes: rdf: is …/1999/02/22-rdf-syntax-ns#. The version goes in the data: owl:versionInfo "0.2".
+   Berners-Lee (1998): "After the creation date, putting any information in the name is asking for trouble one way or another." W3C namespaces start with their date: rdf 1999/02/22, rdfs 2000/01, owl 2002/07, skos 2004/02; RDF 1.1 and 1.2 still use the 1999 rdf namespace.
 2. HTTPS on a domain that will outlive the project, or a redirect service such as w3id.org: the IRI stays, and where it points can change. RML uses w3id.org.
 3. Link to Wikidata or schema.org before minting an IRI of your own. wd: is the prefix for http://www.wikidata.org/entity/.
 4. Spain and the page about Spain are two resources. A browser opening wikidata.org/entity/Q29 is redirected to wikidata.org/wiki/Q29;

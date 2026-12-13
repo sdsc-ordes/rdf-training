@@ -11,6 +11,10 @@ src: ./parts/02-triples.md
 ---
 
 ---
+src: ./parts/18-ambiguity.md
+---
+
+---
 src: ./parts/06-linked-data.md
 ---
 
@@ -24,6 +28,10 @@ src: ./parts/11-iri-patterns.md
 
 ---
 src: ./parts/04-turtle.md
+---
+
+---
+src: ./parts/17-read-turtle.md
 ---
 
 ---

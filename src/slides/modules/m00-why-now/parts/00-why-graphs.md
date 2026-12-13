@@ -29,7 +29,7 @@ minutes: 4
   <div class="sdsc-feature">
     <h3>Meaning in the data</h3>
     <p class="q">What does "grown in" mean?</p>
-    <div class="chips"><span><code>rec:grownIn rdfs:comment "…"</code></span></div>
+    <div class="chips"><span><code>rec:grownIn</code></span><i>→</i><span>"where a food grows"</span></div>
     <p class="cmp"><b>Tables</b>column names</p>
     <p class="cmp"><b>Graph</b>terms with definitions that people, programs and LLMs can look up</p>
   </div>

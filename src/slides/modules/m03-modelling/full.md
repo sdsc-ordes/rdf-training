@@ -19,14 +19,6 @@ src: ./parts/05-blank-nodes.md
 ---
 
 ---
-src: ./parts/06-iri-strategy.md
----
-
----
-src: ./parts/09-ambiguity.md
----
-
----
 src: ./parts/02-reuse.md
 ---
 
