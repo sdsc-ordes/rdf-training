@@ -45,24 +45,9 @@ recipe:pizza-margherita
     <p>We stop after 3 and hand the file to a person.</p>
   </div>
   <div class="sdsc-feature">
-    <h3>Check what the fix removed</h3>
-    <p><del><code>schema:suitableForDiet schema:VeganDiet, schema:PescatarianDiet</code></del> Deleting the line also passes, and the vegan tag is gone.</p>
+    <h3>Check what the fix changed</h3>
+    <p><del><code>"PT30M"^^xsd:dayTimeDuration</code></del>, copied from the message, also passes, and the pizza now takes 30 minutes.</p>
   </div>
-</div>
-
-<div v-click class="popup code-popup">
-<p><b>The prompt, with the report pasted in</b></p>
-
-```text
-A SHACL validator found the problems below in your Turtle. Fix only these
-problems and return the complete corrected Turtle, nothing else.
-
-- recipe:pizza-margherita schema:totalTime: Use exactly one totalTime of type
-  xsd:dayTimeDuration, e.g. "PT30M"^^xsd:dayTimeDuration.
-- recipe:gazpacho schema:suitableForDiet: Diets must be schema.org
-  RestrictedDiet values, e.g. schema:VeganDiet.
-```
-
 </div>
 
 <!--
@@ -70,6 +55,6 @@ Why feed the report back: regenerating the whole file and hoping for the best br
 The default message from the SHACL engine says what is wrong in SHACL terms. An sh:message in the shape can say what to write, with an example the LLM can copy.
 Both messages are real: pySHACL's default and ours, for the buggy file b11 in hands-on 3 (the LLM's first attempt).
 Cap the rounds: each round costs time and tokens; the loop on the previous slide stops after 3.
-Deletion: the diet shape has no sh:minCount, so removing the whole suitableForDiet line clears the error, and schema:VeganDiet goes with it. The right fix removes only schema:PescatarianDiet. Compare the file before and after each repair.
-Click: the prompt we send, with the report pasted in (src/hands-on/h2-validate/prompt-fix.md).
+Check what the fix changed: the message gives "PT30M" as its example. An LLM that copies it passes validation with the wrong time (30 minutes instead of 25). Deleting a line can also pass when the shape has no sh:minCount: in hands-on 3, removing the whole suitableForDiet line of the gazpacho clears the diet error and drops the vegan tag. Compare the file before and after each repair.
+The prompt we send, with the report pasted in: src/hands-on/h2-validate/prompt-fix.md.
 -->

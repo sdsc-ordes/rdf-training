@@ -17,4 +17,6 @@ graph LR
 <!--
 The same loop works for ontology drafting, entity extraction from text and synthetic test data.
 Cap the retries; if it still fails, a person looks at it. Label synthetic data as synthetic.
+Extraction errors are worse than errors in generated data, because they look like real facts: each extracted fact should point back to the sentence it came from.
+Structured output: a JSON Schema holds the LLM to a fixed JSON shape and a fixed JSON-LD @context turns it into triples (the JSON-LD slide in Building blocks); LinkML and OntoGPT do this.
 -->

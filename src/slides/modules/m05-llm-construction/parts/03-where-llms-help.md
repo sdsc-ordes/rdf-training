@@ -14,7 +14,7 @@ minutes: 2
     <p>Extract facts from text, or generate realistic test data.</p>
   </div>
   <div class="sdsc-feature">
-    <h3>Linking</h3>
+    <h3>Mapping</h3>
     <p>Match names in text to Wikidata or your own IRIs.</p>
   </div>
   <div class="sdsc-feature">

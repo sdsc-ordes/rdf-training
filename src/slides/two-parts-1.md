@@ -36,12 +36,12 @@ minutes: 2
   <thead><tr><th>Time</th><th>Session</th><th>Format</th></tr></thead>
   <tbody>
     <tr class="pause"><td>14:00–14:10</td><td>Welcome, introductions and why graphs</td><td></td></tr>
-    <tr><td>14:10–14:30</td><td><b>Building blocks: nodes, edges, triples and IRIs</b><small>What RDF is and where it comes from, how facts become subject–predicate–object statements, and why global identifiers matter. Hands-on 1: three sentences as triples.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
-    <tr><td>14:30–14:40</td><td><b>The RDF stack</b><small>What a knowledge graph contains and the W3C standards for each part: RDF, RDFS, OWL, SKOS, SHACL, SPARQL.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>14:10–14:30</td><td><b>Building blocks: nodes, edges, triples and IRIs</b><small>What RDF is, triples and global identifiers. Hands-on 1: three sentences as triples.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
+    <tr><td>14:30–14:40</td><td><b>The RDF stack</b><small>What a knowledge graph contains and the W3C standards: RDF, RDFS, OWL, SKOS, SHACL, SPARQL.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
     <tr><td>14:40–14:55</td><td><b>Property graphs</b><small>The other common graph model, how it compares with RDF and when it suits the data better.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
     <tr><td>14:55–15:20</td><td><b>Modelling a domain: from questions to classes and properties</b><small>Competency questions, schema design, SKOS lists and reuse of existing vocabularies.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
     <tr class="pause"><td>15:20–15:35</td><td>Coffee break</td><td></td></tr>
-    <tr><td>15:35–16:05</td><td><b>Hands-on 2: model the recipe domain</b><small>Write recipe data for two competency questions, then define the classes and properties it uses; groups present their models.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
+    <tr><td>15:35–16:05</td><td><b>Hands-on 2: model the recipe domain</b><small>Recipe data for two competency questions, then the classes and properties it uses; groups present.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
     <tr><td>16:05–16:35</td><td><b>Validating data with SHACL</b><small>Shapes and constraints that catch inconsistent data before it reaches applications.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
     <tr><td>16:35–16:55</td><td><b>How LLMs can help build knowledge graphs</b><small>Ontology drafting, entity and relation extraction, triple generation and validation in the loop.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
     <tr class="pause"><td>16:55–17:00</td><td>Questions and outlook on part 2</td><td></td></tr>

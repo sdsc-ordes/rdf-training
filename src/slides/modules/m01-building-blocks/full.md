@@ -35,6 +35,10 @@ src: ./parts/17-read-turtle.md
 ---
 
 ---
+src: ./parts/19-json-ld.md
+---
+
+---
 src: ./parts/03-warm-up.md
 ---
 

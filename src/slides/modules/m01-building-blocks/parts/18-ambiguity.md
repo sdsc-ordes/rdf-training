@@ -22,5 +22,5 @@ Why we need IRIs: "Fuji" names three things here, and rucola has three names. Ea
 Ask the room: what else is called "Fuji", "Apple" or "Java"? (Java: an island, a coffee, a programming language.)
 Synonyms: in RDF the IRI keeps all the names as labels, one per language or synonym, e.g. skos:prefLabel "rocket"@en and skos:altLabel "arugula"@en (SKOS comes in Modelling a domain).
 Class or individual? Is "Fuji" all Fuji apples or one cultivar? The competency questions decide; this comes back in Modelling a domain.
-LLMs and string matching both trip over names like these; linking a name to the right IRI is entity linking (LLMs build graphs).
+LLMs and string matching both trip over names like these. Linking a name to the right IRI is called entity linking: find candidates (Wikidata search, OpenRefine reconciliation, your own label index), let an LLM choose using the surrounding text, and have a person confirm the uncertain ones. LLMs also invent plausible but wrong Q-IDs; every Wikidata ID in this course was checked against the Wikidata API.
 -->

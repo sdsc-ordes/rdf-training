@@ -37,7 +37,7 @@ Both versions classify 2 of our 11 recipes as cheese dishes: the fondue and the 
 <!--
 The rule runs for each focus node of the shape (every schema:Recipe) and adds the triple when the condition conforms.
 The condition is an ordinary shape, written with the same constraints as validation.
-sh:class rec:Cheese follows rdfs:subClassOf in the data graph, so Gruyère (a rec:HardCheese) counts, as in the vegan rule.
+sh:class rec:Cheese follows rdfs:subClassOf in the data graph, so Gruyère (a rec:HardCheese) counts.
 Run it in Python: pyshacl.shacl_rules(data, shacl_graph=rules, advanced=True).
 Tested: tests/test_shapes.py compares the rule's output with a SPARQL query. The OWL version was checked with owlrl.
 The SHACL 1.2 Inference Rules draft keeps sh:TripleRule but changes the syntax of node expressions.

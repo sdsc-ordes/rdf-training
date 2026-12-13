@@ -41,10 +41,6 @@ url = "https://papers.dice-research.org/2020/ISWC_Tentris/iswc2020_tentris_publi
 text = "D. Calvanese et al. Ontop: answering SPARQL queries over relational databases. Semantic Web 8(3), 2017."
 url = "https://doi.org/10.3233/SW-160217"
 
-["Caufield et al. 2024"]
-text = "J. H. Caufield et al. Structured prompt interrogation and recursive extraction of semantics (SPIRES). Bioinformatics 40(3), 2024."
-url = "https://doi.org/10.1093/bioinformatics/btae104"
-
 ["Chávez-Feria et al. 2022"]
 text = "S. Chávez-Feria, R. García-Castro, M. Poveda-Villalón. Chowlk: from UML-based ontology conceptualizations to OWL. ESWC 2022."
 url = "https://doi.org/10.1007/978-3-031-06981-9_20"
@@ -221,10 +217,6 @@ url = "https://metaphactory.com/metaphactory"
 text = "Microsoft. GraphRAG documentation: Global Search."
 url = "https://microsoft.github.io/graphrag/query/global_search/"
 
-["Mihindukulasooriya et al. 2023"]
-text = "N. Mihindukulasooriya et al. Text2KGBench: a benchmark for ontology-driven knowledge graph generation from text. ISWC 2023."
-url = "https://arxiv.org/abs/2308.02357"
-
 ["Musen 2015"]
 text = "M. A. Musen. The Protégé project: a look back and a look forward. AI Matters 1(4), 2015."
 url = "https://doi.org/10.1145/2757001.2757003"
@@ -268,10 +260,6 @@ url = "https://github.com/sdsc-ordes/open-pulse"
 ["Open Pulse Ontology 2026"]
 text = "SDSC. Open Pulse Ontology, version 3.0.0. GitHub repository sdsc-ordes/open-pulse-ontology, 2026."
 url = "https://github.com/sdsc-ordes/open-pulse-ontology"
-
-["OpenRefine"]
-text = "OpenRefine documentation: reconciling."
-url = "https://openrefine.org/docs/manual/reconciling"
 
 ["Pan et al. 2024"]
 text = "S. Pan et al. Unifying large language models and knowledge graphs: a roadmap. IEEE TKDE 36(7), 2024."

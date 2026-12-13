@@ -1,6 +1,6 @@
 ---
 minutes: 5
-class: code-small
+class: code-small no-prefixes
 ---
 
 # Read the Turtle
