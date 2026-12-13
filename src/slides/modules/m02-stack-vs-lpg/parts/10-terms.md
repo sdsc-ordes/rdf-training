@@ -52,5 +52,5 @@ rec:HardCheese is a kind of rec:Cheese, rec:hasIngredient links a recipe to a fo
 People use the words loosely: schema.org calls itself a vocabulary, although it has a class hierarchy and domains and ranges.
 The taxonomy is the rdfs:subClassOf hierarchy. Fixed lists such as cuisines and allergens (SKOS, module 3) are also part of the schema.
 Meronomy (part-of, "Taxonomy and meronomy", full day only) is not in the schema: "pesto contains basil" is instance data. Only the property rec:containsIngredient is defined in the ontology.
-Shapes come in section 04. Because the schema is triples, one SPARQL query can ask about data and schema at once, e.g. ?food a/rdfs:subClassOf* rec:AnimalProduct.
+Shapes come in section 05. Because the schema is triples, one SPARQL query can ask about data and schema at once, e.g. ?food a/rdfs:subClassOf* rec:AnimalProduct.
 -->

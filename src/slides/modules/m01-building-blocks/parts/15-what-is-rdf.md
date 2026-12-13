@@ -31,5 +31,5 @@ Framework: RDF itself is only the model, a set of triples. Turtle, JSON-LD and R
 The 1999 specification wrote RDF in XML (RDF/XML), which many found hard to read; Turtle grew out of Berners-Lee's Notation3 and became a standard in 2014.
 2001: Berners-Lee, Hendler and Lassila described the Semantic Web, a web of data that programs can use. 2006: the Linked Data principles (two slides on).
 Reading tip for the history: This Is for Everyone (2025), Berners-Lee's memoir written with Stephen Witt: a first-hand history of the web and where he thinks it should go.
-RDF 1.2 is a Candidate Recommendation (April 2026); it adds triple terms, statements about statements (section 02).
+RDF 1.2 is a Candidate Recommendation (April 2026); it adds triple terms, statements about statements (section 03).
 -->

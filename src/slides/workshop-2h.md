@@ -28,7 +28,7 @@ RDF, SHACL, SPARQL and graph RAG
 
 <table class="compact">
   <tbody>
-    <tr><td>14:00</td><td>Welcome · Building blocks · <b>Hands-on 1: sentences to triples</b> · RDF and property graphs</td></tr>
+    <tr><td>14:00</td><td>Welcome · Building blocks · <b>Hands-on 1: sentences to triples</b> · The RDF stack · Property graphs</td></tr>
     <tr><td>14:30</td><td>Modelling · <b>Hands-on 2: model the recipe domain</b> · Validating data</td></tr>
     <tr><td>15:00</td><td><i>Break</i></td></tr>
     <tr><td>15:40</td><td>LLMs build graphs · <b>Hands-on 3: generate, validate, repair</b></td></tr>
@@ -93,9 +93,9 @@ layout: section
 
 <div class="sdsc-section-num">02</div>
 
-# RDF and property graphs
+# The RDF stack
 
-The W3C stack and labelled property graphs
+What a knowledge graph contains and the W3C standards for each part
 
 ---
 src: ./modules/m02-stack-vs-lpg/core.md
@@ -106,6 +106,20 @@ layout: section
 ---
 
 <div class="sdsc-section-num">03</div>
+
+# Property graphs
+
+The other common graph model, compared with RDF
+
+---
+src: ./modules/m10-property-graphs/core.md
+---
+
+---
+layout: section
+---
+
+<div class="sdsc-section-num">04</div>
 
 # Modelling a domain
 
@@ -123,7 +137,7 @@ src: ./modules/h1-model/core.md
 layout: section
 ---
 
-<div class="sdsc-section-num">04</div>
+<div class="sdsc-section-num">05</div>
 
 # Validating data
 
@@ -143,7 +157,7 @@ layout: section
 layout: section
 ---
 
-<div class="sdsc-section-num">05</div>
+<div class="sdsc-section-num">06</div>
 
 # LLMs build graphs
 
@@ -161,7 +175,7 @@ src: ./modules/h2-generate-validate/core.md
 layout: section
 ---
 
-<div class="sdsc-section-num">06</div>
+<div class="sdsc-section-num">07</div>
 
 # Asking questions
 
@@ -179,7 +193,7 @@ src: ./modules/h3-query/core.md
 layout: section
 ---
 
-<div class="sdsc-section-num">07</div>
+<div class="sdsc-section-num">08</div>
 
 # Graphs ground LLMs
 

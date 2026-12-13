@@ -556,3 +556,12 @@ html.dark .big-kgs { --bar-base: #5E5E5E; }
 .amb-svg .iri rect { fill: var(--sdsc-light-blue-bg); stroke: var(--sdsc-primary); stroke-width: 1.2; }
 .amb-svg .lit rect { fill: var(--sdsc-background); stroke: var(--sdsc-text-grey); stroke-width: 1.2; stroke-dasharray: 4 3; }
 .amb-svg .lit text { font-family: var(--sdsc-font-mono); font-size: 13px; fill: var(--sdsc-text-grey); }
+/* What is a property graph: two nodes and one edge, each with labels and properties. */
+.pg-svg { display: block; width: 100%; max-height: 13rem; margin: 0.6rem 0 0.4rem; }
+.pg-svg .edge { stroke: var(--sdsc-primary); stroke-width: 2; }
+.pg-svg marker path { fill: var(--sdsc-primary); }
+.pg-svg .node rect { fill: var(--sdsc-light-blue-bg); stroke: var(--sdsc-primary); stroke-width: 1.4; }
+.pg-svg .eprops rect { fill: var(--sdsc-background); stroke: var(--sdsc-primary); stroke-width: 1; stroke-dasharray: 4 3; }
+.pg-svg text { text-anchor: middle; fill: var(--sdsc-content-heading); }
+.pg-svg text.lb { font-family: var(--sdsc-font-heading); font-size: 19px; font-weight: 600; fill: var(--sdsc-primary); }
+.pg-svg text.pr { font-family: var(--sdsc-font-mono); font-size: 15px; }

@@ -8,7 +8,8 @@ Formats: 2 h workshop · 2×3 h in two parts · 6 h day — assembled from the s
 ## Course contents
 
 - **Building blocks:** triples, IRIs, Turtle, Linked Data
-- **RDF and property graphs:** the W3C stack (RDFS, OWL, SKOS, SHACL, SPARQL) and when a property graph fits better
+- **The RDF stack:** what a knowledge graph contains and the W3C standards (RDFS, OWL, SKOS, SHACL, SPARQL)
+- **Property graphs:** the other common graph model, compared with RDF, and when it fits better
 - **Modelling:** competency questions, classes and properties, SKOS value lists, reuse of vocabularies
 - **Validation:** SHACL shapes and validation reports
 - **LLMs build graphs:** drafting, extraction, the generate–validate–repair loop

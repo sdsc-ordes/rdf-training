@@ -71,7 +71,7 @@ src: ./modules/h2-generate-validate/full.md
 layout: section
 ---
 
-<div class="sdsc-section-num">06</div>
+<div class="sdsc-section-num">07</div>
 
 # Asking questions
 
@@ -98,7 +98,7 @@ Back at 15:15
 layout: section
 ---
 
-<div class="sdsc-section-num">07</div>
+<div class="sdsc-section-num">08</div>
 
 # Architectures
 
@@ -112,7 +112,7 @@ src: ./modules/m07-architectures/full.md
 layout: section
 ---
 
-<div class="sdsc-section-num">08</div>
+<div class="sdsc-section-num">09</div>
 
 # Graphs ground LLMs
 
@@ -126,7 +126,7 @@ src: ./modules/m09-graph-rag/full.md
 layout: section
 ---
 
-<div class="sdsc-section-num">09</div>
+<div class="sdsc-section-num">10</div>
 
 # Use cases and tools
 

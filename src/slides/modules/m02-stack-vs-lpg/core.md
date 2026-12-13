@@ -3,25 +3,5 @@ src: ./parts/10-terms.md
 ---
 
 ---
-src: ./parts/12-storage.md
----
-
----
 src: ./parts/01-stack.md
----
-
----
-src: ./parts/02-rdf-vs-lpg.md
----
-
----
-src: ./parts/11-trade-offs.md
----
-
----
-src: ./parts/03-vote.md
----
-
----
-src: ./parts/09-democrasci.md
 ---

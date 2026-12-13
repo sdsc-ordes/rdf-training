@@ -37,7 +37,8 @@ minutes: 2
   <tbody>
     <tr class="pause"><td>09:30–09:40</td><td>Welcome, introductions and why graphs</td><td></td></tr>
     <tr><td>09:40–10:00</td><td><b>Building blocks: nodes, edges, triples and IRIs</b><small>What RDF is and where it comes from, how facts become subject–predicate–object statements, and why global identifiers matter. Hands-on 1: three sentences as triples.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
-    <tr><td>10:00–10:30</td><td><b>RDF and property graphs</b><small>The W3C stack (RDF, RDFS, OWL, SKOS, SHACL, SPARQL) and when a property graph suits the data better.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>10:00–10:10</td><td><b>The RDF stack</b><small>What a knowledge graph contains and the W3C standards for each part: RDF, RDFS, OWL, SKOS, SHACL, SPARQL.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>10:10–10:30</td><td><b>Property graphs</b><small>The other common graph model, how it compares with RDF and when it suits the data better.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
     <tr><td>10:30–10:55</td><td><b>Modelling a domain: from questions to classes and properties</b><small>Competency questions, schema design, SKOS lists and reuse of existing vocabularies.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
     <tr class="pause"><td>10:55–11:10</td><td>Coffee break</td><td></td></tr>
     <tr><td>11:10–11:45</td><td><b>Hands-on 2: model the recipe domain</b><small>Write recipe data for two competency questions, then define the classes and properties it uses; groups present their models.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
@@ -116,9 +117,9 @@ layout: section
 
 <div class="sdsc-section-num">02</div>
 
-# RDF and property graphs
+# The RDF stack
 
-The W3C stack and labelled property graphs
+What a knowledge graph contains and the W3C standards for each part
 
 ---
 src: ./modules/m02-stack-vs-lpg/full.md
@@ -129,6 +130,20 @@ layout: section
 ---
 
 <div class="sdsc-section-num">03</div>
+
+# Property graphs
+
+The other common graph model, compared with RDF
+
+---
+src: ./modules/m10-property-graphs/full.md
+---
+
+---
+layout: section
+---
+
+<div class="sdsc-section-num">04</div>
 
 # Modelling a domain
 
@@ -155,7 +170,7 @@ src: ./modules/h1-model/full.md
 layout: section
 ---
 
-<div class="sdsc-section-num">04</div>
+<div class="sdsc-section-num">05</div>
 
 # Validating data
 
@@ -169,7 +184,7 @@ src: ./modules/m04-shacl/full.md
 layout: section
 ---
 
-<div class="sdsc-section-num">05</div>
+<div class="sdsc-section-num">06</div>
 
 # LLMs build graphs
 
@@ -195,7 +210,7 @@ src: ./modules/h2-generate-validate/full.md
 layout: section
 ---
 
-<div class="sdsc-section-num">06</div>
+<div class="sdsc-section-num">07</div>
 
 # Asking questions
 
@@ -222,7 +237,7 @@ Back at 14:55
 layout: section
 ---
 
-<div class="sdsc-section-num">07</div>
+<div class="sdsc-section-num">08</div>
 
 # Architectures
 
@@ -236,7 +251,7 @@ src: ./modules/m07-architectures/full.md
 layout: section
 ---
 
-<div class="sdsc-section-num">08</div>
+<div class="sdsc-section-num">09</div>
 
 # Graphs ground LLMs
 
@@ -250,7 +265,7 @@ src: ./modules/m09-graph-rag/full.md
 layout: section
 ---
 
-<div class="sdsc-section-num">09</div>
+<div class="sdsc-section-num">10</div>
 
 # Use cases and tools
 
