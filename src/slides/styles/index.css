@@ -437,3 +437,38 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 /* Use-case diagrams shrink to their column instead of pushing the text off the slide. */
 .case-diagram { min-width: 0; }
 .case-diagram svg { max-width: 100%; height: auto; }
+/* About me: a small knowledge graph drawn as inline SVG (generated layout, arrows end at the node borders). */
+.me-graph { display: block; width: 100%; max-height: 24rem; margin-top: 0.2rem; }
+.me-graph line { stroke: var(--sdsc-primary); stroke-width: 1.4; }
+.me-graph marker path { fill: var(--sdsc-primary); }
+.me-graph text { font-size: 14px; text-anchor: middle; fill: var(--sdsc-content-heading); }
+.me-graph text.el { font-size: 11.5px; fill: var(--sdsc-text-grey); paint-order: stroke; stroke: var(--sdsc-background); stroke-width: 5px; stroke-linejoin: round; }
+.me-graph text.sub { font-size: 10.5px; fill: var(--sdsc-text-grey); }
+.me-graph .n rect { fill: var(--sdsc-background); stroke: var(--sdsc-primary); stroke-width: 1.2; }
+.me-graph .me rect { fill: var(--sdsc-secondary); stroke: var(--sdsc-secondary); }
+.me-graph .me text { fill: var(--sdsc-text-on-dark); font-weight: 600; }
+.me-graph .org rect { fill: var(--sdsc-light-blue-bg); }
+.me-graph .place rect { stroke-dasharray: 4 3; }
+/* Why graphs: four problems, each with a question, a chip diagram and how tables and graphs handle it. */
+.sdsc-features.why-graphs { gap: 0.9rem; margin-top: 0.9rem; }
+.why-graphs .sdsc-feature { display: flex; flex-direction: column; padding: 0.7rem 0.8rem; }
+.slidev-layout .why-graphs p.q { min-height: 2.6em; margin: 0 0 0.2rem; font-size: 0.76rem; font-style: italic; line-height: 1.3; color: var(--sdsc-text-grey); }
+.why-graphs .chips { margin: 0.2rem 0 0.6rem; }
+.why-graphs .chips span { font-size: 0.7rem; }
+.why-graphs .chips code { font-size: 0.62rem; }
+.slidev-layout .why-graphs p.cmp { margin: 0.3rem 0 0; font-size: 0.78rem; line-height: 1.35; }
+.slidev-layout .why-graphs p.cmp + p.cmp { font-weight: 600; color: var(--sdsc-content-heading); }
+.why-graphs p.cmp b { display: block; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sdsc-text-grey); }
+.slidev-layout p.why-else { margin-top: 0.9rem; font-size: 0.8rem; color: var(--sdsc-text-grey); }
+/* What is RDF: the acronym spelled out, then a timeline. */
+.acro { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 1rem; }
+.acro > div { padding-top: 0.4rem; border-top: 0.22rem solid var(--sdsc-primary); }
+.acro b { font-family: var(--sdsc-font-heading); font-size: 2.4rem; line-height: 1; color: var(--sdsc-primary); }
+.acro span { font-family: var(--sdsc-font-heading); font-size: 1.4rem; font-weight: 600; color: var(--sdsc-content-heading); }
+.slidev-layout .acro p { margin: 0.4rem 0 0; font-size: 0.85rem; line-height: 1.4; }
+.timeline { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 2.2rem; }
+.timeline::before { content: ""; position: absolute; top: 0.45rem; left: 0; right: 0; border-top: 2px solid var(--sdsc-border); }
+.timeline > div { position: relative; padding: 1.3rem 0.7rem 0 0; }
+.timeline > div::before { content: ""; position: absolute; top: 0.12rem; left: 0; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--sdsc-primary); }
+.timeline b { display: block; font-family: var(--sdsc-font-heading); font-weight: 600; color: var(--sdsc-content-heading); }
+.timeline span { display: block; margin-top: 0.15rem; font-size: 0.74rem; line-height: 1.35; color: var(--sdsc-text-grey); }

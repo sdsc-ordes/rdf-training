@@ -7,7 +7,7 @@ minutes: 2
 <div class="sdsc-features">
   <div class="sdsc-feature">
     <h3>LLMs need grounding</h3>
-    <p>Fluent answers without sources. Graph RAG brings facts you can check and cite.</p>
+    <p>Fluent answers without sources.</p>
   </div>
   <div class="sdsc-feature">
     <h3>Agents need tools</h3>
