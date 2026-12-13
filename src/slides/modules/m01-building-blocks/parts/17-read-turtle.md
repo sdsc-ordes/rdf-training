@@ -27,17 +27,17 @@ food:anchovy a rec:FishOrSeafood .
 </div>
 <div class="read-qs">
   <div>
-    <b>1 · Easy</b>
+    <b>1</b>
     <p>What is the recipe called in German, and how long does it take?</p>
     <p v-click class="ans">"Caesar-Salat", 20 minutes (<code>PT20M</code>)</p>
   </div>
   <div>
-    <b>2 · Medium</b>
+    <b>2</b>
     <p>How many triples have <code>recipe:caesar-salad</code> as their subject?</p>
     <p v-click class="ans">9: one type, two names, the author, the time, four ingredients</p>
   </div>
   <div>
-    <b>3 · Hard</b>
+    <b>3</b>
     <p>Is this salad safe for a guest with a fish allergy?</p>
     <p v-click class="ans">No: Worcestershire sauce contains anchovy, a fish. No triple says so next to the recipe; you follow two links.</p>
   </div>

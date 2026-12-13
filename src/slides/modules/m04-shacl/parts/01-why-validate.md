@@ -21,7 +21,7 @@ Good for describing and inferring.
 
 *Closed world*: judge only the data in front of you. Missing means **error**.
 
-Good for checking data before you use it.
+Good for checking your data or model before you use it.
 
 ::bottom::
 

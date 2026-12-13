@@ -1,14 +1,14 @@
 ---
-layout: two-cols-header
-class: code-small no-prefixes
+class: no-prefixes
 minutes: 2
 ---
 
 # The same triples in JSON-LD
 
-::left::
+<div class="jsonld-grid">
+<div>
 
-## Turtle
+<p class="lbl">Turtle</p>
 
 ```turtle
 recipe:apple-tart a schema:Recipe ;
@@ -20,9 +20,10 @@ recipe:apple-tart a schema:Recipe ;
 - Recipe pages give search engines schema.org in this format
 - An LLM can be held to this shape with a JSON Schema (structured output)
 
-::right::
+</div>
+<div>
 
-## JSON-LD
+<p class="lbl">JSON-LD</p>
 
 ```json
 {
@@ -40,7 +41,8 @@ recipe:apple-tart a schema:Recipe ;
 }
 ```
 
-::bottom::
+</div>
+</div>
 
 <p class="fine">Sources: W3C JSON-LD 1.1 · JSON Schema</p>
 

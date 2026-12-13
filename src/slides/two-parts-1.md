@@ -224,5 +224,9 @@ src: ./shared/inference.md
 ---
 
 ---
+src: ./shared/owl-shacl.md
+---
+
+---
 src: ./references/two-parts-1.md
 ---

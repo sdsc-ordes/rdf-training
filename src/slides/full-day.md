@@ -327,5 +327,9 @@ src: ./shared/inference.md
 ---
 
 ---
+src: ./shared/owl-shacl.md
+---
+
+---
 src: ./references/full-day.md
 ---
