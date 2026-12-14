@@ -2,7 +2,7 @@
 minutes: 3
 ---
 
-# B · Curated KG queried with SPARQL
+# A · Curated KG queried with SPARQL
 
 ```mermaid {scale: 0.6}
 graph TB

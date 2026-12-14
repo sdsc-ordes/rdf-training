@@ -2,7 +2,7 @@
 minutes: 2
 ---
 
-# Reusing vocabularies
+# (Re)using vocabularies
 
 <div class="vocab-mix">
 <pre class="vocab-code">recipe:rosti a <span class="vc vc-1">schema:Recipe</span> ;

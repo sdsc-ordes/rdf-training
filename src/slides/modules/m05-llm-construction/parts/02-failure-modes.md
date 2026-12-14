@@ -25,5 +25,5 @@ minutes: 2
 <!--
 The rows: an invented class that sounds right; unescaped quotes and undeclared prefixes, so the file does not even parse; a duration written as text (and 30.5, which Turtle reads as an xsd:decimal, where the shape asks for xsd:double); coordinates that parse and validate but point to the wrong continent.
 Never trust Wikidata IDs an LLM writes from memory: look them up.
-The vegan example is b11 under Broken data to try in the RETE lab (Validate KG): an LLM's first attempt tags the gazpacho schema:VeganDiet without schema:VegetarianDiet, so a query for the vegetarian tag misses it. No course shape asks for the vegetarian tag, so validation does not report it; q09 works the diet out from the ingredients.
+The vegan example is b11 in the RETE lab (Hands-on 3 tab, Add the LLM's first attempt): an LLM's first attempt tags the gazpacho schema:VeganDiet without schema:VegetarianDiet, so a query for the vegetarian tag misses it. No course shape asks for the vegetarian tag, so validation does not report it; q09 works the diet out from the ingredients.
 -->

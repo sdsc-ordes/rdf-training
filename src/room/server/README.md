@@ -4,13 +4,13 @@ sdk: docker
 app_port: 7860
 pinned: false
 license: apache-2.0
-short_description: Shared sections for the class room of the RETE lab
+short_description: Shared table files for the class room of the RETE lab
 ---
 
 # RETE lab room server
 
 Yjs WebSocket server for the class room of the [RETE lab](https://sdsc-ordes.github.io/rdf-training/lab/):
-participants of the knowledge graph course co-edit Turtle data, SHACL shapes and SPARQL queries.
+the people at each table of the knowledge graph course co-edit one Turtle file, and the teacher merges the tables' files.
 The sync protocol is y-websocket's; `app.mjs` adds an Origin allow-list, an optional class password,
 room names, limits and dropping idle rooms. Rooms live in memory only: a restart empties them, and the labs still open send
 their copy back when they reconnect.

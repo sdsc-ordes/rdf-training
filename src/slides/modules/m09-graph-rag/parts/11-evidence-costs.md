@@ -21,26 +21,3 @@ graph-based RAG does better on multi-hop and aggregation questions, vector RAG s
 The examples are ours, from the recipe graph; the first two are the question types of the earlier "Where text retrieval breaks" slide.
 Benchmarks also exist (e.g. GraphRAG-Bench); results depend heavily on the question mix.
 -->
-
----
-minutes: 2
----
-
-# What each approach costs
-
-<table class="compact">
-  <thead><tr><th>Approach</th><th>Cost</th></tr></thead>
-  <tbody>
-    <tr><td>Vector RAG</td><td>An embedding index of the text</td></tr>
-    <tr><td>A · LLM-built graph</td><td>An LLM call for every chunk, again when the text changes</td></tr>
-    <tr><td>B · Text-to-SPARQL</td><td>Modelling and data work up front; a retry loop per question</td></tr>
-    <tr><td>B · Agents</td><td>Several LLM calls per question, so slower answers</td></tr>
-    <tr><td>C · Hybrid</td><td>An embedding index kept in step with the graph</td></tr>
-  </tbody>
-</table>
-
-<!--
-The letters are the three families from "Three ways to bring in a graph".
-Text-to-SPARQL also needs a schema description and examples in the prompt; agents call graph tools several times per question.
-Fill in figures from your own run of notebook 03 (tokens to index, calls and seconds per answer).
--->

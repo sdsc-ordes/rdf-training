@@ -15,6 +15,7 @@ minutes: 3
 
 <!--
 Tim Berners-Lee's four rules from his 2006 Linked Data design note, quoted as written (including the full stop in rule 4).
+In rule 3, "RDF*" is his shorthand for RDF and the standards around it, not RDF 1.2.
 He wrote URI; RDF 1.1 uses IRI, the internationalised form (next slide).
 History: first RDF draft 1997, RDF Recommendation 1999, "The Semantic Web" in Scientific American 2001,
 Linked Data note 2006. The Wikidata IRI sends people to a web page and machines to RDF (content negotiation).

@@ -1,5 +1,5 @@
 // Assemble docs/index.html: the template src/rete/lab.html with the rete engine, the class room client,
-// the recipe graph, the course queries, the starters and prompts of the hands-on and a world outline inlined,
+// the example recipes and shapes as Turtle, the course queries, the starters and prompts of the hands-on and a world outline inlined,
 // so the page works from any host or from disk.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -70,40 +70,7 @@ const world = land.features.flatMap((f) => (f.geometry.type === 'Polygon' ? [f.g
   .map((pts) => `M${pts.map(([lon, lat]) => `${+lon.toFixed(1)},${+(-lat).toFixed(1)}`).join('L')}Z`)
   .join('')
 
-const starterTurtle = `@prefix schema: <https://schema.org/> .
-@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
-@prefix rec:    <${prefixes.rec}> .
-@prefix recipe: <${prefixes.recipe}> .
-@prefix food:   <${prefixes.food}> .
-@prefix cuisine: <${prefixes.cuisine}> .
-@prefix course: <${prefixes.course}> .
-
-# Your own recipe. Edit it: the graph is rebuilt as you type.
-recipe:tomato-salad a schema:Recipe ;
-    schema:name "Tomato salad"@en, "Tomatensalat"@de ;
-    schema:totalTime "PT10M"^^xsd:dayTimeDuration ;
-    rec:cuisine cuisine:italian ;
-    rec:course course:starter ;
-    schema:suitableForDiet schema:VeganDiet ;
-    rec:hasIngredient food:tomato, food:olive-oil, food:basil, food:salt .
-`
-const starterJsonld = `${JSON.stringify({
-  '@context': {
-    schema: 'https://schema.org/',
-    rec: prefixes.rec,
-    food: prefixes.food,
-    name: { '@id': 'schema:name', '@language': 'en' },
-    totalTime: { '@id': 'schema:totalTime', '@type': 'http://www.w3.org/2001/XMLSchema#dayTimeDuration' },
-    ingredients: { '@id': 'rec:hasIngredient', '@type': '@id' },
-  },
-  '@id': `${prefixes.recipe}tomato-salad`,
-  '@type': 'schema:Recipe',
-  name: 'Tomato salad',
-  totalTime: 'PT10M',
-  ingredients: ['food:tomato', 'food:olive-oil', 'food:basil', 'food:salt'],
-}, null, 2)}\n`
-
-// The starters behind the Hands-on 1 and Hands-on 2 buttons of Create KG.
+// The starters behind the Insert the starter buttons of Hands-on 1 and 2.
 const handsOn1 = `@prefix ex:     <http://example.org/> .
 @prefix schema: <https://schema.org/> .
 @prefix wd:     <${prefixes.wd}> .
@@ -136,7 +103,7 @@ if (/\{\{\w+\}\}/.test(promptGenerate)) throw new Error(`${h2}/prompt-generate.m
 const promptOwnModel = read(h2, 'prompt-own-model.md')
 const promptFix = read(h2, 'prompt-fix.md')
 
-// Validate KG: the course shapes, a short shape to start from, and the files that are broken on purpose.
+// The course shapes and the files that are broken on purpose (b11 is the LLM's first attempt of Hands-on 3).
 // A file is left out when its expected result needs sh:not on the values of a path (the diet rules, sh:or
 // in expected.tsv), which rete 0.7.8 does not report.
 const noRegions = (text) => text.split('\n').filter((line) => !/^# #(end)?region/.test(line)).join('\n') // slide markers
@@ -150,29 +117,7 @@ const buggy = readdirSync(join(root, h2, 'buggy')).filter((f) => f.endsWith('.tt
   const title = bugs.size === 1 ? rows[0][1] : file.slice(4, -4).replaceAll('-', ' ')
   return [{ id: file.slice(0, 3), file, title, expected: rows.length, ttl: read(h2, 'buggy', file) }]
 })
-const smallShapes = `@prefix sh:     <http://www.w3.org/ns/shacl#> .
-@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
-@prefix schema: <https://schema.org/> .
-@prefix ex:     <https://example.org/shapes#> .
-
-# Every recipe has a name and exactly one total time, written as a duration.
-ex:RecipeShape a sh:NodeShape ;
-    sh:targetClass schema:Recipe ;
-    sh:property [
-        sh:path schema:name ;
-        sh:minCount 1 ;
-        sh:message "A recipe needs a name."@en ;
-    ] ;
-    sh:property [
-        sh:path schema:totalTime ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:datatype xsd:dayTimeDuration ;
-        sh:message "A recipe needs one total time, e.g. \\"PT30M\\"^^xsd:dayTimeDuration."@en ;
-    ] .
-`
-
-// Create KG: the whole course graph as Turtle, from the same files as recipes.rete, to read or start from.
+// The example recipes: the whole course graph as Turtle, from the same files as recipes.rete.
 const courseTurtle = ['ontology/ontology.ttl', 'ontology/enumerations.ttl', 'instances.ttl']
   .map((file) => `# ==== ${file} ====\n\n${noRegions(read('src/data', file)).trim()}\n`)
   .join('\n')
@@ -180,23 +125,18 @@ const courseTurtle = ['ontology/ontology.ttl', 'ontology/enumerations.ttl', 'ins
 const data = {
   shapes,
   courseTurtle,
-  smallShapes,
   buggy,
   version,
   prefixes,
   examples,
   mapExample,
   world,
-  starterTurtle,
-  starterJsonld,
   handsOn1,
   handsOn2,
   promptOwnModel,
   promptFix,
   promptGenerate,
-  kgName: 'Recipes',
   roomServer,
-  kg: readFileSync(join(root, 'docs/data/recipes.rete')).toString('base64'),
 }
 
 // Function replacements: the engine and the data contain `$` sequences that String.replace would expand.

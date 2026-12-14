@@ -3,7 +3,8 @@ import { after, before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import WebSocket from 'ws'
-import { WRONG_PASSWORD, joinRoom, joinSections, newRoomName, roomName } from './room.mjs'
+import fc from 'fast-check'
+import { ROOM_NAME, WRONG_PASSWORD, inviteHash, joinRoom, joinSections, newRoomName, roomName, splitTableRoom, tableFile, tableName, tableRoom, takeKey } from './room.mjs'
 
 const MAIN = new URL('../server/main.mjs', import.meta.url).pathname
 /** WebSocket that sends an Origin header, as a browser on the lab's page does. */
@@ -44,6 +45,47 @@ test('room names are cleaned, checked and made unique', () => {
   assert.throws(() => join('kg-ok', '  '), /your name/)
 })
 
+// room names as roomName makes them, and tables as tableName makes them
+const rooms = fc.stringMatching(ROOM_NAME).map(roomName).filter(Boolean)
+const tables = fc.stringMatching(/^[a-z0-9]{1,12}$/)
+
+test('a table gets a room of its own inside the class room, and the room name gives both back', () => {
+  assert.equal(tableRoom('kg-1208-x7f2', ' Table 3 '), 'kg-1208-x7f2-table-3')
+  assert.equal(tableRoom('kg-1208-x7f2', ''), 'kg-1208-x7f2')
+  assert.equal(tableRoom('a', '3'), null)
+  assert.equal(tableRoom('k'.repeat(45), '3'), null)
+  assert.equal(tableName('Table 12'), '12')
+  assert.deepEqual(splitTableRoom('kg-1208-x7f2'), { room: 'kg-1208-x7f2', table: '' })
+  fc.assert(fc.property(rooms, tables, (room, table) => {
+    const name = tableRoom(room, table)
+    if (room.length + '-table-'.length + table.length > 48) return name === null
+    return ROOM_NAME.test(name) && name !== room && JSON.stringify(splitTableRoom(name)) === JSON.stringify({ room, table })
+  }))
+  // any room name, also one that already holds a table, or `-table-` in the class room's own name
+  const named = fc.oneof(rooms, fc.tuple(rooms, tables).map(([r, t]) => `${r}-table-${t}`).filter((n) => ROOM_NAME.test(n)))
+  fc.assert(fc.property(named, (name) => {
+    const { room, table } = splitTableRoom(name)
+    return tableRoom(room, table) === name
+  }))
+})
+
+test('an invite link holds the class room and the password, and gives them back', () => {
+  assert.equal(inviteHash({ room: 'kg-1208-x7f2-table-3', key: ' tulip anchor ' }), 'room=kg-1208-x7f2&key=tulip+anchor')
+  assert.equal(inviteHash({ room: 'kg-1208-x7f2', key: 'k', server: 'wss://a.hf.space', defaultServer: 'wss://a.hf.space' }), 'room=kg-1208-x7f2&key=k')
+  assert.deepEqual(takeKey('#room=kg-1208-x7f2&q=SELECT'), { key: '', rest: 'room=kg-1208-x7f2&q=SELECT' })
+  const lab = 'wss://rete-lab-room.hf.space'
+  const servers = fc.constantFrom('', lab, 'ws://localhost:7860')
+  // any password a person can type, with the characters a link gives a meaning to: & = # + % and spaces
+  const keys = fc.oneof(fc.string({ unit: 'grapheme' }), fc.string({ unit: fc.constantFrom('&', '=', '#', '+', '%', '?', ' ', 'a', 'é', '🍅') }))
+  fc.assert(fc.property(rooms, fc.option(tables, { nil: '' }), keys, servers, fc.string({ unit: 'grapheme' }), (room, table, key, server, q) => {
+    const hash = inviteHash({ room: tableRoom(room, table) ?? room, key, server, defaultServer: lab })
+    const { key: back, rest } = takeKey(`#${hash}&q=${encodeURIComponent(q)}`)
+    const p = new URLSearchParams(rest)
+    return back === key.trim() && !p.has('key') && p.get('room') === room && p.get('q') === q &&
+      (p.get('server') ?? '') === (server === lab ? '' : server)
+  }))
+})
+
 test('two people share sections, their names and texts, and see each other', async () => {
   const room = newRoomName('kg-test')
   const ann = join(room, 'Ann')
@@ -75,6 +117,37 @@ test('two people share sections, their names and texts, and see each other', asy
   } finally {
     ann.leave()
     bob.leave()
+  }
+})
+
+test('a table shares one file, which the teacher sees with the files of the other tables', async () => {
+  assert.deepEqual(tableFile(' Table 3 '), { key: 'table-3', name: 'Table 3' })
+  assert.equal(tableFile(''), null)
+  const room = newRoomName('kg-test')
+  const ann = join(room, 'Ann')
+  const bob = join(room, 'Bob')
+  const teacher = join(room, 'Robin')
+  try {
+    assert.throws(() => ann.file('table-3'), /not loaded/)
+    await Promise.all([ann.synced, bob.synced, teacher.synced])
+    assert.throws(() => ann.file('Table 3'), /File keys/)
+    let updates = 0
+    teacher.onUpdate(() => { updates++ })
+    // both open table 3 at the same moment: one text, nothing lost
+    const a = ann.file('table-3', 'Table 3')
+    const b = bob.file('table-3', 'Table 3')
+    a.insert(0, 'ex:a ex:p ex:o .\n')
+    b.insert(0, '@prefix ex: <http://example.org/> .\n')
+    bob.file('table-12', 'Table 12').insert(0, '# table 12\n')
+    await until(() => a.toString() === b.toString() && a.toString().includes('ex:a') && a.toString().includes('@prefix'))
+    await until(() => teacher.files().length === 2)
+    assert.deepEqual(teacher.files().map((f) => [f.key, f.name]), [['table-3', 'Table 3'], ['table-12', 'Table 12']], 'tables by number')
+    assert.equal(teacher.files()[0].text.toString(), a.toString())
+    assert.ok(updates > 0)
+  } finally {
+    ann.leave()
+    bob.leave()
+    teacher.leave()
   }
 })
 

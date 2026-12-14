@@ -77,6 +77,7 @@ SELECT * WHERE {
 <p class="fine">Sources: W3C RDF 1.1 Concepts · W3C JSON-LD 1.1 · W3C SHACL · W3C SPARQL 1.1 · Neo4j Cypher 25 · Neo4j GDS</p>
 
 <!--
+Optional opener, out loud: who has used SQL, a graph database such as Neo4j, a triplestore? It tells you which comparisons will land.
 Show of hands before each reveal. There are no wrong answers if people can give a reason.
 The fourth click shows the summary cards; the fifth, the same path query in Cypher and SPARQL.
 RDF: shared IRIs mean no key mapping when merging; W3C standards and JSON-LD for reuse; SHACL shapes run on any SHACL engine.

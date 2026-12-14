@@ -1,8 +1,10 @@
 ---
-minutes: 7
+minutes: 10
 ---
 
 # Compare your models
+
+Two groups present, 2 minutes each: your data first, then your terms.
 
 - Did you make allergens a class, or a list of values?
 - Where did quantities and units go?
@@ -10,6 +12,7 @@ minutes: 7
 - What did the LLM get right, and what did it miss?
 
 <!--
-Two or three groups show their model in the lab (the drawing, or By class). There are several good answers; the test is whether the
-five questions can be answered. Everyone continues with the reference model from here.
+Pick two groups with different models. They show it in the lab (the drawing, or By class); the others ask one question each.
+There are several good answers; the test is whether their two questions can be answered from their data.
+Then the reference model on the next slide.
 -->

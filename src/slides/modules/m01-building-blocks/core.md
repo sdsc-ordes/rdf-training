@@ -19,6 +19,10 @@ src: ./parts/04-turtle.md
 ---
 
 ---
+src: ./parts/20-rete-lab.md
+---
+
+---
 src: ./parts/03-warm-up.md
 ---
 
@@ -27,5 +31,5 @@ src: ./parts/08-relational.md
 ---
 
 ---
-src: ./parts/05-in-the-wild.md
+src: ./parts/05-in-the-wild-2h.md
 ---

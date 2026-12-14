@@ -4,9 +4,9 @@ minutes: 25
 
 # Hands-on 2 · Model the recipe domain
 
-1. **Alone · 5 min:** underline the nouns and verbs in the five questions
-2. **Groups of 3–4 · 15 min:** write the classes and properties in Create KG, starting from **Hands-on 2**; reuse terms from [schema.org/Recipe](https://schema.org/Recipe) where they fit
-3. **Optional · 5 min:** ask an LLM for a class and property table for the same questions, and compare
+1. **Data first · 15 min:** pick two of the five questions; below the example recipe, write two or three recipes with the facts those questions need
+2. **Then the terms · 7 min:** define every class and property your data uses; reuse [schema.org/Recipe](https://schema.org/Recipe) where it fits
+3. **Optional · 3 min:** ask an LLM which terms the same questions need, and compare
 
 <div class="cq-box">
   <ol>
@@ -19,10 +19,12 @@ minutes: 25
 </div>
 
 <div class="exercise-meta">
-  <span><b>25 min</b> · <b>RETE lab</b> at sdsc-ordes.github.io/rdf-training/lab<br />Create KG → <b>Hands-on 2</b> under Start from: a starter model in Turtle</span>
+  <span><b>Groups of 3–4 · 25 min</b> · <b>RETE lab</b> at sdsc-ordes.github.io/rdf-training/lab<br />Tab <b>Hands-on 2</b> → <b>Insert the starter</b>: one example recipe and the terms it uses<br />One file per group: join your table from the invite link</span>
 </div>
 
 <!--
 Walk around. Useful nudges: where do allergens live? What about products like soy sauce?
 How would you answer "grown in Spain" without a country IRI?
+Groups that finish step 1 early: does every value that should be a thing have an IRI?
+Afterwards two groups present their data and terms (next slide), so tell them now.
 -->

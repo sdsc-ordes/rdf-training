@@ -42,19 +42,11 @@ It is good at single-hop lookups in text and remains the right tool for those.
 minutes: 2
 ---
 
-# Three ways to bring in a graph
+# Two ways to bring in a graph
 
 <div class="sdsc-features ways">
   <div class="sdsc-feature">
-    <h3>A · LLM-built graph</h3>
-    <p class="lbl">built by</p>
-    <div class="chips"><span>documents</span><i>→</i><span>LLM</span><i>→</i><span>graph</span></div>
-    <p class="lbl">facts found by</p>
-    <div class="chips"><span>communities</span><i>→</i><span>LLM reports</span></div>
-    <p class="eg">Microsoft GraphRAG, LightRAG</p>
-  </div>
-  <div class="sdsc-feature">
-    <h3>B · Curated KG</h3>
+    <h3>A · Curated KG</h3>
     <p class="lbl">built by</p>
     <div class="chips"><span>people, mappings</span><i>→</i><span>KG + SHACL</span></div>
     <p class="lbl">facts found by</p>
@@ -62,9 +54,9 @@ minutes: 2
     <p class="eg">Text-to-SPARQL, SPARQL MCP servers</p>
   </div>
   <div class="sdsc-feature">
-    <h3>C · Hybrid</h3>
+    <h3>B · Hybrid</h3>
     <p class="lbl">built by</p>
-    <div class="chips"><span>graph from A or B</span><i>→</i><span>entity vectors</span></div>
+    <div class="chips"><span>graph</span><i>→</i><span>entity vectors</span></div>
     <p class="lbl">facts found by</p>
     <div class="chips"><span>vector search</span><i>→</i><span>graph links</span></div>
     <p class="eg">HybridRAG</p>
@@ -73,11 +65,10 @@ minutes: 2
 
 <div class="chips ways-end"><span>facts found</span><i>→</i><span class="hl">LLM writes the answer</span></div>
 
-<p class="fine">Sources: Edge et al. 2024 · Guo et al. 2024 · Pan et al. 2024 · Sarmah et al. 2024</p>
+<p class="fine">Sources: Pan et al. 2024 · Sarmah et al. 2024</p>
 
 <!--
-A suits large unstructured corpora and "global" questions, at a high indexing cost.
-B suits structured, governed data: answers can cite IRIs. Shapes (SHACL) describe the schema to the LLM.
-C is what most production systems end up with.
+A suits structured, governed data: answers can cite IRIs. Shapes (SHACL) describe the schema to the LLM.
+B is what most production systems end up with.
 "Built by" is the top row of each diagram on the next slides, "Facts found by" the bottom row.
 -->

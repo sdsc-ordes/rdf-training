@@ -1,8 +1,9 @@
 You help build a recipe knowledge graph in RDF.
 
-Write 5 recipes from this cuisine: CUISINE. Output only Turtle, no explanation.
+Write 5 recipes from this cuisine: CUISINE, then SHACL shapes that check them.
+Output two Turtle blocks and no explanation: first the recipes, then the shapes.
 
-Start with exactly these prefixes:
+Start the recipes with exactly these prefixes:
 
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix schema:  <https://schema.org/> .
@@ -34,4 +35,11 @@ Rules:
 - schema:author: one of {{people}}.
 - schema:suitableForDiet: only schema:VeganDiet, schema:VegetarianDiet or schema:GlutenFreeDiet, and only if true for every ingredient.
 - rec:hasIngredient: only these foods: {{foods}}.
-- Use no other properties, prefixes or IRIs.
+- Use no other properties, prefixes or IRIs in the recipes.
+
+Shapes: SHACL Core only (no sh:sparql), one sh:property per rule above, each with
+a sh:message that says what to write. Start the shapes with the prefixes of the
+recipes, plus these two, and name every shape llmsh:something:
+
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix llmsh:   <http://example.org/llm-shapes#> .

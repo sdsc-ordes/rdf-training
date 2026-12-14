@@ -23,6 +23,10 @@ Part 1: RDF, modelling, SHACL and LLMs
 <div class="sdsc-meta">Robin Franken · Swiss Data Science Center · 2×3 h course, part 1</div>
 
 ---
+src: ./shared/about-me.md
+---
+
+---
 minutes: 2
 ---
 
@@ -31,22 +35,23 @@ minutes: 2
 <table class="agenda">
   <thead><tr><th>Time</th><th>Session</th><th>Format</th></tr></thead>
   <tbody>
-    <tr class="pause"><td>13:30–13:40</td><td>Welcome and introduction</td><td></td></tr>
-    <tr><td>13:40–14:00</td><td><b>Building blocks: nodes, edges, triples and IRIs</b><small>How facts become subject–predicate–object statements, and why global identifiers matter. Hands-on 1: three sentences as triples.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
-    <tr><td>14:00–14:25</td><td><b>RDF and property graphs</b><small>The W3C stack (RDF, RDFS, OWL, SKOS, SHACL, SPARQL) and when a property graph suits the data better.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr><td>14:25–14:50</td><td><b>Modelling a domain: from questions to classes and properties</b><small>Competency questions, schema design, SKOS lists and reuse of existing vocabularies.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr class="pause"><td>14:50–15:05</td><td>Coffee break</td><td></td></tr>
-    <tr><td>15:05–15:35</td><td><b>Hands-on 2: model the recipe domain</b><small>Turn five competency questions into classes and properties, then compare the groups' models.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
-    <tr><td>15:35–16:05</td><td><b>Validating data with SHACL</b><small>Shapes and constraints that catch inconsistent data before it reaches applications.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr><td>16:05–16:25</td><td><b>How LLMs can help build knowledge graphs</b><small>Ontology drafting, entity and relation extraction, triple generation and validation in the loop.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr class="pause"><td>16:25–16:30</td><td>Questions and outlook on part 2</td><td></td></tr>
+    <tr class="pause"><td>14:00–14:10</td><td>Welcome, introductions and why graphs</td><td></td></tr>
+    <tr><td>14:10–14:30</td><td><b>Building blocks: nodes, edges, triples and IRIs</b><small>What RDF is, triples and global identifiers. Hands-on 1: three sentences as triples.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
+    <tr><td>14:30–14:40</td><td><b>The RDF stack</b><small>What a knowledge graph contains and the W3C standards: RDF, RDFS, OWL, SKOS, SHACL, SPARQL.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>14:40–14:55</td><td><b>Property graphs</b><small>The other common graph model, how it compares with RDF and when it suits the data better.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>14:55–15:20</td><td><b>Modelling a domain: from questions to classes and properties</b><small>Competency questions, schema design, SKOS lists and reuse of existing vocabularies.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr class="pause"><td>15:20–15:35</td><td>Coffee break</td><td></td></tr>
+    <tr><td>15:35–16:05</td><td><b>Hands-on 2: model the recipe domain</b><small>Recipe data for two competency questions, then the classes and properties it uses; groups present.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
+    <tr><td>16:05–16:35</td><td><b>Validating data with SHACL</b><small>Shapes and constraints that catch inconsistent data before it reaches applications.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>16:35–16:55</td><td><b>How LLMs can help build knowledge graphs</b><small>Ontology drafting, entity and relation extraction, triple generation and validation in the loop.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr class="pause"><td>16:55–17:00</td><td>Questions and outlook on part 2</td><td></td></tr>
   </tbody>
 </table>
 
 <!--
 Times are rough estimates per session; adjust them per event.
 One running example in both parts: a recipe knowledge graph.
-All four hands-on run in the RETE lab, sdsc-ordes.github.io/rdf-training/lab. The steps are on the hands-on slides and in the lab's Guide tab.
+All four hands-on run in the RETE lab, sdsc-ordes.github.io/rdf-training/lab. The steps are on the hands-on slides and in the lab's tab for each hands-on.
 -->
 
 ---
@@ -92,9 +97,9 @@ layout: section
 
 <div class="sdsc-section-num">02</div>
 
-# RDF and property graphs
+# The RDF stack
 
-The W3C stack and labelled property graphs
+What a knowledge graph contains and the W3C standards for each part
 
 ---
 src: ./modules/m02-stack-vs-lpg/full.md
@@ -105,6 +110,20 @@ layout: section
 ---
 
 <div class="sdsc-section-num">03</div>
+
+# Property graphs
+
+The other common graph model, compared with RDF
+
+---
+src: ./modules/m10-property-graphs/full.md
+---
+
+---
+layout: section
+---
+
+<div class="sdsc-section-num">04</div>
 
 # Modelling a domain
 
@@ -121,7 +140,7 @@ minutes: 15
 
 # Coffee break
 
-Back at 15:05 for hands-on 2
+Back at 15:35 for hands-on 2
 
 ---
 src: ./modules/h1-model/full.md
@@ -131,7 +150,7 @@ src: ./modules/h1-model/full.md
 layout: section
 ---
 
-<div class="sdsc-section-num">04</div>
+<div class="sdsc-section-num">05</div>
 
 # Validating data
 
@@ -145,7 +164,7 @@ src: ./modules/m04-shacl/full.md
 layout: section
 ---
 
-<div class="sdsc-section-num">05</div>
+<div class="sdsc-section-num">06</div>
 
 # LLMs build graphs
 
@@ -170,6 +189,10 @@ minutes: 2
 </div>
 
 ---
+src: ./shared/pyramid-of-worry.md
+---
+
+---
 layout: cover
 minutes: 3
 ---
@@ -189,6 +212,28 @@ minutes: 3
   <img src="/partners/EPFL_logo_white.png" alt="EPFL" />
   <img src="/partners/PSI_logo_white.png" alt="PSI" />
 </div>
+
+---
+layout: section
+---
+
+# Backup
+
+---
+src: ./shared/iri-anatomy.md
+---
+
+---
+src: ./shared/inference.md
+---
+
+---
+src: ./shared/owl-shacl.md
+---
+
+---
+src: ./shared/shape-toolbox.md
+---
 
 ---
 src: ./references/two-parts-1.md

@@ -37,7 +37,7 @@ graph LR
 </div>
 
 <!--
-Other models can work too; check yours against the five competency questions.
+Other models can work too; check yours against the five competency questions. Everyone continues with this reference model from here.
 Question 2: Recipe -> rec:hasIngredient -> Food (and rec:containsIngredient for products) -> rec:hasAllergen gluten; meat and fish are food types (subclasses). Hands-on 4 query q09.
 Question 3: Recipe -> rec:hasIngredient -> Food -> rec:grownIn -> wd:Q29. Hands-on 4 query q06.
 The same model also answers questions 4 (fish) and 5 (cuisines, diets); question 1 needs schema:totalTime, which the diagram leaves out.

@@ -8,6 +8,8 @@ export { bindTextarea }
 export { sectionFormat, unionSections, validateEach } from './classgraph.mjs'
 
 export const KINDS = ['data', 'shapes', 'query']
+/** Keys of shared files: a table's file is `table-<table>` (see tableFile). */
+export const FILE_KEY = /^[a-z0-9][a-z0-9-]{0,39}$/
 /** Room names, as the server accepts them: 3 to 48 lower-case letters, digits and dashes. */
 export const ROOM_NAME = /^[a-z0-9][a-z0-9-]{2,47}$/
 /** The close code of a missing or wrong class password (the server's CLOSE.password). */
@@ -27,6 +29,59 @@ export function roomName(text) {
 export function newRoomName(prefix = 'kg', now = new Date(), random = randomId) {
   const day = `${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`
   return roomName(`${prefix}-${day}-${random(4)}`)
+}
+
+// A table's room is the class room's name, `-table-` and the table: kg-1208-x7f2-table-3. The server sees
+// an ordinary room, so a table needs no link of its own and the class password still applies.
+const TABLE_ROOM = /^(.+)-table-([a-z0-9]{1,12})$/
+const MAX_TABLE = 12
+
+/** Return a table from free text: its letters and digits, without a leading word "table"; '' for none. */
+export function tableName(text) {
+  return String(text ?? '').trim().toLowerCase().replace(/^table\s+/, '').replace(/[^a-z0-9]+/g, '')
+}
+
+/**
+ * Return the room of table `table` in class room `room`, or the class room itself when `table` is empty.
+ * Return null when no valid room name can be made: a bad room name, or one too long with the table.
+ */
+export function tableRoom(room, table) {
+  const base = roomName(room), t = tableName(table)
+  if (!base || !t) return base
+  return t.length > MAX_TABLE ? null : roomName(`${base}-table-${t}`)
+}
+
+/** Return the key and the name of the shared file of table `table`, or null when the table is empty. */
+export function tableFile(table) {
+  const t = tableName(table)
+  return t && t.length <= MAX_TABLE ? { key: `table-${t}`, name: `Table ${t}` } : null
+}
+
+/** Split a room name into its class room and its table, which is '' for a class room. */
+export function splitTableRoom(name) {
+  const text = String(name ?? ''), m = TABLE_ROOM.exec(text)
+  return m && roomName(m[1]) === m[1] ? { room: m[1], table: m[2] } : { room: text, table: '' }
+}
+
+/**
+ * Return the hash of an invite link: the class room, the class password `key`, and the room server when it is
+ * not `defaultServer`. A table's room gives its class room, so each person types their own table.
+ * The link holds the password: send it to the class directly, never on a slide or a public page.
+ */
+export function inviteHash({ room, key, server = '', defaultServer = '' }) {
+  const p = new URLSearchParams({ room: splitTableRoom(room).room })
+  const password = String(key ?? '').trim()
+  if (password) p.set('key', password)
+  if (server && server !== defaultServer) p.set('server', server)
+  return p.toString()
+}
+
+/** Split a link's hash into the class password it holds ('' for none) and the rest of the hash. */
+export function takeKey(hash) {
+  const p = new URLSearchParams(String(hash ?? '').replace(/^#/, ''))
+  const key = (p.get('key') ?? '').trim()
+  p.delete('key')
+  return { key, rest: p.toString() }
 }
 
 function randomId(length = 10) {
@@ -160,6 +215,35 @@ export function joinRoom({ server, room, name, key = '', WebSocketPolyfill = glo
       }
       sections.observeDeep(observer)
       return () => sections.unobserveDeep(observer)
+    },
+    /**
+     * Return the shared file `key`, a Y.Text that everyone in the room can edit, and list it as `name`.
+     * A file is a top-level type of the doc, so two people opening the same file at once get one text.
+     */
+    file(key, name = key) {
+      if (!FILE_KEY.test(key)) throw new Error(`File keys are lower-case letters, digits and dashes, not "${key}"`)
+      mustBeSynced()
+      const files = doc.getMap('files')
+      if (!files.has(key)) files.set(key, { name: String(name).trim().slice(0, MAX_NAME) || key })
+      return doc.getText(`file:${key}`)
+    },
+    /** Return the shared files, { key, name, text }, by name; entries others wrote are checked, not trusted. */
+    files() {
+      const out = []
+      for (const [key, value] of doc.getMap('files').entries()) {
+        if (!FILE_KEY.test(key)) continue
+        let text
+        try { text = doc.getText(`file:${key}`) } catch { continue } // someone made `file:<key>` another type
+        const name = String((value && typeof value === 'object' && value.name) ?? '').slice(0, MAX_NAME) || key
+        out.push({ key, name, text })
+      }
+      return out.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }) || a.key.localeCompare(b.key))
+    },
+    /** Call `cb()` after every change to the room's content, by anyone; return a function that stops it. */
+    onUpdate(cb) {
+      const handler = () => cb()
+      doc.on('update', handler)
+      return () => doc.off('update', handler)
     },
     /** Bind a textarea to a section's text; return the binding ({ undo, redo, destroy }). */
     bind(textarea, id, opts) {

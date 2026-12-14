@@ -51,12 +51,41 @@ SELECT ?name WHERE {
 
 <p v-click>The Caesar salad is missing because the query does not follow <code>rdfs:subClassOf</code>. The spaghetti is missing because its Parmesan is inside the pesto.</p>
 
+<div v-click class="popup code-popup">
+<p><b>Following both paths</b></p>
+<div class="popup-pair">
+<div>
+
+```sparql
+SELECT DISTINCT ?name WHERE {
+  ?recipe schema:name ?name ;
+          rec:hasIngredient/rec:containsIngredient* ?food .
+  ?food a/rdfs:subClassOf* rec:Cheese .
+  FILTER(lang(?name) = "en")
+}
+```
+
+</div>
+<div>
+<table class="compact tight">
+  <thead><tr><th>?name</th></tr></thead>
+  <tbody>
+    <tr><td><code>"Half-and-half fondue"@en</code></td></tr>
+    <tr><td><code>"Caesar salad"@en</code></td></tr>
+    <tr><td><code>"Spaghetti with pesto"@en</code></td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div v-click class="sdsc-takeaway"><b>Question:</b> why are <code>rec:hasIngredient</code> and <code>rec:containsIngredient</code> two properties?</div>
+</div>
+
 <!--
 Ask the room to predict before revealing. Most people expect three recipes with one row each.
 Three rows for one recipe: the pattern fits once for each name of the fondue. The language filter from the previous query, FILTER(lang(?name) = "en"), leaves one row.
 The fondue matches through Vacherin Fribourgeois, which is typed rec:Cheese. Gruyère alone would not match.
 Caesar salad: Parmesan is a rec:HardCheese. The subclass triple is in the graph, but a query matches only the triples written there and does no inference. Validation behaves the same way (the vegan rule in the SHACL section).
 Spaghetti: the Parmesan is an ingredient of the pesto, two steps from the recipe.
-"Following paths" fixes both, with rec:hasIngredient/rec:containsIngredient* and a/rdfs:subClassOf*.
-The data is an excerpt of the course graph; the same query on the whole graph in the RETE lab returns the same three rows.
+Third click: the popup follows both paths and finds all three recipes. The ingredient path rec:hasIngredient/rec:containsIngredient* alone adds no row: the Parmesan in the pesto is typed rec:HardCheese, so the spaghetti also needs a/rdfs:subClassOf*. Without DISTINCT the fondue comes back six times (three names, matched through the Gruyère and through the Vacherin).
+The data is an excerpt of the course graph; on the whole graph in the RETE lab, both queries return the same rows as here.
 -->

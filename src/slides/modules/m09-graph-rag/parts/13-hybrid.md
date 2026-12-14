@@ -2,7 +2,7 @@
 minutes: 3
 ---
 
-# C · Hybrid of vector search and graph
+# B · Hybrid of vector search and graph
 
 ```mermaid {scale: 0.6}
 graph TB

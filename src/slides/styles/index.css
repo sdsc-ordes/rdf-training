@@ -34,12 +34,7 @@
 .caveat { background: #FDECEA; border-left: 0.22rem solid #C62828; padding: 0.5rem 0.9rem; margin: 0.8rem 0; font-size: 0.85rem; }
 html.dark .caveat { background: #3A1E1E; border-left-color: #E57373; }
 
-/* Where the terms fit: nested boxes, left half kinds of, right half parts of. */
-.terms { display: grid; grid-template-columns: 2fr auto 3fr; gap: 0.8rem; align-items: start; margin-top: 0.6rem; font-size: 0.85rem; }
-.terms-head { margin: 0 0 0.4rem; font-family: var(--sdsc-font-heading); font-weight: 600; color: var(--sdsc-content-heading); }
-.terms-head span { font-family: var(--sdsc-font-body); font-weight: 400; color: var(--sdsc-text-grey); font-size: 0.8rem; }
-.terms-arrow { align-self: start; margin-top: 6rem; padding: 0 0.9rem 0.25rem 0.2rem; position: relative; border-bottom: 2px solid var(--sdsc-primary); color: var(--sdsc-primary); }
-.terms-arrow::after { content: ""; position: absolute; right: -2px; bottom: -6px; border-left: 9px solid var(--sdsc-primary); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+/* Nested boxes: a box inside a box is a kind of it or a part of it. */
 .terms-row { display: grid; grid-template-columns: 2fr 3fr; gap: 0.5rem; align-items: start; }
 .tbox { padding: 0.3rem 0.6rem 0.4rem; margin-top: 0.3rem; border-radius: 0.35rem; line-height: 1.3; }
 .tbox b { font-family: var(--sdsc-font-heading); font-weight: 600; color: var(--sdsc-content-heading); }
@@ -101,6 +96,8 @@ html.dark { --rule-ok: #A9D77F; --rule-no: #E57373; --rule-warn: #EDB459; }
 /* The path query popup: a long SPARQL listing, so the popup starts under the title. */
 .path-popup { top: 4.8rem; bottom: auto; --slidev-code-font-size: 0.5rem; --slidev-code-line-height: 12px; }
 .popup-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.3rem; }
+/* A discussion question at the foot of a code popup. */
+.code-popup .sdsc-takeaway { margin: 0.6rem 0 0; }
 .slidev-layout .code-popup p.lbl { margin-top: 0.2rem; font-size: 0.7rem; color: var(--sdsc-text-grey); }
 .slidev-layout .code-popup :is(pre, code) { white-space: pre-wrap; overflow-wrap: anywhere; }
 .slidev-layout .code-popup .line { display: inline-block; vertical-align: top; padding-left: 2em; text-indent: -2em; }
@@ -337,13 +334,13 @@ html.dark .bars { --bar-base: #5E5E5E; }
 .ingest .how .ok::before { content: "\2713"; color: var(--rule-ok); }
 .ingest .how .no::before { content: "\2717"; color: var(--rule-no); }
 .ingest .kg { grid-column: 5; grid-row: 1 / span 4; align-self: stretch; display: flex; align-items: center; justify-content: center; padding: 0.6rem; border-radius: 0.4rem; background: var(--sdsc-primary); color: var(--sdsc-text-on-dark); font-family: var(--sdsc-font-heading); font-weight: 600; text-align: center; }
-/* Reusing vocabularies: one recipe, each term marked by the vocabulary it comes from.
+/* (Re)using vocabularies: one recipe, each term marked by the vocabulary it comes from.
    Categorical slots 1-5 of the validated reference palette, stepped per mode; text keeps the text colour. */
 :root { --voc-1: #257de0; --voc-2: #f47230; --voc-3: #00b894; --voc-4: #f2a600; --voc-5: #ee7fac; }
 html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e05; --voc-5: #e24d8b; }
 .vocab-mix { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.6rem; align-items: center; margin-top: 0.8rem; }
 .slidev-layout pre.vocab-code { margin: 0; padding: 0.8rem 1rem; border-radius: 0.35rem; background: var(--sdsc-background-alt); font-family: var(--sdsc-font-mono); font-size: 0.72rem; line-height: 1.75; white-space: pre; }
-.vocab-code .vc { border-bottom: 0.2em solid; }
+.vocab-code .vc { border-bottom-width: 0.2em; border-bottom-style: solid; }
 .vocab-code .cm { color: var(--sdsc-text-grey); }
 .vc-1 { border-color: var(--voc-1); } .vc-2 { border-color: var(--voc-2); } .vc-3 { border-color: var(--voc-3); } .vc-4 { border-color: var(--voc-4); } .vc-5 { border-color: var(--voc-5); }
 .vocab-legend > div { display: grid; grid-template-columns: 0.9rem 1fr; column-gap: 0.6rem; padding: 0.35rem 0; border-top: 1px solid var(--sdsc-border); }
@@ -408,16 +405,21 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 /* A link that opens the slide's query in the RETE lab, for a live demo. */
 .slidev-layout p.lab-link { position: absolute; top: 1.9rem; right: 3.4rem; margin: 0; font-size: 0.85rem; }
 .slidev-layout p.lab-link a { padding: 0.2rem 0.6rem; border: 1px solid var(--sdsc-primary); border-radius: 0.3rem; color: var(--sdsc-primary); text-decoration: none; }
-/* Open Pulse: pipeline strip on the left, the four provenance questions on the right. */
+/* Open Pulse: pipeline strip on the left, the four provenance questions on the right. The pipeline is a
+   grid: steps and arrows in column 1 (rows 1-9), the provenance graph in column 2 beside Extraction to
+   Unifier (rows 3-7). An .op-feed is a dashed link across the column gap, so its width is the gap. */
 .op { display: grid; grid-template-columns: 2fr 3fr; gap: 1.6rem; align-items: start; margin-top: 0.4rem; }
-.op-pipe { display: flex; flex-direction: column; align-items: stretch; }
+.op-pipe { --op-gap: 1.4rem; display: grid; grid-template-columns: 1fr 6.4rem; column-gap: var(--op-gap); }
+.op-pipe > * { grid-column: 1; }
+.op-pipe > .op-step.prov { grid-column: 2; grid-row: 3 / 8; display: flex; align-items: center; justify-content: center; text-align: center; }
+.op-pipe > .op-store { grid-column: 1 / -1; }
+.op-feed { position: absolute; left: 100%; bottom: 50%; width: var(--op-gap); border-bottom: 1.5px dashed var(--sdsc-primary); font-family: var(--sdsc-font-heading); font-size: 0.62rem; font-weight: 600; line-height: 1.2; text-align: center; color: var(--sdsc-primary); }
 .op-pipe > i { font-style: normal; line-height: 1; text-align: center; color: var(--sdsc-text-grey); }
-.op-step { padding: 0.25rem 0.6rem; border: 1px solid var(--sdsc-border); border-radius: 0.3rem; }
+.op-step { position: relative; padding: 0.25rem 0.6rem; border: 1px solid var(--sdsc-border); border-radius: 0.3rem; }
 .op-step b { display: block; font-family: var(--sdsc-font-heading); font-size: 0.82rem; font-weight: 600; }
 .op-step small { display: block; font-size: 0.64rem; line-height: 1.3; color: var(--sdsc-text-grey); }
 .op-step.graph { border-color: var(--sdsc-primary); background: var(--sdsc-light-blue-bg); }
 .op-step.prov { border-style: dashed; border-color: var(--sdsc-primary); }
-.op-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
 .slidev-layout p.op-store { margin-top: 0.4rem; font-size: 0.66rem; color: var(--sdsc-text-grey); text-align: center; }
 .op-ladder > div { display: grid; grid-template-columns: 1.4rem 1fr auto; column-gap: 0.6rem; row-gap: 0.1rem; padding: 0.45rem 0; border-top: 1px solid var(--sdsc-border); }
 .op-ladder > div > b { grid-row: span 2; font-family: var(--sdsc-font-heading); font-size: 1.2rem; color: var(--sdsc-primary); }
@@ -437,3 +439,184 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 /* Use-case diagrams shrink to their column instead of pushing the text off the slide. */
 .case-diagram { min-width: 0; }
 .case-diagram svg { max-width: 100%; height: auto; }
+/* About me: a small knowledge graph drawn as inline SVG (generated layout, arrows end at the node borders). */
+.me-graph { display: block; width: 100%; max-height: 24rem; margin-top: 0.2rem; }
+.me-graph line { stroke: var(--sdsc-primary); stroke-width: 1.4; }
+.me-graph marker path { fill: var(--sdsc-primary); }
+.me-graph text { font-size: 14px; text-anchor: middle; fill: var(--sdsc-content-heading); }
+.me-graph text.el { font-size: 11.5px; fill: var(--sdsc-text-grey); paint-order: stroke; stroke: var(--sdsc-background); stroke-width: 5px; stroke-linejoin: round; }
+.me-graph text.sub { font-size: 10.5px; fill: var(--sdsc-text-grey); }
+.me-graph .n rect { fill: var(--sdsc-background); stroke: var(--sdsc-primary); stroke-width: 1.2; }
+.me-graph .me rect { fill: var(--sdsc-secondary); stroke: var(--sdsc-secondary); }
+.me-graph .me text { fill: var(--sdsc-text-on-dark); font-weight: 600; }
+.me-graph .org rect { fill: var(--sdsc-light-blue-bg); }
+.me-graph .place rect { stroke-dasharray: 4 3; }
+/* Why graphs: four problems, each with a question, a chip diagram and how tables and graphs handle it. */
+.sdsc-features.why-graphs { gap: 0.9rem; margin-top: 0.9rem; }
+.why-graphs .sdsc-feature { display: flex; flex-direction: column; padding: 0.7rem 0.8rem; }
+.slidev-layout .why-graphs p.q { min-height: 2.6em; margin: 0 0 0.2rem; font-size: 0.76rem; font-style: italic; line-height: 1.3; color: var(--sdsc-text-grey); }
+.why-graphs .chips { margin: 0.2rem 0 0.6rem; }
+.why-graphs .chips span { font-size: 0.7rem; }
+.why-graphs .chips code { font-size: 0.62rem; }
+.slidev-layout .why-graphs p.cmp { margin: 0.3rem 0 0; font-size: 0.78rem; line-height: 1.35; }
+.slidev-layout .why-graphs p.cmp + p.cmp { font-weight: 600; color: var(--sdsc-content-heading); }
+.why-graphs p.cmp b { display: block; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sdsc-text-grey); }
+.slidev-layout p.why-else { margin-top: 0.9rem; font-size: 0.8rem; color: var(--sdsc-text-grey); }
+/* What is RDF: the acronym spelled out, then a timeline. */
+.acro { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 1rem; }
+.acro > div { padding-top: 0.4rem; border-top: 0.22rem solid var(--sdsc-primary); }
+.acro b { font-family: var(--sdsc-font-heading); font-size: 2.4rem; line-height: 1; color: var(--sdsc-primary); }
+.acro span { font-family: var(--sdsc-font-heading); font-size: 1.4rem; font-weight: 600; color: var(--sdsc-content-heading); }
+.slidev-layout .acro p { margin: 0.4rem 0 0; font-size: 0.85rem; line-height: 1.4; }
+.timeline { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 2.2rem; }
+.timeline::before { content: ""; position: absolute; top: 0.45rem; left: 0; right: 0; border-top: 2px solid var(--sdsc-border); }
+.timeline > div { position: relative; padding: 1.3rem 0.7rem 0 0; }
+.timeline > div::before { content: ""; position: absolute; top: 0.12rem; left: 0; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--sdsc-primary); }
+.timeline b { display: block; font-family: var(--sdsc-font-heading); font-weight: 600; color: var(--sdsc-content-heading); }
+.timeline span { display: block; margin-top: 0.15rem; font-size: 0.74rem; line-height: 1.35; color: var(--sdsc-text-grey); }
+/* A prefix and the part of the IRI it stands for, marked alike. */
+.pfx-demo code { font-size: 0.78em; }
+.pfx-demo mark { padding: 0 0.1em; border-radius: 0.15em; background: var(--sdsc-light-blue-bg); color: inherit; }
+/* IRI rules: five rules in two columns; style choices in one column. */
+.iri-rules.five { grid-template-rows: repeat(3, auto); }
+.iri-rules.style { grid-template-rows: none; grid-auto-flow: row; margin-top: 1.4rem; }
+/* Anatomy of an IRI: each part underlined in a colour, a legend names the parts. */
+.iri-anatomy { margin-top: 1.2rem; }
+.slidev-layout .iri-anatomy p.iri-line { margin: 0 0 0.7rem; }
+.slidev-layout .iri-line > code { padding: 0; background: none; font-size: 1rem; }
+.iri-line span { padding-bottom: 0.1rem; border-bottom: 0.22rem solid; }
+.iri-line .s1 { border-color: var(--voc-1); } .iri-line .s2 { border-color: var(--voc-2); } .iri-line .s3 { border-color: var(--voc-3); } .iri-line .s4 { border-color: var(--voc-4); }
+.iri-line .s123 { border-image: linear-gradient(90deg, var(--voc-1), var(--voc-2), var(--voc-3)) 1; }
+.iri-line small { margin-left: 1rem; font-size: 0.72rem; color: var(--sdsc-text-grey); }
+.iri-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 0.2rem; font-size: 0.78rem; }
+.iri-legend i { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.4rem; border-radius: 0.15rem; vertical-align: -0.1rem; }
+.iri-legend i.s1 { background: var(--voc-1); } .iri-legend i.s2 { background: var(--voc-2); } .iri-legend i.s3 { background: var(--voc-3); } .iri-legend i.s4 { background: var(--voc-4); }
+/* What a knowledge graph contains: the listing on the left, the nested parts on the right. */
+.kg-parts { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.2rem; align-items: start; margin-top: 0.4rem; }
+.slidev-layout .kg-parts pre { margin: 0; }
+.kg-boxes { font-size: 0.85rem; }
+/* Where a knowledge graph is stored: the two kinds of graph database side by side, with larger logos. */
+.tbox.store { margin-top: 1rem; font-size: 0.95rem; }
+.store .terms-row { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.store .tbox-logos { gap: 0.6rem; margin-top: 0.6rem; }
+.store .tbox-logos img { height: 2.2rem; max-width: 6rem; }
+.slidev-layout p.store-note { margin-top: 1.2rem; font-size: 0.9rem; }
+/* Languages and vocabularies: one example triple per row, grouped by what the terms describe. */
+.slidev-layout table.vocab-table tr.grp td { padding-top: 0.45rem; background: var(--sdsc-background-alt); font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--sdsc-text-grey); }
+.slidev-layout table.vocab-table code { font-size: 0.68rem; }
+/* Statements about statements: the property-graph edge that RDF has to match. */
+.slidev-layout p.stmt-lead { margin: 0.2rem 0 0.4rem; font-size: 0.85rem; }
+.stmt-lead code { font-size: 0.75rem; }
+/* Worked example before hands-on 2: a question, its data, its terms. */
+.slidev-layout p.we-q { margin: 0 0 0.3rem; font-size: 0.85rem; }
+.we-q b { display: inline-block; margin-right: 0.5rem; padding: 0 0.45rem; border-radius: 0.25rem; background: var(--sdsc-secondary); color: var(--sdsc-text-on-dark); font-size: 0.72rem; }
+.slidev-layout p.we-step { margin: 0.5rem 0 0; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sdsc-text-grey); }
+.slidev-layout p.we-reuse { margin: 0.3rem 0 0; font-size: 0.8rem; }
+.slidev-layout p.we-dont { position: relative; margin: 0.6rem 0 0; padding-left: 1.1rem; font-size: 0.78rem; }
+.we-dont::before { content: "\2717"; position: absolute; left: 0; font-weight: 700; color: var(--rule-no); }
+.we-dont code { text-decoration: line-through; text-decoration-color: var(--rule-no); }
+/* Large knowledge graphs: sizes as bars to scale, with what each graph is used for. */
+.big-kgs { --bar-base: #B5B5B5; }
+html.dark .big-kgs { --bar-base: #5E5E5E; }
+.big-kgs td small { display: block; font-size: 0.66rem; color: var(--sdsc-text-grey); }
+.slidev-layout .big-kgs td.sz { width: 13rem; font-weight: 600; white-space: nowrap; }
+.big-kgs td.sz > span { display: inline-block; width: 6.5rem; margin-right: 0.5rem; vertical-align: middle; }
+.big-kgs td.sz i { display: block; min-width: 2px; height: 0.8rem; border-radius: 0 3px 3px 0; background: var(--bar-base); }
+.big-kgs tr.hl td.sz i { background: var(--sdsc-primary); }
+.sdsc-kpis.big-kpis { gap: 1.4rem; margin-top: 0.9rem; }
+.big-kpis .sdsc-kpi b { font-size: 1.6rem; }
+.big-kpis .sdsc-kpi span { margin-top: 0.3rem; font-size: 0.75rem; }
+/* Live query demo: the query on the left, the steps on the right. */
+.live-demo { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.4rem; align-items: start; margin-top: 0.6rem; --slidev-code-font-size: 0.62rem; }
+.slidev-layout .live-demo ol { font-size: 0.9rem; }
+/* Opening an IRI: the IRI, then the two answers it gives, each a link to open live. */
+.iri-open { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: center; margin-top: 0.4rem; }
+.iri-open a { display: block; padding: 0.3rem 0.6rem; border: 1px solid var(--sdsc-primary); border-radius: 0.3rem; background: var(--sdsc-light-blue-bg); font-family: var(--sdsc-font-mono); font-size: 0.7rem; color: var(--sdsc-content-heading); text-decoration: none; }
+.iri-open a:hover { background: var(--sdsc-primary); color: var(--sdsc-text-on-dark); }
+.iri-open a small { display: block; font-family: var(--sdsc-font-body); font-size: 0.66rem; color: inherit; opacity: 0.75; }
+.iri-open .to { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 0.5rem; align-items: center; }
+.iri-open .to > span { font-size: 0.68rem; color: var(--sdsc-text-grey); }
+.iri-open .to > span::after { content: " \2192"; }
+/* Hands-on 1 answer in plain words: ten triples in two columns of pills. */
+.answer-triples { display: grid; grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 0 2rem; margin-top: 1rem; }
+.answer-triples .spo { margin: 0.45rem 0; font-size: 0.78rem; }
+/* Hide the generated prefix lines also where a layout puts the slide class on its columns (two-cols-header). */
+.no-prefixes .code-prefixes { display: none; }
+.slidev-layout p.rdf-more { margin-top: 1.4rem; }
+/* Read the Turtle: the file on the left, three questions on the right, each answer revealed on click. */
+.read-ttl { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.4rem; align-items: start; margin-top: 0.4rem; }
+.slidev-layout .read-ttl pre { margin: 0; }
+.read-qs > div { padding: 0.45rem 0; border-top: 1px solid var(--sdsc-border); }
+.read-qs > div:first-child { border-top: 0; padding-top: 0; }
+.read-qs b { font-family: var(--sdsc-font-heading); font-size: 0.78rem; font-weight: 600; color: var(--sdsc-primary); }
+.slidev-layout .read-qs p { margin: 0.15rem 0 0; font-size: 0.85rem; line-height: 1.35; }
+.slidev-layout .read-qs p.ans { padding-left: 0.6rem; border-left: 0.2rem solid var(--rule-ok); font-size: 0.8rem; color: var(--sdsc-content-heading); }
+.read-qs code { font-size: 0.72rem; }
+/* Ambiguous names: a string fanning out to several IRIs, and several strings meeting at one IRI. */
+.amb { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; margin-top: 1.2rem; }
+.slidev-layout .amb h3 { margin: 0 0 0.4rem; }
+.amb-svg { display: block; width: 100%; }
+.amb-svg line { stroke: var(--sdsc-primary); stroke-width: 1.4; }
+.amb-svg text { font-size: 14px; text-anchor: middle; fill: var(--sdsc-content-heading); }
+.amb-svg text.sub { font-family: var(--sdsc-font-body); font-size: 11px; fill: var(--sdsc-text-grey); }
+.amb-svg .iri text:not(.sub) { font-family: var(--sdsc-font-mono); font-size: 12.5px; }
+.amb-svg .iri rect { fill: var(--sdsc-light-blue-bg); stroke: var(--sdsc-primary); stroke-width: 1.2; }
+.amb-svg .lit rect { fill: var(--sdsc-background); stroke: var(--sdsc-text-grey); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.amb-svg .lit text { font-family: var(--sdsc-font-mono); font-size: 13px; fill: var(--sdsc-text-grey); }
+/* What is a property graph: two nodes and one edge, each with labels and properties. */
+.pg-svg { display: block; width: 100%; max-height: 13rem; margin: 0.6rem 0 0.4rem; }
+.pg-svg .edge { stroke: var(--sdsc-primary); stroke-width: 2; }
+.pg-svg marker path { fill: var(--sdsc-primary); }
+.pg-svg .node rect { fill: var(--sdsc-light-blue-bg); stroke: var(--sdsc-primary); stroke-width: 1.4; }
+.pg-svg .eprops rect { fill: var(--sdsc-background); stroke: var(--sdsc-primary); stroke-width: 1; stroke-dasharray: 4 3; }
+.pg-svg text { text-anchor: middle; fill: var(--sdsc-content-heading); }
+.pg-svg text.lb { font-family: var(--sdsc-font-heading); font-size: 19px; font-weight: 600; fill: var(--sdsc-primary); }
+.pg-svg text.pr { font-family: var(--sdsc-font-mono); font-size: 15px; }
+/* JSON-LD next to Turtle: the JSON gets the wider column, since Slidev fixes the code font size. */
+.jsonld-grid { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 1.2rem; margin-top: 0.8rem; }
+.jsonld-grid > div { min-width: 0; }
+.jsonld-grid > div { --slidev-code-font-size: 11px; }
+.jsonld-grid > div + div { --slidev-code-font-size: 10px; }
+.slidev-layout .jsonld-grid p.lbl { margin: 0 0 0.3rem; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sdsc-text-grey); }
+/* What a knowledge graph contains: each part in plain words, tagged like its box. */
+.kg-says { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 0.4rem; }
+.kg-say { display: grid; grid-template-columns: 7.6rem 1fr; gap: 0.9rem; align-items: start; }
+.kg-say .tbox { margin: 0; font-family: var(--sdsc-font-heading); font-size: 0.78rem; font-weight: 600; text-align: center; color: var(--sdsc-content-heading); }
+.slidev-layout .kg-say p { margin: 0.1rem 0 0; font-size: 0.92rem; line-height: 1.45; }
+
+/* Pyramid of worry: the tiers are full-width bands clipped together to one triangle, so they share one
+   slope. Fixed heights add up to the box height (8 + 3 x 4.7 + 3 x 0.3 = 23rem); lines never wrap and
+   the longest line of a tier sits lowest, where its band is widest. */
+.pyr-wrap { position: relative; width: 56rem; height: 23rem; margin-top: 0.6rem; }
+.pyramid {
+  position: absolute; top: 0; left: 2rem; width: 52rem; height: 100%;
+  display: flex; flex-direction: column; gap: 0.3rem; text-align: center;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.pyr-tier { flex: none; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 4.7rem; line-height: 1.3; white-space: nowrap; }
+.pyr-tier b { display: block; font-family: var(--sdsc-font-heading); font-weight: 600; font-size: 0.85rem; color: inherit; }
+.pyr-tier small { display: block; font-size: 0.72rem; }
+.pyr-apex { height: 8rem; justify-content: flex-end; padding-bottom: 0.55rem; background: var(--sdsc-light-blue-bg); color: var(--sdsc-content-heading); }
+.pyr-apex span { display: block; font-size: 0.74rem; line-height: 1.25; }
+.pyr-upper { background: var(--sdsc-primary-light); color: var(--sdsc-content-heading); }
+.pyr-upper b { font-size: 0.78rem; }
+.pyr-mid { background: var(--sdsc-primary); color: var(--sdsc-text-on-dark); }
+.pyr-base { background: var(--sdsc-secondary); color: var(--sdsc-text-on-dark); }
+.pyr-base small { color: var(--sdsc-text-on-dark-muted); }
+
+/* The RETE lab page as a sketch with labelled parts, shown before a live demo of the lab. */
+.lab-map { display: grid; grid-template-columns: 9rem 1fr 1.2fr; grid-template-rows: auto 1fr auto; height: 16rem; margin-top: 0.8rem; border: 1px solid var(--sdsc-border); border-radius: 0.35rem; overflow: hidden; font-size: 0.75rem; }
+.lab-map > div { min-width: 0; padding: 0.45rem 0.8rem; }
+.lab-lbl { display: block; margin-bottom: 0.4rem; font-family: var(--sdsc-font-heading); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sdsc-text-grey); }
+.lab-top { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; gap: 1.1rem; background: var(--sdsc-secondary); color: var(--sdsc-text-on-dark-muted); }
+.lab-top b { color: var(--sdsc-text-on-dark); border-bottom: 2px solid var(--sdsc-accent-green); }
+.lab-top .lab-logo { font-family: var(--sdsc-font-heading); font-weight: 700; color: var(--sdsc-text-on-dark); }
+.lab-top .lab-room { margin-left: auto; padding: 0.1rem 0.6rem; border: 1px solid currentColor; border-radius: 0.25rem; }
+.lab-side { grid-column: 1; grid-row: 2 / 4; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; background: var(--sdsc-background-alt); border-right: 1px solid var(--sdsc-border); }
+.lab-btn { padding: 0.15rem 0.6rem; border: 1px solid var(--sdsc-border); border-radius: 0.25rem; background: #fff; }
+.lab-ed { grid-column: 2; grid-row: 2; border-right: 1px solid var(--sdsc-border); }
+.lab-ed code { font-size: 0.7rem; }
+.lab-st { grid-column: 2; grid-row: 3; border-top: 1px solid var(--sdsc-border); border-right: 1px solid var(--sdsc-border); background: var(--sdsc-background-alt); font-family: var(--sdsc-font-mono); font-size: 0.65rem; color: var(--sdsc-text-grey); }
+.lab-ok { margin-right: 0.6rem; font-weight: 700; color: var(--rule-ok); }
+.lab-res { grid-column: 3; grid-row: 2 / 4; background: var(--sdsc-light-blue-bg); }
+.lab-res .spo { font-size: 0.62rem; }

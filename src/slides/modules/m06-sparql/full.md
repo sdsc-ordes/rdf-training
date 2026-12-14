@@ -11,10 +11,6 @@ src: ./parts/03-cheat-sheet.md
 ---
 
 ---
-src: ./parts/04-paths.md
----
-
----
 src: ./parts/05-aggregates.md
 ---
 

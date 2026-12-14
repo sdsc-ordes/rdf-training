@@ -2,16 +2,28 @@
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <https://schema.org/> .
 @prefix rec:    <https://sdsc-ordes.github.io/rdf-training/vocab/recipes#> .
+@prefix recipe: <https://sdsc-ordes.github.io/rdf-training/id/recipe/> .
+@prefix food:   <https://sdsc-ordes.github.io/rdf-training/id/food/> .
 
 # Hands-on 2: model the recipe domain.
-# Competency questions the model must answer:
+# Competency questions the graph must answer:
 # 1. ...
 # 2. ...
 
-# Classes and properties that answer them, in the
-# pattern below. Reuse terms from schema.org or
-# Wikidata where they fit (schema:Recipe is one);
-# invent rec: terms for the rest.
+# Step 1, data: two or three recipes with the
+# facts your questions need, in the pattern below.
+
+recipe:tomato-salad a schema:Recipe ;
+    schema:name "Tomato salad"@en ;
+    rec:hasIngredient food:tomato .
+
+food:tomato a rec:Food .
+
+# Step 2, terms: define every class and property
+# your data uses, in the pattern below. Reuse
+# schema.org or Wikidata terms where they fit
+# (schema:Recipe, schema:name); invent rec: terms
+# for the rest.
 
 rec:Food a rdfs:Class ;
     rdfs:label "Food"@en .

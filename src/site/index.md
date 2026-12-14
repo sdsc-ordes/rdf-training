@@ -26,11 +26,11 @@ hero:
 ## Hands-on
 
 All four hands-on run in the [RETE lab](/lab/){target="_self"}, one web page with the recipe graph built in.
-The steps are on the hands-on slides and in the lab's Guide tab.
+The steps are on the hands-on slides and in the lab's tab for each hands-on.
 
 | # | Hands-on | In the lab |
 |---|---|---|
-| 1 | Sentences to triples | Create KG |
-| 2 | Model the recipe domain | Create KG |
-| 3 | Generate, validate, repair | Create KG, Validate KG and an LLM chat |
-| 4 | Ask the recipe graph | Query KG |
+| 1 | Sentences to triples | Hands-on 1 tab |
+| 2 | Model the recipe domain | Hands-on 2 tab |
+| 3 | Generate, validate, repair | Hands-on 3 tab and an LLM chat |
+| 4 | Ask the recipe graph | Hands-on 4 tab |

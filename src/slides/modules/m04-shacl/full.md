@@ -1,4 +1,8 @@
 ---
+src: ./parts/00-when-to-validate.md
+---
+
+---
 src: ./parts/01-why-validate.md
 ---
 
@@ -16,10 +20,6 @@ src: ./parts/02-shapes.md
 
 ---
 src: ./parts/07-severity.md
----
-
----
-src: ./parts/04-toolbox.md
 ---
 
 ---

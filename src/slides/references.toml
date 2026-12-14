@@ -17,6 +17,14 @@ url = "https://doi.org/10.1145/3132847.3132921"
 text = "T. Berners-Lee. Cool URIs don't change. W3C, 1998."
 url = "https://www.w3.org/Provider/Style/URI"
 
+["Berners-Lee & Witt 2025"]
+text = "T. Berners-Lee, S. Witt. This Is for Everyone. Memoir, 2025 (US edition: This Is for Everyone: The Unfinished Story of the World Wide Web)."
+url = "https://en.wikipedia.org/wiki/This_Is_for_Everyone"
+
+["Berners-Lee et al. 2001"]
+text = "T. Berners-Lee, J. Hendler, O. Lassila. The Semantic Web. Scientific American 284(5), May 2001."
+url = "https://www.scientificamerican.com/article/the-semantic-web/"
+
 ["Berners-Lee 2006"]
 text = "T. Berners-Lee. Linked Data. Design Issues, W3C, 2006."
 url = "https://www.w3.org/DesignIssues/LinkedData.html"
@@ -32,10 +40,6 @@ url = "https://papers.dice-research.org/2020/ISWC_Tentris/iswc2020_tentris_publi
 ["Calvanese et al. 2017"]
 text = "D. Calvanese et al. Ontop: answering SPARQL queries over relational databases. Semantic Web 8(3), 2017."
 url = "https://doi.org/10.3233/SW-160217"
-
-["Caufield et al. 2024"]
-text = "J. H. Caufield et al. Structured prompt interrogation and recursive extraction of semantics (SPIRES). Bioinformatics 40(3), 2024."
-url = "https://doi.org/10.1093/bioinformatics/btae104"
 
 ["Chávez-Feria et al. 2022"]
 text = "S. Chávez-Feria, R. García-Castro, M. Poveda-Villalón. Chowlk: from UML-based ontology conceptualizations to OWL. ESWC 2022."
@@ -57,10 +61,6 @@ url = "https://www.dublincore.org/specifications/dctap/"
 text = "L. Brandenberger, J. Minder, L. Salamanca et al. DemocraSci: a parliamentary knowledge graph (4 legislative periods). Zenodo, version 0.9.0, 2024."
 url = "https://doi.org/10.5281/zenodo.13920293"
 
-["Edge et al. 2024"]
-text = "D. Edge et al. From local to global: a Graph RAG approach to query-focused summarization. arXiv:2404.16130, 2024."
-url = "https://arxiv.org/abs/2404.16130"
-
 ["EDM Council FIBO"]
 text = "EDM Council. FIBO: Financial Industry Business Ontology."
 url = "https://spec.edmcouncil.org/fibo/"
@@ -68,6 +68,10 @@ url = "https://spec.edmcouncil.org/fibo/"
 ["Emonet et al. 2024"]
 text = "V. Emonet et al. LLM-based SPARQL query generation from natural language over federated knowledge graphs. arXiv:2410.06062, 2024."
 url = "https://arxiv.org/abs/2410.06062"
+
+["EU Cellar"]
+text = "Publications Office of the European Union. Cellar: architecture."
+url = "https://op.europa.eu/web/cellar/architecture"
 
 ["Europeana"]
 text = "Europeana Foundation. Europeana: Europe's digital cultural heritage platform."
@@ -108,10 +112,6 @@ url = "https://gunshowcomic.com/648"
 ["Greshake et al. 2023"]
 text = "K. Greshake et al. Not what you've signed up for: compromising real-world LLM-integrated applications with indirect prompt injection. AISec 2023."
 url = "https://doi.org/10.1145/3605764.3623985"
-
-["Guo et al. 2024"]
-text = "Z. Guo et al. LightRAG: simple and fast retrieval-augmented generation. arXiv:2410.05779, 2024."
-url = "https://arxiv.org/abs/2410.05779"
 
 ["Han et al. 2025"]
 text = "H. Han et al. RAG vs. GraphRAG: a systematic evaluation and key insights. arXiv:2502.11371, 2025."
@@ -165,6 +165,10 @@ url = "https://www.slideshare.net/slideshow/the-three-layers-of-a-knowledge-grap
 text = "kuzudb/kuzu on GitHub, archived October 2025."
 url = "https://github.com/kuzudb/kuzu"
 
+["Lassila & Swick 1999"]
+text = "O. Lassila, R. R. Swick (eds.). Resource Description Framework (RDF) Model and Syntax Specification. W3C Recommendation, 22 February 1999."
+url = "https://www.w3.org/TR/1999/REC-rdf-syntax-19990222/"
+
 ["Lehmann et al. 2015"]
 text = "J. Lehmann et al. DBpedia: a large-scale, multilingual knowledge base extracted from Wikipedia. Semantic Web 6(2), 2015."
 url = "https://doi.org/10.3233/SW-140134"
@@ -200,14 +204,6 @@ url = "https://doi.org/10.3233/SW-150200"
 ["metaphactory"]
 text = "metaphacts. metaphactory: visual modelling that produces OWL and SHACL."
 url = "https://metaphactory.com/metaphactory"
-
-["Microsoft GraphRAG docs"]
-text = "Microsoft. GraphRAG documentation: Global Search."
-url = "https://microsoft.github.io/graphrag/query/global_search/"
-
-["Mihindukulasooriya et al. 2023"]
-text = "N. Mihindukulasooriya et al. Text2KGBench: a benchmark for ontology-driven knowledge graph generation from text. ISWC 2023."
-url = "https://arxiv.org/abs/2308.02357"
 
 ["Musen 2015"]
 text = "M. A. Musen. The Protégé project: a look back and a look forward. AI Matters 1(4), 2015."
@@ -253,10 +249,6 @@ url = "https://github.com/sdsc-ordes/open-pulse"
 text = "SDSC. Open Pulse Ontology, version 3.0.0. GitHub repository sdsc-ordes/open-pulse-ontology, 2026."
 url = "https://github.com/sdsc-ordes/open-pulse-ontology"
 
-["OpenRefine"]
-text = "OpenRefine documentation: reconciling."
-url = "https://openrefine.org/docs/manual/reconciling"
-
 ["Pan et al. 2024"]
 text = "S. Pan et al. Unifying large language models and knowledge graphs: a roadmap. IEEE TKDE 36(7), 2024."
 url = "https://arxiv.org/abs/2306.08302"
@@ -269,9 +261,29 @@ url = "https://arxiv.org/abs/2408.08921"
 text = "Graphwise. Graph Modeling (formerly PoolParty): taxonomy and thesaurus management built on SKOS."
 url = "https://graphwise.ai/components/graph-modeling/"
 
+["PubChemRDF VoID 2026"]
+text = "NCBI. PubChemRDF VoID description, modified 3 December 2026."
+url = "https://ftp.ncbi.nlm.nih.gov/pubchem/RDF/void.ttl"
+
 ["pySHACL"]
 text = "pySHACL: a Python validator for SHACL."
 url = "https://github.com/RDFLib/pySHACL"
+
+["QLever evaluation"]
+text = "University of Freiburg. QLever performance evaluation and comparison to other SPARQL engines. QLever wiki."
+url = "https://github.com/ad-freiburg/qlever/wiki/QLever-performance-evaluation-and-comparison-to-other-SPARQL-engines"
+
+["QLever OSM 2026"]
+text = "QLever. OpenStreetMap planet endpoint statistics, planet file of 7 December 2026."
+url = "https://qlever.dev/api/osm-planet?cmd=stats"
+
+["QLever Qleverfile Wikidata"]
+text = "QLever control. Qleverfile for Wikidata: indexing time, memory and hardware. 2024."
+url = "https://github.com/ad-freiburg/qlever-control/blob/main/src/qlever/Qleverfiles/Qleverfile.wikidata"
+
+["QLever Wikidata 2026"]
+text = "QLever. Wikidata endpoint statistics, dump of 23 November 2026."
+url = "https://qlever.dev/api/wikidata?cmd=stats"
 
 ["QUDT"]
 text = "QUDT: Quantities, Units, Dimensions and Types."
@@ -372,13 +384,13 @@ url = "https://docs.topquadrant.com/9.2/user_guide/guidance_specific_to_asset_co
 text = "V. Touré et al. FAIRification of health-related data using semantic web technologies in the Swiss Personalized Health Network. Scientific Data 10, 2023."
 url = "https://doi.org/10.1038/s41597-023-02028-y"
 
-["Traag et al. 2019"]
-text = "V. A. Traag, L. Waltman, N. J. van Eck. From Louvain to Leiden: guaranteeing well-connected communities. Scientific Reports 9, 5233, 2019."
-url = "https://doi.org/10.1038/s41598-019-41695-z"
-
 ["Tudorache et al. 2013"]
 text = "T. Tudorache, C. Nyulas, N. F. Noy, M. A. Musen. WebProtégé: a collaborative ontology editor and knowledge acquisition tool for the Web. Semantic Web 4(1), 2013."
 url = "https://doi.org/10.3233/SW-2012-0057"
+
+["UniProt SPARQL 2026"]
+text = "UniProt Consortium. UniProt SPARQL endpoint, release 2026_04."
+url = "https://sparql.uniprot.org/"
 
 ["Vrandečić & Krötzsch 2014"]
 text = "D. Vrandečić, M. Krötzsch. Wikidata: a free collaborative knowledgebase. Communications of the ACM 57(10), 2014."
@@ -411,10 +423,6 @@ url = "https://www.w3.org/TR/owl2-overview/"
 ["W3C OWL 2 Profiles"]
 text = "OWL 2 Web Ontology Language Profiles (second edition). W3C Recommendation, 2012. Section 4.3: reasoning in OWL 2 RL using rules."
 url = "https://www.w3.org/TR/owl2-profiles/"
-
-["W3C OWL 2 Structural Spec"]
-text = "OWL 2 Web Ontology Language structural specification and functional-style syntax (second edition). W3C Recommendation, 2012. Section 3.2: ontology documents accessible via the ontology IRI; section 3.6: imports retrieved from that IRI."
-url = "https://www.w3.org/TR/owl2-syntax/"
 
 ["W3C PROV-O"]
 text = "PROV-O: the PROV Ontology. W3C Recommendation, 2013."
@@ -484,9 +492,17 @@ url = "https://w3id.org/"
 text = "World Health Organization. WHO recommends two new drugs to treat COVID-19. 14 January 2022."
 url = "https://www.who.int/news/item/14-01-2022-who-recommends-two-new-drugs-to-treat-covid-19"
 
+["Wikidata Statistics 2026"]
+text = "Wikidata. Statistics, read 13 December 2026."
+url = "https://www.wikidata.org/wiki/Wikidata:Statistics"
+
 ["Wikidata WDQS 2026"]
 text = "Wikidata. WDQS backend update: replacing Blazegraph with QLever. 2026."
 url = "https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Backend_Replacement"
+
+["Wikidata WDQS graph split"]
+text = "Wikidata. WDQS graph split. 2025."
+url = "https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split"
 
 ["Winston et al. 1987"]
 text = "M. E. Winston, R. Chaffin, D. Herrmann. A taxonomy of part-whole relations. Cognitive Science 11(4), 1987."

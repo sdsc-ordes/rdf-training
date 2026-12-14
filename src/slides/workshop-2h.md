@@ -28,7 +28,7 @@ RDF, SHACL, SPARQL and graph RAG
 
 <table class="compact">
   <tbody>
-    <tr><td>14:00</td><td>Welcome · Building blocks · <b>Hands-on 1: sentences to triples</b> · RDF and property graphs</td></tr>
+    <tr><td>14:00</td><td>Welcome · Building blocks · <b>Hands-on 1: sentences to triples</b> · The RDF stack · Property graphs</td></tr>
     <tr><td>14:30</td><td>Modelling · <b>Hands-on 2: model the recipe domain</b> · Validating data</td></tr>
     <tr><td>15:00</td><td><i>Break</i></td></tr>
     <tr><td>15:40</td><td>LLMs build graphs · <b>Hands-on 3: generate, validate, repair</b></td></tr>
@@ -53,20 +53,20 @@ minutes: 1
 <table class="compact">
   <thead><tr><th></th><th>Hands-on</th><th>Pairs</th><th>In the lab</th></tr></thead>
   <tbody>
-    <tr><td>1</td><td>Sentences to triples</td><td>4 min</td><td>Create KG</td></tr>
-    <tr><td>2</td><td>Model the recipe domain</td><td>12 min</td><td>Create KG</td></tr>
-    <tr><td>3</td><td>Generate, validate, repair</td><td>17 min</td><td>Create KG, Validate KG and an LLM chat of your choice</td></tr>
-    <tr><td>4</td><td>Ask the recipe graph</td><td>10 min</td><td>Query KG</td></tr>
+    <tr><td>1</td><td>Sentences to triples</td><td>4 min</td><td>Hands-on 1 tab</td></tr>
+    <tr><td>2</td><td>Model the recipe domain</td><td>12 min</td><td>Hands-on 2 tab</td></tr>
+    <tr><td>3</td><td>Generate, validate, repair</td><td>17 min</td><td>Hands-on 3 tab and an LLM chat of your choice</td></tr>
+    <tr><td>4</td><td>Ask the recipe graph</td><td>10 min</td><td>Hands-on 4 tab</td></tr>
   </tbody>
 </table>
 
 - The lab is one web page with the recipe graph built in. It runs in your browser and needs no install.
-- Each hands-on slide lists the steps. The lab's Guide tab has them too.
+- Each hands-on slide lists the steps. The lab's tab for each hands-on has them too.
 
 <!--
-Ask everyone to open the lab now and press Create KG: a small recipe graph is drawn. Sort out browser problems before hands-on 1.
-The lab keeps the Create KG text in the browser (local storage), so hands-on 3 can start from the model of hands-on 2 after the break.
-No LLM in hands-on 3: pairs write two recipes and one shape by hand, or fix the broken file b11 in Validate KG.
+Ask everyone to open the lab now: the Hands-on 1 tab draws the starter. Sort out browser problems before hands-on 1.
+The lab keeps one file for all four hands-on in the browser (local storage), so hands-on 3 starts from the model of hands-on 2 after the break.
+No LLM in hands-on 3: pairs write two recipes and one shape by hand, or press Add the LLM's first attempt (b11) in the Hands-on 3 tab and fix it.
 -->
 
 ---
@@ -93,9 +93,9 @@ layout: section
 
 <div class="sdsc-section-num">02</div>
 
-# RDF and property graphs
+# The RDF stack
 
-The W3C stack and labelled property graphs
+What a knowledge graph contains and the W3C standards for each part
 
 ---
 src: ./modules/m02-stack-vs-lpg/core.md
@@ -106,6 +106,20 @@ layout: section
 ---
 
 <div class="sdsc-section-num">03</div>
+
+# Property graphs
+
+The other common graph model, compared with RDF
+
+---
+src: ./modules/m10-property-graphs/core.md
+---
+
+---
+layout: section
+---
+
+<div class="sdsc-section-num">04</div>
 
 # Modelling a domain
 
@@ -123,7 +137,7 @@ src: ./modules/h1-model/core.md
 layout: section
 ---
 
-<div class="sdsc-section-num">04</div>
+<div class="sdsc-section-num">05</div>
 
 # Validating data
 
@@ -143,7 +157,7 @@ layout: section
 layout: section
 ---
 
-<div class="sdsc-section-num">05</div>
+<div class="sdsc-section-num">06</div>
 
 # LLMs build graphs
 
@@ -161,7 +175,7 @@ src: ./modules/h2-generate-validate/core.md
 layout: section
 ---
 
-<div class="sdsc-section-num">06</div>
+<div class="sdsc-section-num">07</div>
 
 # Asking questions
 
@@ -179,7 +193,7 @@ src: ./modules/h3-query/core.md
 layout: section
 ---
 
-<div class="sdsc-section-num">07</div>
+<div class="sdsc-section-num">08</div>
 
 # Graphs ground LLMs
 

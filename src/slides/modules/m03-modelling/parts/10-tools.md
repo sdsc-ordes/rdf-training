@@ -11,6 +11,7 @@ minutes: 2
       <span class="tool"><img src="/logos/protege.svg" alt="" /><b>Protégé</b><small>+ WebProtégé, with reasoners</small></span>
       <span class="tool"><img src="/logos/vocbench.png" alt="" /><b>VocBench 3</b><small>OWL and SKOS, on the web</small></span>
       <span class="tool"><img src="/logos/vscode.svg" alt="" /><b>VS Code</b><small>+ RDF extensions</small></span>
+      <span class="tool"><b>Any LLM</b><small>edits Turtle, explains terms</small></span>
     </div>
   </div>
   <div class="tgroup">
@@ -28,6 +29,7 @@ minutes: 2
       <span class="tool"><b>WebVOWL</b><small>ontology as a diagram</small></span>
       <span class="tool"><b>pyLODE</b><small>documentation pages</small></span>
       <span class="tool"><img src="/logos/widoco.png" alt="" /><b>Widoco</b><small>documentation pages</small></span>
+      <span class="tool"><b>Any LLM</b><small>labels, comments, summaries</small></span>
     </div>
   </div>
   <div class="tgroup">
@@ -43,7 +45,7 @@ minutes: 2
 <p class="fine">Sources: Musen 2015 · Tudorache et al. 2013 · Stellato et al. 2020 · Chávez-Feria et al. 2022 · LinkML · SHACL Play! · Lohmann et al. 2016 · Garijo 2017 · TopBraid EDG · metaphactory · PoolParty</p>
 
 <!--
-Tools in the picture: Protégé and WebProtégé (WebProtégé runs in the browser, for teams); VocBench 3 (web editor for OWL ontologies and SKOS thesauri, used for EuroVoc and AGROVOC); VS Code with RDF extensions for Turtle and SPARQL; Chowlk (draw in diagrams.net, convert to OWL); LinkML (model in YAML, generate RDF, SHACL, JSON Schema and Python); SHACL Play! (write shapes in a spreadsheet, document and draw them, more in module 4); WebVOWL; pyLODE and Widoco for documentation pages; TopBraid EDG, metaphactory, PoolParty as commercial platforms; any LLM for a first draft (module 5).
+Tools in the picture: Protégé and WebProtégé (WebProtégé runs in the browser, for teams); VocBench 3 (web editor for OWL ontologies and SKOS thesauri, used for EuroVoc and AGROVOC); VS Code with RDF extensions for Turtle and SPARQL; Chowlk (draw in diagrams.net, convert to OWL); LinkML (model in YAML, generate RDF, SHACL, JSON Schema and Python); SHACL Play! (write shapes in a spreadsheet, document and draw them, more in module 4); WebVOWL; pyLODE and Widoco for documentation pages; TopBraid EDG, metaphactory, PoolParty as commercial platforms; any LLM for a first draft (LLMs build graphs), for edits to a Turtle file and for writing rdfs:label and rdfs:comment text or a summary of an ontology; check what it writes, as with the drafts.
 WebVOWL's old domains (vowl.visualdataweb.org) now serve an unrelated site; the live instance is service.tib.eu/webvowl.
 Start with a text editor and Turtle; move to Protégé when you need OWL reasoning,
 to LinkML when your users think in tables and JSON.
