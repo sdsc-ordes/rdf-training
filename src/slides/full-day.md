@@ -51,7 +51,7 @@ minutes: 2
 <!--
 Times are rough estimates per session; adjust them per event.
 One running example all day: a recipe knowledge graph.
-All four hands-on run in the RETE lab, sdsc-ordes.github.io/rdf-training/lab. The steps are on the hands-on slides and in the lab's Guide tab.
+All four hands-on run in the RETE lab, sdsc-ordes.github.io/rdf-training/lab. The steps are on the hands-on slides and in the lab's tab for each hands-on.
 -->
 
 ---

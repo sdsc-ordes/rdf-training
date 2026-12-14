@@ -19,7 +19,7 @@ minutes: 25
 </div>
 
 <div class="exercise-meta">
-  <span><b>Groups of 3–4 · 25 min</b> · <b>RETE lab</b> at sdsc-ordes.github.io/rdf-training/lab<br />Create KG → <b>Hands-on 2</b> under Start from: one example recipe and the terms it uses</span>
+  <span><b>Groups of 3–4 · 25 min</b> · <b>RETE lab</b> at sdsc-ordes.github.io/rdf-training/lab<br />Tab <b>Hands-on 2</b> → <b>Insert the starter</b>: one example recipe and the terms it uses<br />One file per group: join your table from the invite link</span>
 </div>
 
 <!--

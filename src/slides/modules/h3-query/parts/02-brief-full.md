@@ -12,10 +12,10 @@ minutes: 25
 6. **Value lists and classes:** q12–q16 SKOS lists, q17–q19 class hierarchy
 
 <div class="exercise-meta">
-  <span><b>Pairs · 25 min</b> · <b>RETE lab</b> at sdsc-ordes.github.io/rdf-training/lab · Query KG: the queries are in the sidebar<br />Non-coders: change the filters. Coders: write each query yourself before opening ours.</span>
+  <span><b>Pairs · 25 min</b> · <b>RETE lab</b> at sdsc-ordes.github.io/rdf-training/lab · Hands-on 4 tab: add the example recipes; every query is under All course queries<br />Non-coders: change the filters. Coders: write each query yourself before opening ours.</span>
 </div>
 
 <!--
-The lab runs every query on the recipe graph built into the page, in the browser.
+The lab runs every query on the person's file, in the browser; Add the example recipes puts the course graph into it.
 q11 (Wikidata federation) is not in the lab: the page sends nothing over the network. Demo it from the federation slide in query.comunica.dev if there is time.
 -->
