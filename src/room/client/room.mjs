@@ -55,6 +55,27 @@ export function splitTableRoom(name) {
   return m && roomName(m[1]) === m[1] ? { room: m[1], table: m[2] } : { room: text, table: '' }
 }
 
+/**
+ * Return the hash of an invite link: the class room, the class password `key`, and the room server when it is
+ * not `defaultServer`. A table's room gives its class room, so each person types their own table.
+ * The link holds the password: send it to the class directly, never on a slide or a public page.
+ */
+export function inviteHash({ room, key, server = '', defaultServer = '' }) {
+  const p = new URLSearchParams({ room: splitTableRoom(room).room })
+  const password = String(key ?? '').trim()
+  if (password) p.set('key', password)
+  if (server && server !== defaultServer) p.set('server', server)
+  return p.toString()
+}
+
+/** Split a link's hash into the class password it holds ('' for none) and the rest of the hash. */
+export function takeKey(hash) {
+  const p = new URLSearchParams(String(hash ?? '').replace(/^#/, ''))
+  const key = (p.get('key') ?? '').trim()
+  p.delete('key')
+  return { key, rest: p.toString() }
+}
+
 function randomId(length = 10) {
   const bytes = crypto.getRandomValues(new Uint8Array(length))
   return Array.from(bytes, (b) => 'abcdefghijklmnopqrstuvwxyz0123456789'[b % 36]).join('')

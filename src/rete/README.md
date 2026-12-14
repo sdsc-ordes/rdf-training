@@ -50,7 +50,10 @@ repository variable `ROOM_SERVER`, e.g. `wss://<user>-rete-lab-room.hf.space`. W
 dialog asks for the address. For a local run: `just room-serve`, then join with server `ws://localhost:7860`.
 
 Before a class: set the class password as the Space secret `ROOM_PASSWORD` (this restarts the Space), check
-`https://<space>.hf.space/health` (it wakes the Space and shows `"password":true`), pick a room name
-(**make a new name** in the dialog) and give the class the link and, separately, the password. The link never
-holds the password; the lab keeps it in the tab (sessionStorage). At the end, download the sections from the sidebar:
-the server keeps rooms in memory only, and drops a room nobody used for a day.
+`https://<space>.hf.space/health` (it wakes the Space and shows `"password":true`), then in the join dialog
+pick a room name (**make a new name**), type the password and press **Copy invite link**. The invite link
+(`#room=<name>&key=<password>`, `inviteHash` in `room.mjs`) holds the password, so people only type their name and
+table. Send it by chat or email, never on a slide or a public page, and change `ROOM_PASSWORD` after the course.
+The lab takes the password out of the address bar at once and keeps it in the tab (sessionStorage).
+At the end, download the sections from the sidebar: the server keeps rooms in memory only, and drops a room
+nobody used for a day.

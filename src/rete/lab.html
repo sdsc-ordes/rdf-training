@@ -240,7 +240,11 @@ dialog .err { color: var(--err); font-size: 12.5px; padding: 0 18px; overflow-wr
 dialog footer { display: flex; gap: 8px; justify-content: flex-end; padding: 10px 18px 14px; border-top: 1px solid var(--border); }
 dialog .btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 5px; background: var(--bg); }
 dialog .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--bg); font-weight: 600; }
-dialog .btn.left { margin-right: auto; }
+dialog .btn.left, dialog footer .lefts { margin-right: auto; }
+dialog footer .lefts { display: flex; gap: 8px; }
+/* from an invite link, which holds the room and the class password: the dialog asks only for a name and a table */
+#room-dlg.invite .no-invite { display: none; }
+#room-dlg.invite #room-me-f { order: -1; }
 @media (max-width: 600px) { dialog .body { grid-template-columns: 1fr; } }
 
 /* validation report */
@@ -614,9 +618,9 @@ a.iri:hover { text-decoration: underline; }
 </ul>
 
 <h2>Class room</h2>
-<p>In a class room, everyone writes in the same data, shapes and queries, and sees the others type. The teacher gives a link that holds the room name, and the class password.</p>
+<p>In a class room, everyone writes in the same data, shapes and queries, and sees the others type. The teacher sends an invite link that holds the room and the class password.</p>
 <ol>
-  <li>Open the link, or press <b>Class room</b> in the top bar and type the room name. Type your name and the class password, and press <b>Join</b>. This tab keeps the password until you close it; the link never holds it.</li>
+  <li>Open the invite link, type your name and press <b>Join</b>. Without an invite link, press <b>Class room</b> in the top bar and type the room name, your name and the class password. This tab keeps the password until you close it; the lab takes it out of the address bar.</li>
   <li>To work with your table only, type your table's number under <b>Table</b> before you join. Each table gets a room of its own; everyone at the table types the same number.</li>
   <li>In Create KG, Validate KG and Query KG, the sidebar lists the shared sections of that tab. Click one to edit it with the others, or press <b>+ New section</b>.</li>
   <li><b>My text</b> takes you back to your own text, which stays in this browser.</li>
@@ -626,6 +630,7 @@ a.iri:hover { text-decoration: underline; }
   <li>To check the class graph, pick <b>Class graph</b> in Validate KG. <b>Validate with all shared shapes</b> uses every shapes section, one at a time, and names the section behind each result.</li>
   <li>The starters, the course queries and the broken files always go to your own text, never into a shared section.</li>
   <li>Undo (Ctrl+Z) takes back your own typing, not the others'.</li>
+  <li>To make an invite link: press <b>Class room</b>, type the room name (or <b>make a new name</b>) and the class password, and press <b>Copy invite link</b>. Anyone with the link can join, so send it by chat or email, never on a slide.</li>
   <li>The room server keeps a room in memory until nobody has used it for a day. If the server restarts, the pages still open send their copy back. Download the sections at the end with the buttons under the list.</li>
 </ul>
 
@@ -639,6 +644,7 @@ a.iri:hover { text-decoration: underline; }
   <tr><td><code>view</code></td><td><code>table</code> (default), <code>cards</code> or <code>map</code></td></tr>
   <tr><td><code>tab</code></td><td><code>welcome</code>, <code>create</code>, <code>validate</code>, <code>query</code> or <code>guide</code>; a link with <code>q</code> or <code>url</code> opens Query KG</td></tr>
   <tr><td><code>room</code></td><td>a class room to join: the page asks for your name first; <code>kg-1208-x7f2-table-3</code> is the room of table 3</td></tr>
+  <tr><td><code>key</code></td><td>the class password, in an invite link: the join dialog then asks only for a name and a table; the lab takes it out of the address at once</td></tr>
   <tr><td><code>server</code></td><td>the room server (<code>wss://…</code>), when it is not the one built into the page</td></tr>
 </table>
 <pre><code>index.html#view=cards&amp;q=SELECT%20%3Fs%20WHERE%20%7B%20%3Fs%20a%20%3Chttps%3A%2F%2Fschema.org%2FRecipe%3E%20%7D</code></pre>
@@ -787,18 +793,18 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
 
 <dialog id="room-dlg" aria-labelledby="room-h">
   <form method="dialog" novalidate>
-    <header><h2 id="room-h">Class room</h2><p>Write data, shapes and queries together: everyone in the room sees a shared section change as it is typed.</p></header>
+    <header><h2 id="room-h">Class room</h2><p id="room-p">Write data, shapes and queries together: everyone in the room sees a shared section change as it is typed.</p></header>
     <div class="body">
-      <label class="f"><b>Room</b><input id="room-name" maxlength="48" autocomplete="off" spellcheck="false" placeholder="kg-1208-x7f2"></label>
+      <label class="f no-invite"><b>Room</b><input id="room-name" maxlength="48" autocomplete="off" spellcheck="false" placeholder="kg-1208-x7f2"></label>
       <label class="f"><b>Table <span class="opt">(optional)</span></b><input id="room-table" maxlength="12" autocomplete="off" spellcheck="false" placeholder="e.g. 3"></label>
       <p class="hint full">Each table gets a room of its own: everyone at your table types the same table number. Leave Table empty to join the whole class.</p>
-      <label class="f"><b>Your name</b><input id="room-me" maxlength="40" autocomplete="nickname" spellcheck="false"></label>
-      <label class="f"><b>Class password</b><input id="room-key" type="password" maxlength="200" autocomplete="off" spellcheck="false" placeholder="from your teacher"></label>
-      <label class="f full" id="room-server-f"><b>Room server</b><input id="room-server" spellcheck="false" autocomplete="off" placeholder="wss://…"></label>
-      <p class="hint full">Your teacher gives the room link and the class password. To start a room of your own, <a href="#" id="room-make">make a new name</a> and share it. What you write in a shared section is sent to the room server, which keeps it in memory until nobody has used the room for a day.</p>
+      <label class="f" id="room-me-f"><b>Your name</b><input id="room-me" maxlength="40" autocomplete="nickname" spellcheck="false"></label>
+      <label class="f no-invite"><b>Class password</b><input id="room-key" type="password" maxlength="200" autocomplete="off" spellcheck="false" placeholder="from your teacher"></label>
+      <label class="f full no-invite" id="room-server-f"><b>Room server</b><input id="room-server" spellcheck="false" autocomplete="off" placeholder="wss://…"></label>
+      <p class="hint full no-invite">Your teacher sends an invite link, or gives the room name and the class password. To start a room of your own, <a href="#" id="room-make">make a new name</a>, then copy the invite link and send it. What you write in a shared section is sent to the room server, which keeps it in memory until nobody has used the room for a day.</p>
     </div>
     <div class="err" id="room-err" role="alert"></div>
-    <footer><button class="btn left" id="room-leave" type="button" hidden>Leave the room</button><button class="btn" value="cancel">Cancel</button><button class="btn primary" id="room-join" type="button">Join</button></footer>
+    <footer><span class="lefts"><button class="btn" id="room-leave" type="button" hidden>Leave the room</button><button class="btn no-invite" id="room-invite" type="button" title="A link that holds the room and the class password, so people only type their name. Send it by chat or email, never on a slide.">Copy invite link</button></span><button class="btn" value="cancel">Cancel</button><button class="btn primary" id="room-join" type="button">Join</button></footer>
   </form>
 </dialog>
 
@@ -2045,17 +2051,24 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     } catch (e) { $("room-new-err").textContent = shortError(e); }
   };
 
+  // An invite link (#room=…&key=…) holds the class password; its room, server and password are kept here.
+  const invite = { room: "", server: "", key: "" };
+  const ROOM_P = $("room-p").textContent;
   function openRoomDialog(name, server, err = "") {
     let me = "";
     try { me = localStorage.getItem(NAME_KEY) || ""; } catch { /* storage blocked */ }
-    const { room, table } = labRoom.splitTableRoom(name || (inRoom() ? classRoom.api.room : ""));
+    const { room, table } = labRoom.splitTableRoom(name || (inRoom() ? classRoom.api.room : invite.room));
     $("room-name").value = room;
     $("room-table").value = table;
     $("room-me").value = inRoom() ? classRoom.api.name : me;
-    $("room-key").value = classRoom.key || storedPassword();
-    $("room-server").value = server || classRoom.server || LAB.roomServer;
+    $("room-key").value = classRoom.key || invite.key || storedPassword();
+    $("room-server").value = server || classRoom.server || invite.server || LAB.roomServer;
     // with a server built in, its address is one of the options beginners rarely need
     $("room-server-f").classList.toggle("adv", Boolean(LAB.roomServer) && $("room-server").value === LAB.roomServer);
+    // before joining from an invite link, room, password and server are known: ask only for a name and a table
+    const short = Boolean(invite.key && room && $("room-server").value) && !inRoom() && !err && room === labRoom.splitTableRoom(invite.room).room;
+    $("room-dlg").classList.toggle("invite", short);
+    $("room-p").replaceChildren(...(short ? ["You are invited to room ", el("b", {}, room), ". Type your name and press Join."] : [ROOM_P]));
     $("room-leave").hidden = !inRoom();
     $("room-err").textContent = err;
     if (!$("room-dlg").open) $("room-dlg").showModal();
@@ -2083,7 +2096,7 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
       if (classRoom.api !== api) return;
       const { detail, code } = api.status;
       leaveRoom();
-      if (code === labRoom.WRONG_PASSWORD) { classRoom.key = ""; storePassword(""); }
+      if (code === labRoom.WRONG_PASSWORD) { classRoom.key = ""; invite.key = ""; storePassword(""); }
       openRoomDialog(name, server, detail);
     });
     renderRoom(); tellFocus(); syncHash();
@@ -2116,6 +2129,22 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
     $("room-dlg").close();
   };
   $("room-leave").onclick = () => { leaveRoom(); $("room-dlg").close(); };
+  // The invite link is made from the dialog's fields, so it can be copied before joining.
+  $("room-invite").onclick = async () => {
+    const b = $("room-invite"), room = labRoom.roomName($("room-name").value), key = $("room-key").value.trim(), server = $("room-server").value.trim();
+    const err = !room ? "Type the room name first, or make a new name."
+      : !key ? "Type the class password first: the invite link holds it."
+      : !/^wss?:\/\/\S+$/.test(server) ? "The room server is an address that starts with wss:// (or ws:// on this computer)."
+      : "";
+    $("room-err").textContent = err;
+    if (err) return;
+    const url = `${location.href.split("#")[0]}#${labRoom.inviteHash({ room, key, server, defaultServer: LAB.roomServer })}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      b.textContent = "Copied";
+      setTimeout(() => { b.textContent = "Copy invite link"; }, 1500);
+    } catch { prompt("Copy the invite link and send it to the class:", url); }
+  };
   // Enter in a field joins, instead of closing the dialog
   for (const id of ["room-dlg", "room-new-dlg"]) $(id).addEventListener("keydown", (e) => {
     if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); $(id === "room-dlg" ? "room-join" : "room-new-ok").click(); }
@@ -2381,6 +2410,17 @@ node src/rete/check-lab.mjs   # drive the page in a browser                  (or
   addEventListener("resize", debounce(() => { if (currentView() === "map" || currentView() === "graph") renderResult(); }, 150));
   addEventListener("dragover", (e) => e.preventDefault());
   addEventListener("drop", (e) => { e.preventDefault(); if (e.dataTransfer.files[0]) openFile(e.dataTransfer.files[0]); });
+
+  // Take the class password of an invite link out of the address at once, so it does not stay on a shared
+  // screen or in a link copied from the address bar. The join dialog keeps it.
+  {
+    const { key, rest } = labRoom.takeKey(location.hash);
+    if (key) {
+      const p = new URLSearchParams(rest);
+      Object.assign(invite, { key, room: p.get("room") || "", server: p.get("server") || "" });
+      try { history.replaceState(null, "", `${location.href.split("#")[0]}${rest ? `#${rest}` : ""}`); } catch { /* file:// in some browsers */ }
+    }
+  }
 
   (async () => {
     try {

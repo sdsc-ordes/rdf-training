@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import WebSocket from 'ws'
 import fc from 'fast-check'
-import { ROOM_NAME, WRONG_PASSWORD, joinRoom, joinSections, newRoomName, roomName, splitTableRoom, tableName, tableRoom } from './room.mjs'
+import { ROOM_NAME, WRONG_PASSWORD, inviteHash, joinRoom, joinSections, newRoomName, roomName, splitTableRoom, tableName, tableRoom, takeKey } from './room.mjs'
 
 const MAIN = new URL('../server/main.mjs', import.meta.url).pathname
 /** WebSocket that sends an Origin header, as a browser on the lab's page does. */
@@ -66,6 +66,23 @@ test('a table gets a room of its own inside the class room, and the room name gi
   fc.assert(fc.property(named, (name) => {
     const { room, table } = splitTableRoom(name)
     return tableRoom(room, table) === name
+  }))
+})
+
+test('an invite link holds the class room and the password, and gives them back', () => {
+  assert.equal(inviteHash({ room: 'kg-1208-x7f2-table-3', key: ' tulip anchor ' }), 'room=kg-1208-x7f2&key=tulip+anchor')
+  assert.equal(inviteHash({ room: 'kg-1208-x7f2', key: 'k', server: 'wss://a.hf.space', defaultServer: 'wss://a.hf.space' }), 'room=kg-1208-x7f2&key=k')
+  assert.deepEqual(takeKey('#room=kg-1208-x7f2&q=SELECT'), { key: '', rest: 'room=kg-1208-x7f2&q=SELECT' })
+  const lab = 'wss://rete-lab-room.hf.space'
+  const servers = fc.constantFrom('', lab, 'ws://localhost:7860')
+  // any password a person can type, with the characters a link gives a meaning to: & = # + % and spaces
+  const keys = fc.oneof(fc.string({ unit: 'grapheme' }), fc.string({ unit: fc.constantFrom('&', '=', '#', '+', '%', '?', ' ', 'a', 'é', '🍅') }))
+  fc.assert(fc.property(rooms, fc.option(tables, { nil: '' }), keys, servers, fc.string({ unit: 'grapheme' }), (room, table, key, server, q) => {
+    const hash = inviteHash({ room: tableRoom(room, table) ?? room, key, server, defaultServer: lab })
+    const { key: back, rest } = takeKey(`#${hash}&q=${encodeURIComponent(q)}`)
+    const p = new URLSearchParams(rest)
+    return back === key.trim() && !p.has('key') && p.get('room') === room && p.get('q') === q &&
+      (p.get('server') ?? '') === (server === lab ? '' : server)
   }))
 })
 
