@@ -96,6 +96,8 @@ html.dark { --rule-ok: #A9D77F; --rule-no: #E57373; --rule-warn: #EDB459; }
 /* The path query popup: a long SPARQL listing, so the popup starts under the title. */
 .path-popup { top: 4.8rem; bottom: auto; --slidev-code-font-size: 0.5rem; --slidev-code-line-height: 12px; }
 .popup-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.3rem; }
+/* A discussion question at the foot of a code popup. */
+.code-popup .sdsc-takeaway { margin: 0.6rem 0 0; }
 .slidev-layout .code-popup p.lbl { margin-top: 0.2rem; font-size: 0.7rem; color: var(--sdsc-text-grey); }
 .slidev-layout .code-popup :is(pre, code) { white-space: pre-wrap; overflow-wrap: anywhere; }
 .slidev-layout .code-popup .line { display: inline-block; vertical-align: top; padding-left: 2em; text-indent: -2em; }

@@ -61,10 +61,6 @@ url = "https://www.dublincore.org/specifications/dctap/"
 text = "L. Brandenberger, J. Minder, L. Salamanca et al. DemocraSci: a parliamentary knowledge graph (4 legislative periods). Zenodo, version 0.9.0, 2024."
 url = "https://doi.org/10.5281/zenodo.13920293"
 
-["Edge et al. 2024"]
-text = "D. Edge et al. From local to global: a Graph RAG approach to query-focused summarization. arXiv:2404.16130, 2024."
-url = "https://arxiv.org/abs/2404.16130"
-
 ["EDM Council FIBO"]
 text = "EDM Council. FIBO: Financial Industry Business Ontology."
 url = "https://spec.edmcouncil.org/fibo/"
@@ -116,10 +112,6 @@ url = "https://gunshowcomic.com/648"
 ["Greshake et al. 2023"]
 text = "K. Greshake et al. Not what you've signed up for: compromising real-world LLM-integrated applications with indirect prompt injection. AISec 2023."
 url = "https://doi.org/10.1145/3605764.3623985"
-
-["Guo et al. 2024"]
-text = "Z. Guo et al. LightRAG: simple and fast retrieval-augmented generation. arXiv:2410.05779, 2024."
-url = "https://arxiv.org/abs/2410.05779"
 
 ["Han et al. 2025"]
 text = "H. Han et al. RAG vs. GraphRAG: a systematic evaluation and key insights. arXiv:2502.11371, 2025."
@@ -212,10 +204,6 @@ url = "https://doi.org/10.3233/SW-150200"
 ["metaphactory"]
 text = "metaphacts. metaphactory: visual modelling that produces OWL and SHACL."
 url = "https://metaphactory.com/metaphactory"
-
-["Microsoft GraphRAG docs"]
-text = "Microsoft. GraphRAG documentation: Global Search."
-url = "https://microsoft.github.io/graphrag/query/global_search/"
 
 ["Musen 2015"]
 text = "M. A. Musen. The Protégé project: a look back and a look forward. AI Matters 1(4), 2015."
@@ -395,10 +383,6 @@ url = "https://docs.topquadrant.com/9.2/user_guide/guidance_specific_to_asset_co
 ["Touré et al. 2023"]
 text = "V. Touré et al. FAIRification of health-related data using semantic web technologies in the Swiss Personalized Health Network. Scientific Data 10, 2023."
 url = "https://doi.org/10.1038/s41597-023-02028-y"
-
-["Traag et al. 2019"]
-text = "V. A. Traag, L. Waltman, N. J. van Eck. From Louvain to Leiden: guaranteeing well-connected communities. Scientific Reports 9, 5233, 2019."
-url = "https://doi.org/10.1038/s41598-019-41695-z"
 
 ["Tudorache et al. 2013"]
 text = "T. Tudorache, C. Nyulas, N. F. Noy, M. A. Musen. WebProtégé: a collaborative ontology editor and knowledge acquisition tool for the Web. Semantic Web 4(1), 2013."
