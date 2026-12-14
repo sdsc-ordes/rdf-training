@@ -19,6 +19,12 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
+# class recording edit: source media and generated files
+/examples/*.mp4
+/examples/*.m4a
+/work/
+/output/
+
 # nix / direnv
 .direnv/
 result
