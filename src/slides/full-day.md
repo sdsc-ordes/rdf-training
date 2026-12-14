@@ -331,5 +331,9 @@ src: ./shared/owl-shacl.md
 ---
 
 ---
+src: ./shared/shape-toolbox.md
+---
+
+---
 src: ./references/full-day.md
 ---

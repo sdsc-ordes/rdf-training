@@ -28,5 +28,5 @@ minutes: 3
 Every row is a vocabulary written in RDF; the difference is what its terms describe. The modelling languages describe other terms (a class, a property, a list, a shape); the domain vocabularies describe things in the world (a recipe, a dataset, a unit).
 So "SHACL is a vocabulary" holds: sh:targetClass and sh:minCount are RDF terms, and a shapes file is a graph like any other. What makes it special is that a SHACL engine knows what the terms mean.
 "Ontology" and "vocabulary" are used loosely; ontologies usually carry more logic (see "What a knowledge graph contains").
-The QUDT row is from our data: rosti-u2 is 40 g of butter (rec:IngredientUsage). The Mars Climate Orbiter story behind QUDT is told on "Reusing vocabularies" in the modelling module.
+The QUDT row is from our data: rosti-u2 is 40 g of butter (rec:IngredientUsage). The Mars Climate Orbiter story behind QUDT is told on "(Re)using vocabularies" in the modelling module.
 -->

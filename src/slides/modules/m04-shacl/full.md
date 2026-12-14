@@ -45,7 +45,3 @@ src: ./parts/08-engines.md
 ---
 src: ./parts/12-writing-shapes.md
 ---
-
----
-src: ./parts/04-toolbox.md
----

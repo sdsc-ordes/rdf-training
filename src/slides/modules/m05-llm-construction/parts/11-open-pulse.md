@@ -9,16 +9,14 @@ class: no-prefixes
 <div class="op-pipe">
   <div class="op-step"><b>Sources</b><small>GitHub, ORCID, ROR, OpenAlex, Zenodo…</small></div>
   <i>↓</i>
-  <div class="op-step"><b>Extraction</b><small>git-metadata-extractor → JSON-LD</small></div>
+  <div class="op-step"><b>Extraction</b><small>git-metadata-extractor → JSON-LD</small><span class="op-feed">2 3</span></div>
   <i>↓</i>
-  <div class="op-step graph"><b>Draft graph</b><small>one named graph per source and run · append-only · open shapes</small></div>
+  <div class="op-step graph"><b>Draft graph</b><small>one named graph per source and run · append-only · open shapes</small><span class="op-feed">1</span></div>
   <i>↓</i>
-  <div class="op-step"><b>Unifier</b><small>same ORCID, ROR or GitHub handle → one entity</small></div>
+  <div class="op-step"><b>Unifier</b><small>same ORCID, ROR or GitHub handle → one entity</small><span class="op-feed">4</span></div>
   <i>↓</i>
-  <div class="op-pair">
-    <div class="op-step graph"><b>Canonical graph</b><small>rebuilt each pass · closed shapes</small></div>
-    <div class="op-step prov"><b>Provenance graph</b><small>contested values only</small></div>
-  </div>
+  <div class="op-step graph"><b>Canonical graph</b><small>rebuilt each pass · closed shapes</small></div>
+  <div class="op-step prov"><b>Provenance graph</b></div>
   <p class="op-store">All in one Oxigraph store, queried with SPARQL</p>
 </div>
 <div class="op-ladder">
@@ -34,7 +32,8 @@ class: no-prefixes
 <!--
 Open Pulse is a knowledge graph of the Swiss research-software ecosystem, focused on EPFL and ETH: repositories, people, organizations, articles, memberships and contributions.
 Its ontology (Open Pulse Ontology v3.0.0, prefix pulse: = https://open-pulse.epfl.ch/ontology#) reuses schema.org, W3C ORG, PROV-O, OWL-Time and SKOS, and is checked with SHACL shapes.
-Left, the pipeline. Sources: the GitHub API, live, and scholarly registries (ORCID, ROR, Infoscience, OpenAlex, Zenodo, ETH Research Collection, Hugging Face, SNSF and others); open-pulse-sources indexes the registries for search.
+Left, the pipeline, with the provenance graph beside it. Provenance is written at several steps of the pipeline; each dashed link carries the number of the question on the right that it answers. Extraction writes the run record and the evidence graph (2, 3), the draft graph keeps one named graph per source and run (1), the unifier annotates contested values (4).
+Sources: the GitHub API, live, and scholarly registries (ORCID, ROR, Infoscience, OpenAlex, Zenodo, ETH Research Collection, Hugging Face, SNSF and others); open-pulse-sources indexes the registries for search.
 git-metadata-extractor takes a GitHub URL and returns JSON-LD. It runs rule-based agents by default; LLM agents are optional. YAML mappings turn source fields into ontology properties.
 Draft graph: one named graph per source per run, never rewritten. Its shapes are open: they report problems and never reject data.
 Unifier: groups records about the same entity, matching on ORCID, then ROR, then GitHub handle. Each property has a merge rule: union for lists (an organization's units), one winner (a name), max or min (contribution counts), latest observation wins for values that drift (stars, the licence).
@@ -47,7 +46,7 @@ Right, four provenance questions, each answered by a different mechanism. Three 
 4: written only for contested or withdrawn values: the winning output, the selection rule, observation counters. A value that a newer answer from the same source stops asserting gets prov:invalidatedAtTime and prov:wasInvalidatedBy.
 Named graphs cost nothing extra; RDF 1.2 statements about statements are kept for the few derived facts. Only properties the ontology names, no key/value bags, so shapes and queries can rely on every term.
 Numbers, 119-run corpus, September 2026: all 119 runs conform to the draft-graph shapes; 670 source records grouped into 633 entities, 16 seen in more than one run; the canonical graph has 3,278 triples and 0 SHACL violations; three unification passes give byte-identical output.
-Be careful with claims. On the real corpus no value was contested, so the provenance graph is empty in practice: the RDF 1.2 path is tested on purpose-built fixtures.
+Be careful with claims. On the real corpus no value was contested, so urn:pulse:graph:prov (question 4) is empty in practice: the RDF 1.2 path is tested on purpose-built fixtures.
 An entity that a source stops describing altogether is not withdrawn yet. A run does not yet record whether rule-based or LLM agents produced it.
 Today there is one canonical graph; the team plans to split it into a rule-based and an AI-enriched graph, and to add RDFS inferencing.
 The draft graph and the store are opt-in on the extraction service; its default response is the canonical JSON-LD.

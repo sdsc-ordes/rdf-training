@@ -189,6 +189,10 @@ minutes: 2
 </div>
 
 ---
+src: ./shared/pyramid-of-worry.md
+---
+
+---
 layout: cover
 minutes: 3
 ---
@@ -225,6 +229,10 @@ src: ./shared/inference.md
 
 ---
 src: ./shared/owl-shacl.md
+---
+
+---
+src: ./shared/shape-toolbox.md
 ---
 
 ---
