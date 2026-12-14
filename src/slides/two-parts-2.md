@@ -31,15 +31,15 @@ minutes: 2
 <table class="agenda">
   <thead><tr><th>Time</th><th>Session</th><th>Format</th></tr></thead>
   <tbody>
-    <tr class="pause"><td>13:30–13:40</td><td>Welcome back and recap of part 1</td><td></td></tr>
-    <tr><td>13:40–14:15</td><td><b>Hands-on 3: generate, validate, repair</b><small>Validate LLM-written recipe data with SHACL and send the report back, at most three rounds.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
-    <tr><td>14:15–14:35</td><td><b>Asking questions with SPARQL</b><small>Graph patterns, filters, aggregates and queries across federated endpoints.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr><td>14:35–15:00</td><td><b>Hands-on 4: query the recipe graph</b><small>Run and change the SPARQL queries that answer the competency questions.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
-    <tr class="pause"><td>15:00–15:15</td><td>Coffee break</td><td></td></tr>
-    <tr><td>15:15–15:30</td><td><b>Knowledge graph architectures: from sources to applications</b><small>Mapping and ETL, triplestores, federated SPARQL endpoints and ways to serve the graph.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr class="pause"><td>14:00–14:10</td><td>Welcome back and recap of part 1</td><td></td></tr>
+    <tr><td>14:10–14:45</td><td><b>Hands-on 3: generate, validate, repair</b><small>Validate LLM-written recipe data with SHACL and send the report back, at most three rounds.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
+    <tr><td>14:45–15:05</td><td><b>Asking questions with SPARQL</b><small>Graph patterns, filters, aggregates and queries across federated endpoints.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>15:05–15:30</td><td><b>Hands-on 4: query the recipe graph</b><small>Run and change the SPARQL queries that answer the competency questions.</small></td><td><span class="fmt fmt-hands-on">Hands-on</span></td></tr>
     <tr><td>15:30–16:00</td><td><b>Graph RAG: grounding LLMs in knowledge graphs</b><small>Retrieval over entities and relations to give LLM answers context and traceable sources.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr><td>16:00–16:15</td><td><b>Use cases and tools</b><small>How knowledge graphs are used across domains, and the tooling that supports them.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
-    <tr class="pause"><td>16:15–16:30</td><td>Wrap-up and questions</td><td></td></tr>
+    <tr class="pause"><td>16:00–16:15</td><td>Coffee break</td><td></td></tr>
+    <tr><td>16:15–16:30</td><td><b>Knowledge graph architectures: from sources to applications</b><small>Mapping and ETL, triplestores, federated SPARQL endpoints and ways to serve the graph.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr><td>16:30–16:45</td><td><b>Use cases and tools</b><small>How knowledge graphs are used across domains, and the tooling that supports them.</small></td><td><span class="fmt">Lecture &amp; Q&amp;A</span></td></tr>
+    <tr class="pause"><td>16:45–17:00</td><td>Wrap-up and questions</td><td></td></tr>
   </tbody>
 </table>
 
@@ -87,32 +87,9 @@ src: ./modules/h3-query/full.md
 
 ---
 layout: section
-minutes: 15
----
-
-# Coffee break
-
-Back at 15:15
-
----
-layout: section
 ---
 
 <div class="sdsc-section-num">08</div>
-
-# Architectures
-
-Mapping, storage and access
-
----
-src: ./modules/m07-architectures/full.md
----
-
----
-layout: section
----
-
-<div class="sdsc-section-num">09</div>
 
 # Graphs ground LLMs
 
@@ -120,6 +97,29 @@ Graph RAG
 
 ---
 src: ./modules/m09-graph-rag/full.md
+---
+
+---
+layout: section
+minutes: 15
+---
+
+# Coffee break
+
+Back at 16:15
+
+---
+layout: section
+---
+
+<div class="sdsc-section-num">09</div>
+
+# Architectures
+
+Mapping, storage and access
+
+---
+src: ./modules/m07-architectures/full.md
 ---
 
 ---
