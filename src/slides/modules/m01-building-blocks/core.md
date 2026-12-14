@@ -19,6 +19,10 @@ src: ./parts/04-turtle.md
 ---
 
 ---
+src: ./parts/20-rete-lab.md
+---
+
+---
 src: ./parts/03-warm-up.md
 ---
 

@@ -39,6 +39,10 @@ src: ./parts/19-json-ld.md
 ---
 
 ---
+src: ./parts/20-rete-lab.md
+---
+
+---
 src: ./parts/03-warm-up.md
 ---
 

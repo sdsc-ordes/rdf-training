@@ -603,3 +603,20 @@ html.dark .big-kgs { --bar-base: #5E5E5E; }
 .pyr-mid { background: var(--sdsc-primary); color: var(--sdsc-text-on-dark); }
 .pyr-base { background: var(--sdsc-secondary); color: var(--sdsc-text-on-dark); }
 .pyr-base small { color: var(--sdsc-text-on-dark-muted); }
+
+/* The RETE lab page as a sketch with labelled parts, shown before a live demo of the lab. */
+.lab-map { display: grid; grid-template-columns: 8rem 1fr 1.2fr; grid-template-rows: auto 1fr auto; height: 16rem; margin-top: 0.8rem; border: 1px solid var(--sdsc-border); border-radius: 0.35rem; overflow: hidden; font-size: 0.75rem; }
+.lab-map > div { min-width: 0; padding: 0.45rem 0.8rem; }
+.lab-lbl { display: block; margin-bottom: 0.4rem; font-family: var(--sdsc-font-heading); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sdsc-text-grey); }
+.lab-top { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; gap: 1.1rem; background: var(--sdsc-secondary); color: var(--sdsc-text-on-dark-muted); }
+.lab-top b { color: var(--sdsc-text-on-dark); border-bottom: 2px solid var(--sdsc-accent-green); }
+.lab-top .lab-room { margin-left: auto; padding: 0.1rem 0.6rem; border: 1px solid currentColor; border-radius: 0.25rem; }
+.lab-side { grid-column: 1; grid-row: 2 / 4; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; background: var(--sdsc-secondary); color: var(--sdsc-text-on-dark); }
+.lab-side .lab-lbl { color: var(--sdsc-text-on-dark-muted); }
+.lab-btn { padding: 0.15rem 0.6rem; border: 1px solid var(--sdsc-text-on-dark-muted); border-radius: 0.25rem; }
+.lab-ed { grid-column: 2; grid-row: 2; border-right: 1px solid var(--sdsc-border); }
+.lab-ed code { font-size: 0.7rem; }
+.lab-st { grid-column: 2; grid-row: 3; border-top: 1px solid var(--sdsc-border); border-right: 1px solid var(--sdsc-border); background: var(--sdsc-background-alt); font-family: var(--sdsc-font-mono); font-size: 0.65rem; color: var(--sdsc-text-grey); }
+.lab-ok { margin-right: 0.6rem; font-weight: 700; color: var(--rule-ok); }
+.lab-res { grid-column: 3; grid-row: 2 / 4; background: var(--sdsc-light-blue-bg); }
+.lab-res .spo { font-size: 0.62rem; }
