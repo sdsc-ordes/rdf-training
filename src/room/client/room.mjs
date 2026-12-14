@@ -8,6 +8,8 @@ export { bindTextarea }
 export { sectionFormat, unionSections, validateEach } from './classgraph.mjs'
 
 export const KINDS = ['data', 'shapes', 'query']
+/** Keys of shared files: a table's file is `table-<table>` (see tableFile). */
+export const FILE_KEY = /^[a-z0-9][a-z0-9-]{0,39}$/
 /** Room names, as the server accepts them: 3 to 48 lower-case letters, digits and dashes. */
 export const ROOM_NAME = /^[a-z0-9][a-z0-9-]{2,47}$/
 /** The close code of a missing or wrong class password (the server's CLOSE.password). */
@@ -47,6 +49,12 @@ export function tableRoom(room, table) {
   const base = roomName(room), t = tableName(table)
   if (!base || !t) return base
   return t.length > MAX_TABLE ? null : roomName(`${base}-table-${t}`)
+}
+
+/** Return the key and the name of the shared file of table `table`, or null when the table is empty. */
+export function tableFile(table) {
+  const t = tableName(table)
+  return t && t.length <= MAX_TABLE ? { key: `table-${t}`, name: `Table ${t}` } : null
 }
 
 /** Split a room name into its class room and its table, which is '' for a class room. */
@@ -207,6 +215,35 @@ export function joinRoom({ server, room, name, key = '', WebSocketPolyfill = glo
       }
       sections.observeDeep(observer)
       return () => sections.unobserveDeep(observer)
+    },
+    /**
+     * Return the shared file `key`, a Y.Text that everyone in the room can edit, and list it as `name`.
+     * A file is a top-level type of the doc, so two people opening the same file at once get one text.
+     */
+    file(key, name = key) {
+      if (!FILE_KEY.test(key)) throw new Error(`File keys are lower-case letters, digits and dashes, not "${key}"`)
+      mustBeSynced()
+      const files = doc.getMap('files')
+      if (!files.has(key)) files.set(key, { name: String(name).trim().slice(0, MAX_NAME) || key })
+      return doc.getText(`file:${key}`)
+    },
+    /** Return the shared files, { key, name, text }, by name; entries others wrote are checked, not trusted. */
+    files() {
+      const out = []
+      for (const [key, value] of doc.getMap('files').entries()) {
+        if (!FILE_KEY.test(key)) continue
+        let text
+        try { text = doc.getText(`file:${key}`) } catch { continue } // someone made `file:<key>` another type
+        const name = String((value && typeof value === 'object' && value.name) ?? '').slice(0, MAX_NAME) || key
+        out.push({ key, name, text })
+      }
+      return out.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }) || a.key.localeCompare(b.key))
+    },
+    /** Call `cb()` after every change to the room's content, by anyone; return a function that stops it. */
+    onUpdate(cb) {
+      const handler = () => cb()
+      doc.on('update', handler)
+      return () => doc.off('update', handler)
     },
     /** Bind a textarea to a section's text; return the binding ({ undo, redo, destroy }). */
     bind(textarea, id, opts) {

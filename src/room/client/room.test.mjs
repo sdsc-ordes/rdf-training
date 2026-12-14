@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import WebSocket from 'ws'
 import fc from 'fast-check'
-import { ROOM_NAME, WRONG_PASSWORD, inviteHash, joinRoom, joinSections, newRoomName, roomName, splitTableRoom, tableName, tableRoom, takeKey } from './room.mjs'
+import { ROOM_NAME, WRONG_PASSWORD, inviteHash, joinRoom, joinSections, newRoomName, roomName, splitTableRoom, tableFile, tableName, tableRoom, takeKey } from './room.mjs'
 
 const MAIN = new URL('../server/main.mjs', import.meta.url).pathname
 /** WebSocket that sends an Origin header, as a browser on the lab's page does. */
@@ -117,6 +117,37 @@ test('two people share sections, their names and texts, and see each other', asy
   } finally {
     ann.leave()
     bob.leave()
+  }
+})
+
+test('a table shares one file, which the teacher sees with the files of the other tables', async () => {
+  assert.deepEqual(tableFile(' Table 3 '), { key: 'table-3', name: 'Table 3' })
+  assert.equal(tableFile(''), null)
+  const room = newRoomName('kg-test')
+  const ann = join(room, 'Ann')
+  const bob = join(room, 'Bob')
+  const teacher = join(room, 'Robin')
+  try {
+    assert.throws(() => ann.file('table-3'), /not loaded/)
+    await Promise.all([ann.synced, bob.synced, teacher.synced])
+    assert.throws(() => ann.file('Table 3'), /File keys/)
+    let updates = 0
+    teacher.onUpdate(() => { updates++ })
+    // both open table 3 at the same moment: one text, nothing lost
+    const a = ann.file('table-3', 'Table 3')
+    const b = bob.file('table-3', 'Table 3')
+    a.insert(0, 'ex:a ex:p ex:o .\n')
+    b.insert(0, '@prefix ex: <http://example.org/> .\n')
+    bob.file('table-12', 'Table 12').insert(0, '# table 12\n')
+    await until(() => a.toString() === b.toString() && a.toString().includes('ex:a') && a.toString().includes('@prefix'))
+    await until(() => teacher.files().length === 2)
+    assert.deepEqual(teacher.files().map((f) => [f.key, f.name]), [['table-3', 'Table 3'], ['table-12', 'Table 12']], 'tables by number')
+    assert.equal(teacher.files()[0].text.toString(), a.toString())
+    assert.ok(updates > 0)
+  } finally {
+    ann.leave()
+    bob.leave()
+    teacher.leave()
   }
 })
 
