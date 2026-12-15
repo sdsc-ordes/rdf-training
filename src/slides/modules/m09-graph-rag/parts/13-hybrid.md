@@ -2,7 +2,7 @@
 minutes: 3
 ---
 
-# B · Hybrid of vector search and graph
+# Hybrid of vector search and graph
 
 ```mermaid {scale: 0.6}
 graph TB
@@ -43,7 +43,7 @@ graph TB
 <!--
 Recipe example: "Is that salad with the anchovy dressing safe for a fish allergy?" Vector search matches the wording to Caesar salad.
 The graph then follows rec:hasIngredient/rec:containsIngredient* to Worcestershire sauce, anchovy and allergen:fish.
-The graph can be curated (B) or LLM-built (A). A pretrained embedding model turns text into vectors; nothing is trained on your data.
+The graph can be curated or LLM-built. A pretrained embedding model turns text into vectors; nothing is trained on your data.
 The vector matches are a black box: they come from a similarity score, not a rule you can check, and shift when the embedding model or index changes.
 The papers call the matches entry points. The graph expands from them along their edges, with a hop limit or a query; the prompt gets the question, the matched text and the triples found.
 Peng et al. survey graph RAG in three stages: graph-based indexing, graph-guided retrieval, graph-enhanced generation. Retrieval can return nodes, triples, paths or subgraphs.
