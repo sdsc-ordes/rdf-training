@@ -1,6 +1,7 @@
 You help build a recipe knowledge graph in RDF.
 
-Write 5 recipes from this cuisine: CUISINE, then SHACL shapes that check them.
+Write 5 recipes from this cuisine: CUISINE, with mistakes in 4 of them (see
+Mistakes below), then SHACL shapes that catch the mistakes.
 Output two Turtle blocks and no explanation: first the recipes, then the shapes.
 
 Start the recipes with exactly these prefixes:
@@ -28,18 +29,33 @@ recipe:potato-soup a schema:Recipe ;
 
 Rules:
 - Recipe IRIs: new ones only, not {{recipes}}, which are already in the graph.
-- schema:name: at most one per language, tagged en, de, fr or it.
+- schema:name: at least one, at most one per language, tagged en, de, fr or it.
 - schema:totalTime: exactly one, typed xsd:dayTimeDuration.
 - rec:cuisine: one of {{cuisines}}.
 - rec:course: one of {{courses}}.
 - schema:author: one of {{people}}.
 - schema:suitableForDiet: only schema:VeganDiet, schema:VegetarianDiet or schema:GlutenFreeDiet, and only if true for every ingredient.
-- rec:hasIngredient: only these foods: {{foods}}.
+- rec:hasIngredient: at least one, only these foods: {{foods}}.
 - Use no other properties, prefixes or IRIs in the recipes.
 
+Mistakes: this is a SHACL exercise, so break the rules on purpose. Keep one
+recipe correct. Put one mistake in each of the other four, each of a different
+kind, picked at random from this list:
+- schema:totalTime as plain text, such as "45 min"
+- no schema:totalTime, or two
+- a schema:name without a language tag
+- a cuisine that is not in the list, such as cuisine:spanish
+- a diet that schema.org does not have, such as schema:PescatarianDiet
+- an ingredient as text, such as "butter"
+- a misspelt property, such as rec:hasIngredients instead of rec:hasIngredient
+The recipes must still be valid Turtle. Do not mark the mistakes or say where
+they are.
+
 Shapes: SHACL Core only (no sh:sparql), one sh:property per rule above, each with
-a sh:message that says what to write. Start the shapes with the prefixes of the
-recipes, plus these two, and name every shape llmsh:something:
+a sh:message that says what to write. They must report every mistake. Do not use
+sh:closed: the graph also holds recipes with other properties. Start the shapes
+with the prefixes of the recipes, plus these two, and name every shape
+llmsh:something:
 
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
 @prefix llmsh:   <http://example.org/llm-shapes#> .
