@@ -9,7 +9,7 @@ minutes: 10
 3. Change one filter: a different time, diet or allergen
 
 <div class="exercise-meta">
-  <span><b>Pairs · 10 min</b> · <b>RETE lab</b> at sdsc-ordes.github.io/rdf-training/lab<br />Queries run on your file, in your browser.</span>
+  <span><b>Pairs · 10 min</b> · <b>RETE lab</b> at sdsc-ordes.github.io/rdf-training/lab<br />The query runs on the data in the window above it, in your browser.</span>
 </div>
 
 <!--
