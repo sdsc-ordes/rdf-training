@@ -84,12 +84,11 @@ Minutes = core / full. In the full day M09 runs before M08, so the day closes wi
 | 13 | content | Review + provenance: named graph per batch, `prov:wasGeneratedBy`, privacy |
 | 14 | content | Tools: any chat LLM, OntoGPT, LinkML, OpenRefine, pySHACL, Zazuko; Text2KGBench |
 
-### H2 Generate → validate → repair → populate (20 / 35) · hands-on 3
-1. Paste prompt pack (vocabulary + shapes + allowed food IRIs + assigned cuisine) into own LLM → 5 recipes in Turtle (8)
-2. Validate in the RETE lab: Create KG with Combine with Recipes, then Validate KG (8). The lab does not report the diet rule (rete skips `sh:not` on path values).
+### H2 Generate → validate → repair (20 / 29) · hands-on 3
+1. Paste prompt pack (example recipe, rules, allowed food IRIs, assigned cuisine) into own LLM → 5 recipes in Turtle, 4 with a mistake on purpose, and shapes that catch them (8)
+2. Validate in the RETE lab, Hands-on 3 tab: recipes in the data window, shapes in the shapes window, then Validate (8). The lab does not report the diet rule (rete skips `sh:not` on path values).
 3. Paste report back, "fix only the violations", max 3 rounds; log error types on shared board (10)
 4. Debrief: map the error tally onto the M05 failure modes, "would you load this?" (3)
-5. Submit to shared pad; instructor merges the class graph; IRI clashes become visible (6)
 - Core: steps 1–3, one repair round, 5 min debrief. Fallback: buggy files for anyone without an LLM.
 - Takeaway: *Validation turns plausible LLM output into loadable data.*
 
@@ -111,7 +110,7 @@ Minutes = core / full. In the full day M09 runs before M08, so the day closes wi
 - Takeaway: *A KG is a pipeline, not a database; graph RAG is one more consumer.*
 
 ### M08 Use cases and tooling (0 / 31)
-- 8 case cards, dot-vote; one slide each for Google, IKEA, Zalando, Netflix UDA, BBC World Cup 2010, BenevolentAI (baricitinib), Genomics England (HPO + Exomiser), DeepRare; what they share; one-page tooling map by stage (model, map, validate, store, query, LLM), marked no-code or code
+- 8 case cards, dot-vote; one slide each for IKEA, SPHN, life sciences (UniProt, Rhea, Bgee) and government (LINDAS); live queries on Wikidata, UniProt and LINDAS, then one query over all three; what they share; one-page tooling map by stage (model, map, validate, store, query, LLM), marked no-code or code
 - Takeaway: *Shared identifiers, shared vocabularies, checked data and named owners.*
 
 Card template: problem · what the KG holds · stack · access · what worked / trade-off · 2026 LLM angle · try-it link · module link
@@ -125,7 +124,7 @@ Card template: problem · what the KG holds · stack · access · what worked / 
 7. **schema.org Recipe**: most-deployed RDF, JSON-LD in pages; loose semantics; read by AI search
 
 ### M09 Graph RAG (15 / 35)
-- Storyline: fluent ≠ grounded → vector RAG retrieves similar text → some questions need joins, counts, constraints, global views, fact checks → three graph families (with their embedding steps) → demo (full day: counting and themes) → evidence and costs → decision guide
+- Storyline: fluent ≠ grounded → vector RAG retrieves similar text → some questions need joins, counts, constraints, global views, fact checks → curated KG with SPARQL, then the hybrid (with its embedding steps) → demo (full day: counting and themes) → evidence and costs → decision guide
 - Takeaway: *Use the graph for what text retrieval can't do — joins, counts, constraints, fact-checks — and vectors for the rest.*
 
 | # | Layout | Slide |
@@ -134,18 +133,17 @@ Card template: problem · what the KG holds · stack · access · what worked / 
 | 2 | content | Why ground: hallucination, stale/private knowledge, no provenance, can't count |
 | 3 | two-cols | Vector RAG in one picture / what it's good at |
 | 4 (C) | features (4) | Where vector RAG breaks: multi-hop, aggregation, hard constraints, global questions |
-| 5 (C) | features (3) | A: LLM-built graph · B: curated KG as source of truth · C: hybrid |
-| 6 | content | Family A: Microsoft GraphRAG (communities, local/global search), LightRAG, HippoRAG 2 |
-| 7 | code | Family B: text-to-SPARQL (shapes + defined classes and properties + prefixes + examples → query → run → cite IRIs; repair on error) |
-| 8 | two-cols | KG as agent tool: MCP SPARQL servers (GraphDB 11, LINDAS MCP, SHACL-described servers) / shapes as tool docs |
-| 9 | content | Family C: hybrid (vector search finds entry points, the graph expands; HybridRAG) |
-| 10 | content | Demo setup: same LLM, same corpus, fair baseline |
-| 11 | key numbers | Q3 aggregation: true count vs vector count, tokens |
-| 12 | two-cols | Q4 global themes: vector vs community summaries |
-| 13 | quote | Evidence: Han et al. 2502.11371; GraphRAG-Bench (ICLR 2026) |
-| 14 | key numbers | Cost: indexing tokens, latency, LLM calls per answer |
-| 15 | content | Limits: indexing cost, garbage in, fragile text-to-SPARQL, latency, open-world "unknown", prompt injection |
-| 16 (C) | content + takeaway | Decision guide |
+| 5 | content | Microsoft GraphRAG (communities, local/global search), LightRAG, HippoRAG 2 |
+| 6 | code | Text-to-SPARQL (shapes + defined classes and properties + prefixes + examples → query → run → cite IRIs; repair on error) |
+| 7 | two-cols | KG as agent tool: MCP SPARQL servers (GraphDB 11, LINDAS MCP, SHACL-described servers) / shapes as tool docs |
+| 8 | content | Hybrid (vector search finds entry points, the graph expands; HybridRAG) |
+| 9 | content | Demo setup: same LLM, same corpus, fair baseline |
+| 10 | key numbers | Q3 aggregation: true count vs vector count, tokens |
+| 11 | two-cols | Q4 global themes: vector vs community summaries |
+| 12 | quote | Evidence: Han et al. 2502.11371; GraphRAG-Bench (ICLR 2026) |
+| 13 | key numbers | Cost: indexing tokens, latency, LLM calls per answer |
+| 14 | content | Limits: indexing cost, garbage in, fragile text-to-SPARQL, latency, open-world "unknown", prompt injection |
+| 15 (C) | content + takeaway | Decision guide |
 
 Demo questions (same corpus, same LLM, cached):
 - **Q1 control**: "How long should the focaccia dough rise?" — both right, vector cheaper
