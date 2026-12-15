@@ -19,11 +19,23 @@ src: ./parts/08-case-sphn.md
 ---
 
 ---
-src: ./parts/04-industry.md
+src: ./parts/11-case-life-sciences.md
 ---
 
 ---
-src: ./parts/05-health.md
+src: ./parts/13-uniprot-live.md
+---
+
+---
+src: ./parts/12-case-government.md
+---
+
+---
+src: ./parts/14-lindas-live.md
+---
+
+---
+src: ./parts/15-final-boss-live.md
 ---
 
 ---

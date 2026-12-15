@@ -43,6 +43,6 @@ minutes: 1
 
 <!--
 Don't walk through all eight; the point is how many sectors use graphs.
-In the full-day and two-part courses these cases have their own section (use cases), with a slide each for the web, IKEA, SPHN, Zalando and Netflix.
+In the full-day and two-part courses these cases have their own section (use cases), with a slide each for IKEA, SPHN, life sciences and government.
 Ask the room for one more example.
 -->

@@ -29,9 +29,9 @@ url = "https://www.scientificamerican.com/article/the-semantic-web/"
 text = "T. Berners-Lee. Linked Data. Design Issues, W3C, 2006."
 url = "https://www.w3.org/DesignIssues/LinkedData.html"
 
-["Bertails 2025"]
-text = "A. Bertails (Netflix). UDA, Upper and SHACL. W3C public-shacl mailing list, June 2025."
-url = "https://lists.w3.org/Archives/Public/public-shacl/2025Jun/0027.html"
+["Bgee SPARQL 2026"]
+text = "Bgee: gene expression in animals. SPARQL endpoint, SIB Swiss Institute of Bioinformatics and University of Lausanne, read December 2026."
+url = "https://www.bgee.org/sparql/"
 
 ["Bigerl et al. 2020"]
 text = "A. Bigerl, F. Conrads, C. Behning, M. Sherif, M. Saleem, A.-C. Ngonga Ngomo. Tentris: a tensor-based triple store. ISWC 2020, LNCS 12506, pp. 56-73."
@@ -65,6 +65,10 @@ url = "https://doi.org/10.5281/zenodo.13920293"
 text = "EDM Council. FIBO: Financial Industry Business Ontology."
 url = "https://spec.edmcouncil.org/fibo/"
 
+["ElCom website repository"]
+text = "ElCom electricity price website. Source code and README, GitHub."
+url = "https://github.com/visualize-admin/electricity-prices-switzerland"
+
 ["Emonet et al. 2024"]
 text = "V. Emonet et al. LLM-based SPARQL query generation from natural language over federated knowledge graphs. arXiv:2410.06062, 2024."
 url = "https://arxiv.org/abs/2410.06062"
@@ -81,17 +85,9 @@ url = "https://www.europeana.eu/"
 text = "D. Fernández-Álvarez, J. E. Labra-Gayo, D. Gayo-Avello. Automatic extraction of shapes using sheXer. Knowledge-Based Systems 238, 2022."
 url = "https://doi.org/10.1016/j.knosys.2021.107975"
 
-["Gargano et al. 2024"]
-text = "M. A. Gargano et al. The Human Phenotype Ontology in 2024: phenotypes around the world. Nucleic Acids Research 52(D1), 2024."
-url = "https://doi.org/10.1093/nar/gkad1005"
-
 ["Garijo 2017"]
 text = "D. Garijo. WIDOCO: a wizard for documenting ontologies. ISWC 2017."
 url = "https://doi.org/10.1007/978-3-319-68204-4_9"
-
-["Genomics England 2024"]
-text = "Genomics England. Exomiser. Research Environment documentation, 2024."
-url = "https://re-docs.genomicsengland.co.uk/exomiser/"
 
 ["git-metadata-extractor"]
 text = "Imaging Plaza. git-metadata-extractor: metadata extraction from GitHub repositories. GitHub repository, 2026."
@@ -133,10 +129,6 @@ url = "https://doi.org/10.1145/3447772"
 text = "ISO/IEC 39075:2024. Information technology: database languages: GQL."
 url = "https://www.iso.org/standard/76120.html"
 
-["Jacobsen et al. 2022"]
-text = "J. O. B. Jacobsen et al. Phenotype-driven approaches to enhance variant prioritization and diagnosis of rare disease. Human Mutation 43(8), 2022."
-url = "https://doi.org/10.1002/humu.24380"
-
 ["Ji et al. 2023"]
 text = "Z. Ji et al. Survey of hallucination in natural language generation. ACM Computing Surveys 55(12), 2023."
 url = "https://doi.org/10.1145/3571730"
@@ -177,13 +169,13 @@ url = "https://doi.org/10.3233/SW-140134"
 text = "P. Lewis et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS 2020."
 url = "https://arxiv.org/abs/2005.11401"
 
-["Lilly 2022"]
-text = "Eli Lilly and Incyte. FDA approves Olumiant (baricitinib) for certain hospitalized patients with COVID-19. Press release, 11 May 2022."
-url = "https://www.biospace.com/fda-approves-lilly-and-incyte-s-olumiant-baricitinib-for-the-treatment-of-certain-hospitalized-patients-with-covid-19"
-
 ["LINDAS"]
 text = "Swiss Federal Archives. LINDAS: Linked Data Service of the Swiss federal administration."
 url = "https://lindas.admin.ch/"
+
+["LINDAS SPARQL 2026"]
+text = "LINDAS SPARQL endpoint: data on the canton of Vaud, read 15 December 2026."
+url = "https://lindas.admin.ch/sparql/"
 
 ["Linked Art"]
 text = "Linked Art: a linked data model for cultural heritage, based on CIDOC-CRM."
@@ -228,10 +220,6 @@ url = "https://neo4j.com/labs/neosemantics/"
 ["Netflix 2025"]
 text = "Netflix Technology Blog. Model once, represent everywhere: UDA (Unified Data Architecture) at Netflix. June 2025."
 url = "https://netflixtechblog.com/uda-unified-data-architecture-6a6aee261d8d"
-
-["Netflix UDA repository"]
-text = "Netflix-Skunkworks/uda on GitHub: example Upper models in Turtle."
-url = "https://github.com/Netflix-Skunkworks/uda"
 
 ["Noy & McGuinness 2001"]
 text = "N. F. Noy, D. L. McGuinness. Ontology Development 101: a guide to creating your first ontology. Stanford KSL-01-05, 2001."
@@ -300,10 +288,6 @@ url = "https://veleda.github.io/rdf-vendor-landscape/"
 ["Remlinger 2026"]
 text = "C. Remlinger. Mobiko: enhanced Q&A in biodiversity using knowledge graphs. SDSC project presentation, 17 November 2026 (internal)."
 
-["RECOVERY 2022"]
-text = "RECOVERY Collaborative Group. Baricitinib in patients admitted to hospital with COVID-19 (RECOVERY). The Lancet 400(10349), 2022."
-url = "https://doi.org/10.1016/S0140-6736(22)01109-6"
-
 ["RFC 3986"]
 text = "T. Berners-Lee, R. Fielding, L. Masinter. Uniform Resource Identifier (URI): Generic Syntax. IETF RFC 3986, 2005."
 url = "https://www.rfc-editor.org/rfc/rfc3986"
@@ -312,9 +296,9 @@ url = "https://www.rfc-editor.org/rfc/rfc3986"
 text = "M. Duerst, M. Suignard. Internationalized Resource Identifiers (IRIs). IETF RFC 3987, 2005."
 url = "https://www.rfc-editor.org/rfc/rfc3987"
 
-["Richardson et al. 2020"]
-text = "P. Richardson et al. Baricitinib as potential treatment for 2019-nCoV acute respiratory disease. The Lancet 395(10223), 2020."
-url = "https://doi.org/10.1016/S0140-6736(20)30304-4"
+["Rhea SPARQL 2026"]
+text = "Rhea: expert-curated biochemical reactions. SPARQL endpoint, SIB Swiss Institute of Bioinformatics, read December 2026."
+url = "https://sparql.rhea-db.org/"
 
 ["ROBOT"]
 text = "ROBOT, a command-line tool for OWL ontologies. Documentation of the validate-profile command."
@@ -323,10 +307,6 @@ url = "http://robot.obolibrary.org/validate-profile"
 ["Sarmah et al. 2024"]
 text = "B. Sarmah et al. HybridRAG: integrating knowledge graphs and vector retrieval augmented generation for efficient information extraction. arXiv:2408.04948, 2024."
 url = "https://arxiv.org/abs/2408.04948"
-
-["Savelchev & Guillermin 2019"]
-text = "U. Savelchev, M. Guillermin. Using Amazon Neptune to build a fashion knowledge graph. AWS Finland meetup, September 2019 (slides)."
-url = "https://www.slideshare.net/alterrebe/aws-finland-september-meetup-using-amazon-neptune-to-build-fashion-knowledge-graph"
 
 ["schema.org"]
 text = "schema.org vocabulary, including RestrictedDiet values such as VeganDiet."
@@ -356,13 +336,9 @@ url = "https://shacl-play.sparna.fr/play/"
 text = "ULB Darmstadt. shacl-form: HTML input forms generated from SHACL shapes."
 url = "https://github.com/ULB-Darmstadt/shacl-form"
 
-["Smedley et al. 2021"]
-text = "100,000 Genomes Project Pilot Investigators (D. Smedley et al.). 100,000 Genomes pilot on rare-disease diagnosis in health care: preliminary report. NEJM 385, 2021."
-url = "https://doi.org/10.1056/NEJMoa2035790"
-
-["Smith et al. 2021"]
-text = "D. P. Smith et al. Expert-augmented computational drug repurposing identified baricitinib as a treatment for COVID-19. Frontiers in Pharmacology 12, 2021."
-url = "https://doi.org/10.3389/fphar.2021.709856"
+["SIB RDF Group 2024"]
+text = "SIB Swiss Institute of Bioinformatics RDF Group Members. The SIB Swiss Institute of Bioinformatics Semantic Web of data. Nucleic Acids Research 52(D1), D44-D51, 2024."
+url = "https://doi.org/10.1093/nar/gkad902"
 
 ["Stellato et al. 2020"]
 text = "A. Stellato et al. VocBench 3: a collaborative Semantic Web editor for ontologies, thesauri and lexicons. Semantic Web 11(5), 2020."
@@ -488,10 +464,6 @@ url = "https://www.w3.org/TR/"
 text = "W3C Permanent Identifier Community Group. w3id.org: permanent identifiers for the web."
 url = "https://w3id.org/"
 
-["WHO 2022"]
-text = "World Health Organization. WHO recommends two new drugs to treat COVID-19. 14 January 2022."
-url = "https://www.who.int/news/item/14-01-2022-who-recommends-two-new-drugs-to-treat-covid-19"
-
 ["Wikidata Statistics 2026"]
 text = "Wikidata. Statistics, read 13 December 2026."
 url = "https://www.wikidata.org/wiki/Wikidata:Statistics"
@@ -508,10 +480,6 @@ url = "https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_sp
 text = "M. E. Winston, R. Chaffin, D. Herrmann. A taxonomy of part-whole relations. Cognitive Science 11(4), 1987."
 url = "https://doi.org/10.1207/s15516709cog1104_2"
 
-["Zhao et al. 2026"]
-text = "W. Zhao et al. An agentic system for rare disease diagnosis with traceable reasoning (DeepRare). Nature, 2026."
-url = "https://doi.org/10.1038/s41586-025-10097-9"
-
 ["Zheng et al. 2023"]
 text = "L. Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. NeurIPS 2023."
 url = "https://arxiv.org/abs/2306.05685"
@@ -527,6 +495,14 @@ url = "https://github.com/oxigraph/oxigraph"
 ["Virtuoso licence"]
 text = "OpenLink Software. Virtuoso Open-Source Edition, GNU GPL version 2."
 url = "https://github.com/openlink/virtuoso-opensource/blob/HEAD/LICENSE"
+
+["Stardog inference"]
+text = "Stardog. Inference Engine: reasoning at query time. Stardog documentation, read December 2026."
+url = "https://docs.stardog.com/inference-engine/"
+
+["Virtuoso inference"]
+text = "OpenLink Software. Enabling Inferencing: rule sets named in a SPARQL query. Virtuoso documentation, read December 2026."
+url = "https://docs.openlinksw.com/virtuoso/rdfsparqlruleenableinfr"
 
 ["Neo4j licence"]
 text = "Neo4j. Community edition licence, GNU GPL version 3."

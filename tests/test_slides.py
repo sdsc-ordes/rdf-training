@@ -1,7 +1,9 @@
 """Code shown on slides and worksheets parses; deck imports and bibliographies add up."""
 
+import html
 import re
 from pathlib import Path
+from urllib.parse import unquote
 
 import pytest
 from rdflib import Graph
@@ -60,6 +62,21 @@ def test_fences_and_includes(path):
             assert f"#region {m.group(2)}" in target.read_text(), f"region {m.group(2)} in {target}"
         if target.suffix in (".ttl", ".rq"):
             assert re.search(r"\b(turtle|sparql)\b", m.group(3)), "name the language for .ttl/.rq includes"
+
+
+LIVE_SLIDES = sorted(SLIDES.rglob("*-live.md"))
+
+
+@pytest.mark.parametrize("path", LIVE_SLIDES, ids=lambda p: p.stem)
+def test_live_link_runs_the_query_on_the_slide(path):
+    text = path.read_text()
+    link = html.unescape(re.search(r'<p class="lab-link"><a href="([^"]+)"', text).group(1))
+    query = re.search(r"^```sparql[^\n]*\n(.*?)^```", text, re.MULTILINE | re.DOTALL).group(1)
+    linked = unquote(link)
+    assert query.strip() in linked, "the link holds another query than the slide: encode it again"
+    if "query.wikidata.org" not in link:  # the only service here that declares the prefixes itself
+        used = set(re.findall(r"(?<![\w<:/])(\w+):\w", re.sub(r"#.*", "", query)))
+        assert used <= set(re.findall(r"PREFIX (\w+):", linked))
 
 
 def slides(path: Path) -> list[dict]:

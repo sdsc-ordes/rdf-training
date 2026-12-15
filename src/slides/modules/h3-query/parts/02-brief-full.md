@@ -16,6 +16,6 @@ minutes: 25
 </div>
 
 <!--
-The lab runs every query on the person's file, in the browser; Add the example recipes puts the course graph into it.
+The Hands-on 4 tab shows the data above the query and runs the query on it, in the browser; Add the example recipes puts the course graph into the data.
 q11 (Wikidata federation) is not in the lab: the page sends nothing over the network. Demo it from the federation slide in query.comunica.dev if there is time.
 -->

@@ -7,7 +7,7 @@ Sources of the lab built into `docs/` and published at `lab/` of the course site
 |---|---|
 | `build-rete.sh` | builds `docs/data/recipes.rete` from `src/data/` with the rete CLI, then calls `build-lab.mjs` |
 | `build-lab.mjs` | inlines the engine, the class room client (`src/room/client/`, bundled with esbuild), the example recipes (Turtle), the course queries, the course shapes, the broken files, the hands-on starters and prompts and a world outline into `lab.html` → `docs/index.html` |
-| `lab.html` | the page template: one tab per hands-on (steps, the file, a drawing, the SHACL report or the SPARQL answer as table, cards or map), the teacher's Class tab and About (prompts, links, AI disclosure) |
+| `lab.html` | the page template: one tab per hands-on (steps, the data with the shapes or the query in a window under it, a drawing, the SHACL report or the SPARQL answer as table, cards or map), the teacher's Class tab and About (prompts, links, AI disclosure) |
 | `check-lab.mjs` | browser checks of `docs/index.html`, then two windows in one class room through a local room server; `--shots` rewrites `docs/img/` |
 
 ```sh
@@ -16,9 +16,11 @@ just check-rete   # node src/rete/check-lab.mjs; needs just room-setup
 ```
 
 `RETE_VERSION` in `build-rete.sh` and `rete-graph` in `package.json` must be the same version.
-Every tab works on one Turtle file, kept in the browser's local storage, so hands-on 3 starts from the model of hands-on 2.
-Validate checks the file against the shapes in it; Run queries it. Buttons add and remove the example recipes, the course
-shapes and the LLM's first attempt (`b11`) as marked blocks at the end of the file.
+Every tab works on one Turtle data file, kept in the browser's local storage, so hands-on 3 starts from the model of hands-on 2.
+Hands-on 3 and 4 show it in the top window. Under it, hands-on 3 has the SHACL shapes (a text of their own, also kept in
+local storage), which Validate checks the data against, and hands-on 4 the SPARQL query, which Run asks of the data.
+Buttons add and remove marked blocks: the example recipes and the LLM's first attempt (`b11`) at the end of the data, the
+course shapes at the end of the shapes.
 
 Hands-on numbering on the slides and in the lab differs from the folder names, which predate the warm-up becoming hands-on 1:
 
@@ -32,11 +34,11 @@ Hands-on numbering on the slides and in the lab differs from the folder names, w
 ## Class room
 
 **Join your table** in the top bar joins the class room on the room server (`src/room/server/`, a Hugging Face Space).
-Everyone at a table types the same table number and edits one file together (Yjs text `file:table-<n>`, `file` in
-`room.mjs`); it replaces the person's own file until they leave. Each browser keeps a copy of its table's file, and
-**Put back your table's file** returns it when the server has forgotten the room.
-The teacher joins with **Teacher** ticked and no table: the Class tab lists the tables' files live, shows one read-only,
-and merges the ticked ones into one graph (each file parsed on its own; the example recipes and course shapes left out),
+Everyone at a table types the same table number and edits one data file and its shapes together (Yjs texts `file:table-<n>`
+and `shapes:table-<n>`, `file` and `shapes` in `room.mjs`); they replace the person's own until they leave. Each browser
+keeps a copy of both, and **Put back your table's file** (or **shapes**) returns it when the server has forgotten the room.
+The teacher joins with **Teacher** ticked and no table: the Class tab lists the tables' files live, shows one read-only with its
+shapes, and merges the data of the ticked ones into one graph (each file parsed on its own; the example recipes left out),
 which can go into the teacher's file or be downloaded.
 Nothing connects until someone joins: a link with `#room=<name>` opens the join dialog.
 

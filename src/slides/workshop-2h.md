@@ -65,7 +65,7 @@ minutes: 1
 
 <!--
 Ask everyone to open the lab now: the Hands-on 1 tab draws the starter. Sort out browser problems before hands-on 1.
-The lab keeps one file for all four hands-on in the browser (local storage), so hands-on 3 starts from the model of hands-on 2 after the break.
+The lab keeps one data file for all four hands-on in the browser (local storage), so hands-on 3 starts from the model of hands-on 2 after the break.
 No LLM in hands-on 3: pairs write two recipes and one shape by hand, or press Add the LLM's first attempt (b11) in the Hands-on 3 tab and fix it.
 -->
 

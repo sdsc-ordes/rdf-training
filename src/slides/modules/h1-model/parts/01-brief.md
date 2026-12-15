@@ -17,6 +17,6 @@ minutes: 12
 Walk around; nudge pairs towards "where is the anchovy?"
 Pairs that get stuck on step 2 can take two of the five questions from "Start from the questions".
 The starter shows the pattern: a recipe with one ingredient, then rec:Food a rdfs:Class and rec:hasIngredient with rdfs:domain and rdfs:range. The drawing shows data and terms; By class lists classes and properties as tables.
-The file is kept in the browser's local storage, one file for all four hands-on. Pairs that switch laptops for hands-on 3 copy it first.
+The file is kept in the browser's local storage, one data file for all four hands-on. Pairs that switch laptops for hands-on 3 copy it first.
 Full format: worked example first, then groups of 3-4 for 25 min.
 -->

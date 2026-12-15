@@ -2,7 +2,7 @@
 minutes: 3
 ---
 
-# A · Curated KG queried with SPARQL
+# Curated KG queried with SPARQL
 
 ```mermaid {scale: 0.6}
 graph TB
@@ -42,7 +42,7 @@ graph TB
 <!--
 People own the model and the data here; an LLM may draft the RDF, as in hands-on 3, but SHACL and a person check it first.
 No step is a black box: the SPARQL is LLM-written, but you can read it and it returns the same rows every time it runs.
-The final answer is LLM-written in all three approaches, so it is not marked.
+The final answer is LLM-written here and in the hybrid approach, so it is not marked.
 Variant: an agent calls graph tools over MCP instead of writing one query (next slide in the full-day course).
 Our q01–q11 queries double as examples for few-shot prompting.
 SIB's federated assistant (arXiv 2410.06062) checks generated queries against dataset descriptions before running them.

@@ -5,7 +5,10 @@ minutes: 2
 # IKEA: accessories for every sofa
 
 <div class="case-shot with-table">
-  <img src="/img/ikea-kg-rule.png" alt="IKEA knowledge graph in three layers: about 100 concepts (product attribute, business rule accessory, business rule furniture), about 1,000 categories (cushion, suitable for indoor, cushion for indoors, indoor sofa, with the rule 'cushion for indoors makes it comfortable' indoor sofa), and about 1,000,000 data items such as the SVARTHÖ cushion and the SÖDERHAMN sofa." />
+  <div class="ikea-levels">
+    <div class="ikea-labels"><span>Blank form</span><span>Filled in by designers</span><span>Products</span></div>
+    <img src="/img/ikea-kg-rule.png" alt="IKEA knowledge graph in three layers: about 100 concepts (product attribute, business rule accessory, business rule furniture), about 1,000 categories (cushion, suitable for indoor, cushion for indoors, indoor sofa, with the rule 'cushion for indoors makes it comfortable' indoor sofa), and about 1,000,000 data items such as the SVARTHÖ cushion and the SÖDERHAMN sofa." />
+  </div>
   <div class="sdsc-kpis">
     <div class="sdsc-kpi"><b>15,870</b><span>sofa–accessory pairs on IKEA.com, too many to pick by hand</span></div>
     <div class="sdsc-kpi"><b>1 rule</b><span>pairs every indoor cushion with every indoor sofa</span></div>
@@ -21,12 +24,13 @@ minutes: 2
 </div>
 
 <p class="fine">Sources: Kari 2023a · Kari 2023b</p>
-<p class="fine">Image: Kari 2023a, © Inter IKEA Systems B.V. 2023, CC BY 4.0, cropped</p>
+<p class="fine">Image: Kari 2023a, © Inter IKEA Systems B.V. 2023, CC BY 4.0, cropped, labels on the left added</p>
 
 <!--
 Problem: 1,587 sofas with 10 accessories each on IKEA.com, too many pairs to pick by hand (in a store: about 25 sofas with 3 accessories, 75 pairs).
 Recommendations came from statistics on what other customers did. Fewer customers accept cookies, so those statistics get less data;
 they cannot say why two products go together, and their mistakes are hard to vet.
+The labels on the left are ours: green is the blank form of a rule (some accessory, a reason, some furniture), blue the rules designers fill in, black the products.
 The picture, top to bottom: about 100 concepts owned by a central ontology team; about 1,000 categories and rules owned by domain experts,
 such as "cushion for indoors makes it comfortable: indoor sofa"; about a million product facts generated from source data.
 SVARTHÖ is a cushion suitable for indoor use, SÖDERHAMN an indoor sofa, so the graph links them with the rule's reason.
