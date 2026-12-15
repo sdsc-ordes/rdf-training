@@ -218,9 +218,6 @@ html.dark .fn.bb { outline-color: #E57373; }
 .slidev-layout .refs a { overflow-wrap: anywhere; }
 .slidev-layout table + .fine { margin-top: 0.4rem; }
 .sdsc-feature p.pro, .sdsc-feature p.con { margin-top: 0.5rem; font-size: 0.78rem; }
-/* "Three ways to bring in a graph": one labelled line per card row, then the examples in grey. */
-.ways .sdsc-feature p + p { margin-top: 0.4rem; }
-.ways .sdsc-feature p.eg { font-size: 0.78rem; color: var(--sdsc-text-grey); }
 
 /* Competency-question terms (Term.vue). Shapes follow the diagrams: classes boxed, properties as edges,
    fixed-list values rounded, literals dashed. The legend uses the same classes with .on set. */
@@ -267,7 +264,14 @@ html.dark .fn.bb { outline-color: #E57373; }
 .case-shot .sdsc-kpi b { font-size: 2rem; }
 .case-shot .sdsc-kpi span { font-size: 0.78rem; margin-top: 0.3rem; }
 /* With a comparison table under the picture and the numbers: a smaller picture, the table across both columns. */
-.case-shot.with-table > img { max-height: 12.5rem; }
+.case-shot.with-table > .ikea-levels, .case-shot.with-table > .ikea-levels > img { height: 12.5rem; }
+/* IKEA pyramid: a label per level on the left, each with a rule as tall as its level (the rows follow the picture). */
+.ikea-levels { display: flex; justify-content: center; gap: 0.4rem; }
+.ikea-levels > img { display: block; width: auto; }
+.ikea-labels { display: grid; grid-template-rows: 38fr 30fr 32fr; row-gap: 0.15rem; width: 6.5rem; }
+.ikea-labels span { display: flex; align-items: center; justify-content: flex-end; padding-right: 0.5rem; border-right: 0.25rem solid var(--sdsc-text); font-size: 0.78rem; font-weight: 600; line-height: 1.25; text-align: right; }
+.ikea-labels span:nth-child(1) { border-color: #8FB935; }
+.ikea-labels span:nth-child(2) { border-color: #5B9DE1; }
 .case-shot.with-table > table { grid-column: 1 / -1; margin: 0; }
 /* A figure and a small diagram side by side in the picture cell. */
 .case-pair { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; align-items: center; }
@@ -296,24 +300,8 @@ html.dark .fn.bb { outline-color: #E57373; }
 .nerd-legend { margin-top: 1.6rem; font-size: 0.85rem; color: var(--sdsc-text-grey); }
 /* SKOS slide: a short listing next to the concept diagram. */
 .skos-top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.2rem; align-items: center; }
-/* Use-case slides: a diagram, a row of steps or a bar chart in place of the picture. */
+/* Use-case slides: a diagram in place of the picture. */
 .case-diagram { display: flex; justify-content: center; }
-.steps { display: flex; align-items: center; gap: 0.6rem; }
-.step { flex: 1; padding: 0.8rem 0.7rem; border: 1px solid var(--sdsc-primary); border-radius: 0.4rem; background: var(--sdsc-light-blue-bg); text-align: center; }
-.step b { display: block; font-family: var(--sdsc-font-heading); font-size: 2rem; line-height: 1.1; color: var(--sdsc-primary); }
-.step span { display: block; margin-top: 0.3rem; font-size: 0.78rem; line-height: 1.3; }
-.step-arrow { font-size: 1.4rem; color: var(--sdsc-text-grey); }
-/* Bar chart: one accent series against grey baselines (validated pair), every bar named and labelled. */
-.bars { --bar-base: #B5B5B5; }
-html.dark .bars { --bar-base: #5E5E5E; }
-.slidev-layout .bars p.bars-head { margin: 0.9rem 0 0.3rem; font-size: 0.8rem; color: var(--sdsc-text-grey); }
-.slidev-layout .bars p.bars-head:first-child { margin-top: 0; }
-.bar { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 0.6rem; margin: 0.25rem 0; font-size: 0.85rem; }
-.bar .track { display: flex; align-items: center; gap: 0.4rem; }
-.bar .track i { display: block; height: 0.9rem; border-radius: 0 4px 4px 0; background: var(--bar-base); }
-.bar.hl .track i { background: var(--sdsc-primary); }
-.bar .track b { font-weight: 600; }
-.slidev-layout p.case-note { margin-top: 0.8rem; font-size: 0.8rem; color: var(--sdsc-text-grey); }
 /* LLM failure slide: what the LLM writes, and what catches it. */
 .catch-rows { margin-top: 1rem; }
 .catch-rows > div { display: grid; grid-template-columns: 9.5rem 1fr 1.5rem 1fr; align-items: center; gap: 0.6rem; padding: 0.45rem 0; border-top: 1px solid var(--sdsc-border); font-size: 0.9rem; }
@@ -375,8 +363,6 @@ html.dark { --voc-1: #338ced; --voc-2: #e76624; --voc-3: #00a888; --voc-4: #d28e
 .squares i.on { background: var(--sdsc-primary); }
 .squares.all i { background: var(--sdsc-light-blue-bg); }
 .slidev-layout .breaks p.cap { margin-top: 0.3rem; font-size: 0.72rem; color: var(--sdsc-text-grey); }
-.slidev-layout .ways p.lbl { margin-top: 0.6rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sdsc-text-grey); }
-.ways-end { justify-content: center; margin-top: 0.9rem; }
 /* Graph RAG against vector RAG: which approach answers each question type better. */
 .better .win { padding: 0.05rem 0.5rem; border-radius: 0.3rem; background: var(--sdsc-primary); color: var(--sdsc-text-on-dark); font-weight: 600; }
 .better .win.alt { background: var(--sdsc-light-blue-bg); color: var(--sdsc-content-heading); }
@@ -529,6 +515,13 @@ html.dark .big-kgs { --bar-base: #5E5E5E; }
 /* Live query demo: the query on the left, the steps on the right. */
 .live-demo { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.4rem; align-items: start; margin-top: 0.6rem; --slidev-code-font-size: 0.62rem; }
 .slidev-layout .live-demo ol { font-size: 0.9rem; }
+/* A long query: smaller code, and the hops between the databases above the steps. */
+.live-demo.long { --slidev-code-font-size: 0.53rem; --slidev-code-line-height: 14px; }
+.slidev-layout .live-demo.long ol { margin-top: 0.9rem; font-size: 0.82rem; }
+.slidev-layout .hops p { margin: 0; padding: 0.3rem 0.7rem; border: 1px solid var(--sdsc-primary); border-radius: 0.3rem; background: var(--sdsc-light-blue-bg); font-size: 0.78rem; line-height: 1.35; }
+.hops p b { display: block; color: var(--sdsc-content-heading); }
+.hops i { display: block; padding: 0.15rem 0 0.15rem 1rem; font-style: normal; font-size: 0.7rem; color: var(--sdsc-text-grey); }
+.hops i::before { content: "\2193\00a0"; }
 /* Opening an IRI: the IRI, then the two answers it gives, each a link to open live. */
 .iri-open { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: center; margin-top: 0.4rem; }
 .iri-open a { display: block; padding: 0.3rem 0.6rem; border: 1px solid var(--sdsc-primary); border-radius: 0.3rem; background: var(--sdsc-light-blue-bg); font-family: var(--sdsc-font-mono); font-size: 0.7rem; color: var(--sdsc-content-heading); text-decoration: none; }
