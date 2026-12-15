@@ -162,6 +162,9 @@ export function joinRoom({ server, room, name, key = '', WebSocketPolyfill = glo
     if (!(m instanceof Y.Map)) throw new Error(`No section ${id} in this room`)
     return m
   }
+  const mustBeFileKey = (key) => {
+    if (!FILE_KEY.test(key)) throw new Error(`File keys are lower-case letters, digits and dashes, not "${key}"`)
+  }
   const mustBeSynced = () => {
     if (!everSynced) throw new Error('The room is not loaded yet: wait until it is online')
   }
@@ -221,21 +224,27 @@ export function joinRoom({ server, room, name, key = '', WebSocketPolyfill = glo
      * A file is a top-level type of the doc, so two people opening the same file at once get one text.
      */
     file(key, name = key) {
-      if (!FILE_KEY.test(key)) throw new Error(`File keys are lower-case letters, digits and dashes, not "${key}"`)
+      mustBeFileKey(key)
       mustBeSynced()
       const files = doc.getMap('files')
       if (!files.has(key)) files.set(key, { name: String(name).trim().slice(0, MAX_NAME) || key })
       return doc.getText(`file:${key}`)
     },
-    /** Return the shared files, { key, name, text }, by name; entries others wrote are checked, not trusted. */
+    /** Return the shared SHACL shapes that go with file `key`: a Y.Text of their own, so the file holds only data. */
+    shapes(key) {
+      mustBeFileKey(key)
+      mustBeSynced()
+      return doc.getText(`shapes:${key}`)
+    },
+    /** Return the shared files, { key, name, text, shapes }, by name; entries others wrote are checked, not trusted. */
     files() {
       const out = []
       for (const [key, value] of doc.getMap('files').entries()) {
         if (!FILE_KEY.test(key)) continue
-        let text
-        try { text = doc.getText(`file:${key}`) } catch { continue } // someone made `file:<key>` another type
+        let text, shapes
+        try { text = doc.getText(`file:${key}`); shapes = doc.getText(`shapes:${key}`) } catch { continue } // someone made one of them another type
         const name = String((value && typeof value === 'object' && value.name) ?? '').slice(0, MAX_NAME) || key
-        out.push({ key, name, text })
+        out.push({ key, name, text, shapes })
       }
       return out.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }) || a.key.localeCompare(b.key))
     },

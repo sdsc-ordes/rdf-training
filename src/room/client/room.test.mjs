@@ -120,7 +120,7 @@ test('two people share sections, their names and texts, and see each other', asy
   }
 })
 
-test('a table shares one file, which the teacher sees with the files of the other tables', async () => {
+test('a table shares one file and its shapes, which the teacher sees with the files of the other tables', async () => {
   assert.deepEqual(tableFile(' Table 3 '), { key: 'table-3', name: 'Table 3' })
   assert.equal(tableFile(''), null)
   const room = newRoomName('kg-test')
@@ -129,8 +129,10 @@ test('a table shares one file, which the teacher sees with the files of the othe
   const teacher = join(room, 'Robin')
   try {
     assert.throws(() => ann.file('table-3'), /not loaded/)
+    assert.throws(() => ann.shapes('table-3'), /not loaded/)
     await Promise.all([ann.synced, bob.synced, teacher.synced])
     assert.throws(() => ann.file('Table 3'), /File keys/)
+    assert.throws(() => ann.shapes('Table 3'), /File keys/)
     let updates = 0
     teacher.onUpdate(() => { updates++ })
     // both open table 3 at the same moment: one text, nothing lost
@@ -143,6 +145,12 @@ test('a table shares one file, which the teacher sees with the files of the othe
     await until(() => teacher.files().length === 2)
     assert.deepEqual(teacher.files().map((f) => [f.key, f.name]), [['table-3', 'Table 3'], ['table-12', 'Table 12']], 'tables by number')
     assert.equal(teacher.files()[0].text.toString(), a.toString())
+    // the shapes are a text of their own: they never end up in the data
+    ann.shapes('table-3').insert(0, '# shapes of table 3\n')
+    await until(() => bob.shapes('table-3').toString() === '# shapes of table 3\n' && teacher.files()[0].shapes.toString() === '# shapes of table 3\n')
+    assert.equal(b.toString(), a.toString())
+    assert.ok(!a.toString().includes('shapes'))
+    assert.equal(teacher.files()[1].shapes.toString(), '')
     assert.ok(updates > 0)
   } finally {
     ann.leave()

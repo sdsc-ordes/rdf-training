@@ -90,6 +90,10 @@ button { cursor: pointer; }
 .tabs button + button { border-left: 1px solid var(--border); }
 .tabs button[aria-selected=true] { background: var(--primary); color: #fff; }
 
+/* the windows of the editor pane, one above the other: the data, and under it the shapes or the query */
+.win { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.win.second { border-top: 3px solid var(--border); }
+
 /* editor: a transparent textarea over a coloured copy of its text, with a line-number gutter */
 .ed { flex: 1; min-height: 0; display: flex; overflow: hidden; background: var(--bg); font: 13px/1.55 var(--mono); }
 .gutter { flex: none; min-width: 3.4em; padding: 12px 8px 60px 8px; text-align: right; color: var(--muted); background: var(--bg-alt); border-right: 1px solid var(--border); user-select: none; overflow: hidden; }
@@ -219,7 +223,7 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
   .app { grid-template-columns: 1fr; grid-template-rows: none; height: auto; }
   .pane { grid-row: auto; }
   .pane + .pane { border-left: 0; border-top: 1px solid var(--border); }
-  .edit { height: 60vh; } .res { height: 70vh; }
+  .edit { height: 60vh; } .edit:has(.second:not([hidden])) { height: 110vh; } .res { height: 70vh; }
 }
 </style>
 </head>
@@ -242,30 +246,63 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
   <aside class="pane steps" id="steps" aria-label="Steps"></aside>
 
   <section class="pane edit" aria-label="Editor">
-    <div class="bar">
-      <span class="title" id="ed-title">Your file</span>
-      <span class="who" id="file-who"></span>
-      <span class="grow"></span>
-      <button class="btn" id="restore" type="button" title="The room server forgets a room after a restart or a day with nobody in it: put back the copy of your table's file that this browser kept" hidden>Put back your table's file</button>
-      <button class="btn" id="prefixes" type="button" title="Insert the course prefixes at the top" hidden>+ prefixes</button>
-      <button class="btn run" id="validate" type="button" title="Check your file against the shapes in it (Ctrl+Enter)" hidden>▶ Validate</button>
-      <button class="btn run" id="run" type="button" title="Run the query on your file (Ctrl+Enter)" hidden>▶ Run</button>
+    <div class="win" id="f-win">
+      <div class="bar">
+        <span class="title" id="ed-title">Your file</span>
+        <span class="who" id="file-who"></span>
+        <span class="grow"></span>
+        <button class="btn" id="restore" type="button" title="The room server forgets a room after a restart or a day with nobody in it: put back the copy of your table's file that this browser kept" hidden>Put back your table's file</button>
+      </div>
+      <div class="ed" id="f-ed">
+        <div class="gutter" aria-hidden="true"></div>
+        <div class="stack"><pre aria-hidden="true"></pre><textarea id="f" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Your data, Turtle"></textarea></div>
+      </div>
+      <div class="status" id="f-status" role="status"><span class="pill">…</span><span class="txt"></span></div>
     </div>
-    <div class="ed" id="f-ed">
-      <div class="gutter" aria-hidden="true"></div>
-      <div class="stack"><pre aria-hidden="true"></pre><textarea id="f" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Your file, Turtle"></textarea></div>
+    <div class="win" id="v-win" hidden>
+      <div class="bar"><span class="title" id="v-title">A table's file</span><span class="who" id="v-who"></span></div>
+      <div class="ed" id="v-ed">
+        <div class="gutter" aria-hidden="true"></div>
+        <div class="stack"><pre aria-hidden="true"></pre><textarea id="v" readonly spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="A table's file, read only"></textarea></div>
+      </div>
+      <div class="status" id="v-status" role="status"><span class="pill">…</span><span class="txt"></span></div>
     </div>
-    <div class="ed" id="q-ed" hidden>
-      <div class="gutter" aria-hidden="true"></div>
-      <div class="stack"><pre aria-hidden="true"></pre><textarea id="q" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="SPARQL query"></textarea></div>
+    <div class="win second" id="s-win" hidden>
+      <div class="bar">
+        <span class="title">SHACL shapes</span>
+        <span class="who" id="shapes-who"></span>
+        <span class="grow"></span>
+        <button class="btn" id="restore-s" type="button" title="The room server forgets a room after a restart or a day with nobody in it: put back the copy of your table's shapes that this browser kept" hidden>Put back your table's shapes</button>
+        <button class="btn" id="prefixes-s" type="button" title="Insert sh: and the prefixes your data declares at the top">+ prefixes</button>
+        <button class="btn run" id="validate" type="button" title="Check the data against these shapes (Ctrl+Enter)">▶ Validate</button>
+      </div>
+      <div class="ed" id="s-ed">
+        <div class="gutter" aria-hidden="true"></div>
+        <div class="stack"><pre aria-hidden="true"></pre><textarea id="s" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="SHACL shapes, Turtle"></textarea></div>
+      </div>
+      <div class="status" id="s-status" role="status"><span class="pill">…</span><span class="txt"></span></div>
     </div>
-    <div class="ed" id="v-ed" hidden>
-      <div class="gutter" aria-hidden="true"></div>
-      <div class="stack"><pre aria-hidden="true"></pre><textarea id="v" readonly spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="A table's file, read only"></textarea></div>
+    <div class="win second" id="q-win" hidden>
+      <div class="bar">
+        <span class="title">SPARQL query</span>
+        <span class="who">runs on the data above</span>
+        <span class="grow"></span>
+        <button class="btn" id="prefixes" type="button" title="Insert the course prefixes at the top">+ prefixes</button>
+        <button class="btn run" id="run" type="button" title="Run the query on the data above (Ctrl+Enter)">▶ Run</button>
+      </div>
+      <div class="ed" id="q-ed">
+        <div class="gutter" aria-hidden="true"></div>
+        <div class="stack"><pre aria-hidden="true"></pre><textarea id="q" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="SPARQL query"></textarea></div>
+      </div>
+      <div class="status" id="q-status" role="status"><span class="pill">…</span><span class="txt"></span></div>
     </div>
-    <div class="status" id="f-status" role="status"><span class="pill">…</span><span class="txt"></span></div>
-    <div class="status" id="q-status" role="status" hidden><span class="pill">…</span><span class="txt"></span></div>
-    <div class="status" id="v-status" role="status" hidden><span class="pill">…</span><span class="txt"></span></div>
+    <div class="win second" id="w-win" hidden>
+      <div class="bar"><span class="title">SHACL shapes</span><span class="who">of this table, read only, live; not merged</span></div>
+      <div class="ed" id="w-ed">
+        <div class="gutter" aria-hidden="true"></div>
+        <div class="stack"><pre aria-hidden="true"></pre><textarea id="w" readonly spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="A table's shapes, read only"></textarea></div>
+      </div>
+    </div>
   </section>
 
   <section class="pane res" aria-label="Result">
@@ -288,20 +325,21 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
   <section class="pane about" id="about" aria-label="About" hidden>
     <div class="about-in">
 <h1>RETE lab</h1>
-<p>Write RDF in Turtle, check it with SHACL and ask it questions with SPARQL, in one file. The four tabs are the four hands-on of the course; they all work on the same file. Everything runs in this page; nothing is sent to a server unless you join your table.</p>
+<p>Write RDF in Turtle, check it with SHACL and ask it questions with SPARQL. The four tabs are the four hands-on of the course; they all work on the same data. Everything runs in this page; nothing is sent to a server unless you join your table.</p>
 
-<h2>Your file</h2>
+<h2>Your data, shapes and query</h2>
 <ul>
-  <li>There is one file. Hands-on 1 and 2 draw it, Hands-on 3 validates it against the shapes in it, Hands-on 4 runs queries on it.</li>
-  <li>The buttons on the left add the hands-on starters, the example recipes of the course, the course shapes or an LLM's first attempt to the end of your file. The example recipes, the course shapes and the LLM's first attempt can be removed with the same button.</li>
-  <li>Without a table, the file is kept in this browser, also after a reload.</li>
+  <li>There is one data file. Hands-on 1 and 2 draw it. Hands-on 3 and 4 show it in the top window, under <b>Data</b>.</li>
+  <li>Hands-on 3 has a second window for the <b>SHACL shapes</b>: Validate checks the data against them. Hands-on 4 has a second window for the <b>SPARQL query</b>: Run asks it of the data.</li>
+  <li>The buttons on the left add the hands-on starters, the example recipes of the course or an LLM's first attempt to the end of the data, and the course shapes to the end of the shapes. The example recipes, the LLM's first attempt and the course shapes can be removed with the same button.</li>
+  <li>Without a table, the data, the shapes and the query are kept in this browser, also after a reload.</li>
   <li><b>Ctrl+Enter</b> (<b>⌘+Enter</b> on a Mac) validates in Hands-on 3 and runs the query in Hands-on 4.</li>
 </ul>
 
 <h2>Tables and the class</h2>
 <ol>
-  <li>Open the invite link from your teacher, type your name and your table number, and press <b>Join</b>. Everyone at a table types the same number and works in one file, live. Your own file comes back when you leave the table.</li>
-  <li>The teacher sees the file of every table in the <b>Class</b> tab and merges the tables they pick into one graph. Each table's file is read on its own, so a mistake in one table leaves out only that table. The example recipes and the course shapes are left out of the merge, unless the teacher adds the recipes once.</li>
+  <li>Open the invite link from your teacher, type your name and your table number, and press <b>Join</b>. Everyone at a table types the same number and works on the same data and shapes, live; the query stays your own. Your own data and shapes come back when you leave the table.</li>
+  <li>The teacher sees the file of every table in the <b>Class</b> tab and merges the tables they pick into one graph. Each table's file is read on its own, so a mistake in one table leaves out only that table. Only the data is merged: the shapes stay with their table, and the example recipes are left out, unless the teacher adds them once.</li>
 </ol>
 <p>For the teacher: press <b>Join your table</b>, type a room name (or <b>make a new name</b>) and the class password, tick <b>Teacher</b> and press <b>Copy invite link</b>. Anyone with the link can join, so send it by chat or email, never on a slide. Then press <b>Join</b>. The room server keeps a room in memory until nobody has used it for a day.</p>
 
@@ -327,13 +365,13 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
 </table>
 
 <h2>The engine and the rebuild</h2>
-<p><a href="https://github.com/caviri/rete" target="_blank" rel="noopener">rete</a> stores an RDF graph in one immutable <code>.rete</code> file. This page embeds the rete engine, version <span id="ver2"></span>, compiled to WebAssembly, and builds your file into a graph as you type. From a checkout of <a href="https://github.com/sdsc-ordes/rdf-training">sdsc-ordes/rdf-training</a>: <code>just rete</code> rebuilds this page from <code>src/rete/lab.html</code>, and <code>just check-rete</code> drives it in a browser.</p>
+<p><a href="https://github.com/caviri/rete" target="_blank" rel="noopener">rete</a> stores an RDF graph in one immutable <code>.rete</code> file. This page embeds the rete engine, version <span id="ver2"></span>, compiled to WebAssembly, and builds your data into a graph as you type. From a checkout of <a href="https://github.com/sdsc-ordes/rdf-training">sdsc-ordes/rdf-training</a>: <code>just rete</code> rebuilds this page from <code>src/rete/lab.html</code>, and <code>just check-rete</code> drives it in a browser.</p>
 
 <h2 id="ai">AI disclosure</h2>
 <p>
   This page, its build and check scripts and the map query <code>q20</code> were written with an AI coding assistant:
   <b>Claude Fable 5.2</b> (<code>claude-fable-5-2</code>, Anthropic) running in Claude Code, directed by a course maintainer.
-  The class room, its room server, the invite link and this layout with one file and one tab per hands-on were written with
+  The class room, its room server, the invite link and this layout with one tab per hands-on were written with
   <b>Claude Opus 5.5</b> (<code>claude-opus-5-5</code>, Anthropic), also in Claude Code.
 </p>
 <ul>
@@ -353,7 +391,7 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
 
 <dialog id="room-dlg" aria-labelledby="room-h">
   <form method="dialog" novalidate>
-    <header><h2 id="room-h">Join your table</h2><p id="room-p">Everyone at a table works in one file, live. Your teacher sees the file of every table.</p></header>
+    <header><h2 id="room-h">Join your table</h2><p id="room-p">Everyone at a table works on the same data and shapes, live. Your teacher sees those of every table.</p></header>
     <div class="body">
       <label class="f no-invite"><b>Room</b><input id="room-name" maxlength="48" autocomplete="off" spellcheck="false" placeholder="kg-1214-x7f2"></label>
       <label class="f"><b>Table</b><input id="room-table" maxlength="12" autocomplete="off" spellcheck="false" placeholder="e.g. 3"></label>
@@ -482,8 +520,8 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
     }
     return out + esc(text.slice(at));
   }
-  const badLine = { f: 0, q: 0, v: 0 };
-  const marks = { f: [] }; // [first line, last line] ranges highlighted in the file
+  const badLine = {};
+  const marks = { s: [] }; // [first line, last line] ranges highlighted in the shapes
   function paint(id) {
     const text = $(id).value, box = $(`${id}-ed`);
     // bands: the shapes a report names, drawn behind the text and scrolled with it
@@ -517,36 +555,45 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
   // ---- state ----------------------------------------------------------------
   const TABS = ["1", "2", "3", "4", "class"];
   const VIEWS = { 1: ["graph", "classes", "triples"], 2: ["graph", "classes", "triples"], 3: [], 4: ["table", "cards", "map"], class: ["graph", "classes", "triples"] };
+  // The windows each tab shows: f your data, s your shapes, q the query; v and w a table's data and shapes, read only.
+  const WINDOWS = { 1: ["f"], 2: ["f"], 3: ["f", "s"], 4: ["f", "q"], class: ["v", "w"] };
+  const EDITORS = ["f", "s", "q", "v", "w"];
   const state = {
     tab: "1", views: { 1: "graph", 2: "graph", 3: "table", 4: "table", class: "graph" },
-    // the file, built: its graph (null when empty), its triples for the drawing, whether the last text parsed
-    graph: null, triples: null, count: 0, fileOk: true, fileError: "", builtText: null,
+    // the data file, built: its graph (null when empty), its triples for the drawing, whether the last text parsed
+    graph: null, triples: null, count: 0, fileOk: true, fileError: "",
+    // the shapes, built: their text, their graph (null when empty or not valid), how many there are, why they do not parse
+    shapes: { text: null, graph: null, count: 0, error: "" },
     report: null, result: null, stale: { 3: true, 4: true }, pos: new Map(), merged: null,
   };
   // The class room. `table` is { key, name } of this person's table file (null: the person's own file);
-  // `binding` ties the file editor to it; `priv` is the own file, kept while the table's file is shown.
-  const room = { api: null, server: "", key: "", table: null, teacher: false, binding: null, priv: "", ready: false, view: null, off: new Set(), withRecipes: false, statuses: new Map(), cacheAll: new Map(), cacheSel: new Map() };
+  // `bindings` tie the data and shapes editors to it; `priv` holds the person's own two texts while the table's are shown.
+  const room = { api: null, server: "", key: "", table: null, teacher: false, bindings: null, priv: null, ready: false, view: null, off: new Set(), withRecipes: false, statuses: new Map(), cacheAll: new Map(), cacheSel: new Map() };
   // An invite link (#room=…&key=…) holds the class password; its room, server and password are kept here.
   const invite = { room: "", server: "", key: "" };
   const inRoom = () => Boolean(room.api);
 
-  // ---- the file -------------------------------------------------------------
-  const FILE_LS = "rete-lab-file", QUERY_LS = "rete-lab-query", NAME_LS = "rete-lab-name";
+  // ---- the data file and the shapes ------------------------------------------
+  // `own` and `table` are the storage keys of the person's own text and of this browser's copy of their table's text.
+  const TEXTS = {
+    f: { own: "rete-lab-file", table: "rete-lab-table", restore: "restore", build: () => buildFile() },
+    s: { own: "rete-lab-shapes", table: "rete-lab-table-shapes", restore: "restore-s", build: () => buildShapes() },
+  };
+  const QUERY_LS = "rete-lab-query", NAME_LS = "rete-lab-name";
   const store = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked: the page still works */ } };
   const stored = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   let buildNo = 0;
-  // Keep the file in this browser: your own file, or a copy of your table's file in case the room server forgets the room.
-  const tableCopyKey = () => `rete-lab-table:${room.api.room}:${room.table.key}`;
-  function keepFile(text) {
-    if (!room.binding) store(FILE_LS, text);
-    else if (text.trim()) store(tableCopyKey(), text); // an empty file from a forgotten room must not wipe the copy
+  // Keep a text in this browser: your own, or a copy of your table's in case the room server forgets the room.
+  const tableCopyKey = (id) => `${TEXTS[id].table}:${room.api.room}:${room.table.key}`;
+  function keepText(id) {
+    const text = $(id).value;
+    if (!room.bindings) store(TEXTS[id].own, text);
+    else if (text.trim()) store(tableCopyKey(id), text); // an empty text from a forgotten room must not wipe the copy
   }
   // Build the file into a graph: the drawing of hands-on 1 and 2, the graph that hands-on 3 validates and hands-on 4 queries.
   async function buildFile() {
     const text = $("f").value, mine = ++buildNo;
-    keepFile(text);
-    state.builtText = null;
-    marks.f = [];
+    keepText("f");
     outdated("3"); outdated("4");
     if (!text.trim()) return fileBuilt(mine, null, "", 0);
     try {
@@ -556,32 +603,66 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
       if (mine !== buildNo) return;
       const msg = shortError(e);
       if (NO_STATEMENTS.test(msg)) return fileBuilt(mine, null, text, 0);
-      Object.assign(state, { fileOk: false, fileError: msg, builtText: text });
+      Object.assign(state, { fileOk: false, fileError: msg });
       setStatus("f", "err", "✗ not valid Turtle", msg);
       edBar(); renderResult();
     }
   }
   function fileBuilt(mine, graph, text, count) {
     if (mine !== buildNo) return;
-    Object.assign(state, { graph, count, fileOk: true, fileError: "", builtText: text, triples: graph ? tripleRows(graph, filePrefixes(text)) : null });
+    Object.assign(state, { graph, count, fileOk: true, fileError: "", triples: graph ? tripleRows(graph, filePrefixes(text)) : null });
     if (graph) setStatus("f", "ok", "✓ valid Turtle", plural(count, "triple", "triples"));
     else setStatus("f", "", text.trim() ? "no triples yet" : "empty", "Press a button on the left to start, or type Turtle.");
     edBar(); renderSteps(); renderResult();
   }
-  const buildSoon = throttle(() => buildFile(), 400);
-  // Replace part of the file as if typed, so a table's shared file sends the change to the others.
-  function editFile(from, to, text) {
-    const ta = $("f");
+
+  // The shapes are parsed on their own, so a mistake in them is reported in their window and leaves the data alone.
+  const shapesIn = (graph) => graph.queryRaw(`SELECT DISTINCT ?s WHERE { { ?s a <${SH}NodeShape> } UNION { ?s a <${SH}PropertyShape> } UNION { ?s <${SH}targetClass> ?c } }`).rows.length;
+  let shapesNo = 0;
+  async function buildShapes() {
+    const text = $("s").value, mine = ++shapesNo;
+    keepText("s");
+    marks.s = [];
+    outdated("3");
+    const built = { text, graph: null, count: 0, error: "" };
+    if (text.trim()) {
+      try {
+        built.graph = await rete.open(await rete.build(text, "ttl"));
+        built.count = shapesIn(built.graph);
+      } catch (e) {
+        const msg = shortError(e);
+        if (!NO_STATEMENTS.test(msg)) built.error = msg;
+      }
+    }
+    if (mine !== shapesNo) return;
+    state.shapes = built;
+    if (built.error) setStatus("s", "err", "✗ not valid Turtle", built.error);
+    else if (built.count) setStatus("s", "ok", "✓ valid Turtle", plural(built.count, "shape", "shapes"));
+    else setStatus("s", "", text.trim() ? "no shapes yet" : "empty", "Paste the LLM's shapes here, or press Add the course shapes.");
+    edBar(); renderSteps();
+  }
+
+  // Build a text unless its build is done or under way. Validate and Run build at once, before the build that typing
+  // starts 300 ms later: a second build of the same text would mark their fresh answer as outdated.
+  const builds = { f: { text: null, done: null }, s: { text: null, done: null } };
+  function upToDate(id) {
+    const text = $(id).value;
+    if (builds[id].text !== text) builds[id] = { text, done: TEXTS[id].build() };
+    return builds[id].done;
+  }
+  // Replace part of a text as if typed, so a table's shared text sends the change to the others.
+  function editText(id, from, to, text) {
+    const ta = $(id);
     ta.setRangeText(text, from, to, "preserve");
     ta.dispatchEvent(new Event("input"));
   }
 
-  // Blocks the buttons add at the end of the file and take out again; their marker lines say where they start and end.
+  // Blocks the buttons add at the end of the data (f) or the shapes (s) and take out again; their marker lines say where they start and end.
   const b11 = LAB.buggy.find((b) => b.id === "b11");
   const BLOCKS = {
-    recipes: { label: "example recipes", text: LAB.courseTurtle },
-    shapes: { label: "course shapes", text: LAB.shapes },
-    attempt: { label: "LLM's first attempt", text: b11 ? b11.ttl : "" },
+    recipes: { in: "f", label: "example recipes", text: LAB.courseTurtle },
+    shapes: { in: "s", label: "course shapes", text: LAB.shapes },
+    attempt: { in: "f", label: "LLM's first attempt", text: b11 ? b11.ttl : "" },
   };
   const begin = (k) => `# ---- ${BLOCKS[k].label}: start ----`;
   const end = (k) => `# ---- ${BLOCKS[k].label}: end ----`;
@@ -595,34 +676,38 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
     const from = at > 1 && text.slice(at - 2, at) === "\n\n" ? at - 1 : at; // and the blank line before it
     return [from, to];
   }
-  const hasBlock = (k) => Boolean(blockRange($("f").value, k));
-  const appendText = (body) => {
-    const text = $("f").value;
-    editFile(text.length, text.length, `${!text.trim() ? "" : text.endsWith("\n\n") ? "" : text.endsWith("\n") ? "\n" : "\n\n"}${body}`);
+  const hasBlock = (k) => Boolean(blockRange($(BLOCKS[k].in).value, k));
+  const appendText = (id, body) => {
+    const text = $(id).value;
+    editText(id, text.length, text.length, `${!text.trim() ? "" : text.endsWith("\n\n") ? "" : text.endsWith("\n") ? "\n" : "\n\n"}${body}`);
   };
   function toggleBlock(k) {
-    const text = $("f").value, range = blockRange(text, k);
-    if (!range) { appendText(blockBody(k)); return; }
+    const id = BLOCKS[k].in, text = $(id).value, range = blockRange(text, k);
+    if (!range) { appendText(id, blockBody(k)); return; }
     const changed = !text.slice(range[0], range[1]).includes(blockBody(k).trim());
-    if (changed && !confirm(`Remove the ${BLOCKS[k].label} from your file? What you changed inside that part goes too.`)) return;
-    editFile(range[0], range[1], "");
+    if (changed && !confirm(`Remove the ${BLOCKS[k].label}? What you changed inside that part goes too.`)) return;
+    editText(id, range[0], range[1], "");
   }
-  const stripBlocks = (text) => ["recipes", "shapes"].reduce((t, k) => { const r = blockRange(t, k); return r ? t.slice(0, r[0]) + t.slice(r[1]) : t; }, text);
+  const withoutBlock = (text, k) => { const r = blockRange(text, k); return r ? text.slice(0, r[0]) + text.slice(r[1]) : text; };
   const STARTERS = { 1: LAB.handsOn1, 2: LAB.handsOn2 };
   const starterLine = (n) => STARTERS[n].split("\n").find((l) => l.startsWith("# Hands-on"));
 
-  // ---- hands-on 3: validate the file against the shapes in it ----------------
-  const SHAPES_ASK = `ASK { { ?s a <${SH}NodeShape> } UNION { ?s a <${SH}PropertyShape> } UNION { ?s <${SH}targetClass> ?c } }`;
-  // Validate and Run first build the file when it changed since the last build (typing waits 300 ms to build).
-  const upToDate = async () => { if (state.builtText !== $("f").value) await buildFile(); };
+  // ---- hands-on 3: validate the data against the shapes ----------------------
   async function validate() {
-    await upToDate();
+    await Promise.all([upToDate("f"), upToDate("s")]);
+    const { shapes } = state;
     const msg = (text) => { state.report = { kind: "msg", text }; state.stale["3"] = false; renderResult(); };
-    if (!state.fileOk) return msg(`Your file is not valid Turtle: fix it first (${state.fileError}).`);
-    if (!state.graph) return msg("Your file has no triples yet.");
-    if (!state.graph.queryRaw(SHAPES_ASK).boolean) return msg("Your file has no shapes: paste the LLM's shapes, or press Add the course shapes.");
-    const t0 = performance.now(), raw = state.graph.shacl($("f").value), ms = performance.now() - t0;
-    const english = englishMessages(state.graph);
+    if (!state.fileOk) return msg(`The data is not valid Turtle: fix it first (${state.fileError}).`);
+    if (shapes.error) return msg(`The shapes are not valid Turtle: fix them first (${shapes.error}).`);
+    if (!state.graph) return msg("The data window has no triples yet.");
+    if (!shapes.count) {
+      return msg(shapesIn(state.graph) ? "The shapes window has no shapes, but the data window does: move them to the shapes window."
+        : "The shapes window has no shapes yet: paste the LLM's shapes there, or press Add the course shapes.");
+    }
+    const t0 = performance.now();
+    let raw;
+    try { raw = state.graph.shacl(shapes.text); } catch (e) { return msg(`The engine cannot use these shapes: ${shortError(e)}`); }
+    const ms = performance.now() - t0, english = englishMessages(shapes.graph);
     const rows = raw.results.map((r) => {
       const shape = reportTerm(r.sourceShape), messages = [].concat(r.resultMessage || []);
       const text = (messages.length > 1 && shape && english.get(shape.value)) || messages[0];
@@ -632,19 +717,19 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
       };
     });
     const nodes = new Set(raw.results.map((r) => r.focusNode)).size;
-    state.report = { kind: "report", conforms: raw.conforms, raw, rows, nodes, ms, px: { ...filePrefixes($("f").value), sh: SH } };
+    state.report = { kind: "report", conforms: raw.conforms, raw, rows, nodes, ms, px: { ...filePrefixes(shapes.text), ...filePrefixes($("f").value), sh: SH } };
     state.stale["3"] = false;
     renderResult();
     showShapes(raw.results.map((r) => String(r.sourceShape || "").replace(/^<|>$/g, "")), false); // highlight, leave the cursor
   }
-  // The engine gives a shape's messages without their language tags, in no fixed order: take the English one from the file.
+  // The engine gives a shape's messages without their language tags, in no fixed order: take the English one from the shapes.
   function englishMessages(graph) {
     const raw = graph.queryRaw(`SELECT ?shape ?m WHERE { ?shape <${SH}message> ?m FILTER(langMatches(lang(?m), "en")) }`);
     return new Map(raw.rows.map((r) => [parseTerm(r.shape).value, parseTerm(r.m).value]));
   }
-  // Point at the shapes a report names: highlight each definition in the file; with `move`, put the cursor on the first.
+  // Point at the shapes a report names: highlight each definition in the shapes window; with `move`, put the cursor on the first.
   function showShapes(iris, move = true) {
-    const text = $("f").value, lines = text.split("\n"), px = filePrefixes(text), ranges = [];
+    const text = $("s").value, lines = text.split("\n"), px = filePrefixes(text), ranges = [];
     for (const iri of new Set(iris)) {
       const name = shorten(iri, px), at = lines.findIndex((l) => l.startsWith(`${name} `) || l.startsWith(`<${iri}> `));
       if (at < 0) continue; // an anonymous shape, or one written another way
@@ -652,15 +737,15 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
       while (stop < lines.length - 1 && !/\.\s*(#.*)?$/.test(lines[stop])) stop++; // a definition runs to the line that closes it
       ranges.push([at + 1, stop + 1]);
     }
-    marks.f = ranges.sort((a, b) => a[0] - b[0]);
-    paint("f");
+    marks.s = ranges.sort((a, b) => a[0] - b[0]);
+    paint("s");
     if (!ranges.length || !move) return;
-    const ta = $("f"), first = ranges[0][0], pos = lines.slice(0, first - 1).reduce((n, l) => n + l.length + 1, 0);
+    const ta = $("s"), first = ranges[0][0], pos = lines.slice(0, first - 1).reduce((n, l) => n + l.length + 1, 0);
     ta.focus();
     ta.setSelectionRange(pos, pos);
     ta.scrollTop = Math.max(0, (first - 4) * parseFloat(getComputedStyle(ta).lineHeight));
     ta.scrollLeft = 0;
-    follow("f");
+    follow("s");
   }
   function reportText() {
     const r = state.report;
@@ -669,12 +754,12 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
     return r.rows.map((row) => [row.severity && !/Violation$/.test(row.severity.value) ? row.severity.value.split("#")[1] : "", plain(row.focus, r.px), plain(row.path, r.px), row.message ? row.message.value : "", row.value ? `value ${plain(row.value, r.px)}` : ""].filter(Boolean).join(" · ")).join("\n");
   }
 
-  // ---- hands-on 4: run a query on the file ---------------------------------------------
+  // ---- hands-on 4: run a query on the data ---------------------------------------------
   async function runQuery() {
-    await upToDate();
+    await upToDate("f");
     const q = $("q").value;
-    if (!state.fileOk) { setStatus("q", "err", "✗ your file is not valid", `Fix your file first, in Hands-on 1, 2 or 3: ${state.fileError}`); return; }
-    if (!state.graph) { setStatus("q", "", "no graph", "Your file has no triples yet: press Add the example recipes."); return; }
+    if (!state.fileOk) { setStatus("q", "err", "✗ the data is not valid", "Fix the data in the window above first."); return; }
+    if (!state.graph) { setStatus("q", "", "no data", "The data window has no triples yet: press Add the example recipes."); return; }
     if (!q.trim()) { setStatus("q", "", "empty", "Type a SPARQL query or load one on the left, then press Run."); return; }
     const t0 = performance.now();
     try {
@@ -704,10 +789,10 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
     if (state.tab !== "4") setTab("4"); else { setView(state.views["4"]); paint("q"); }
     syncHash();
   }
-  // A change to the file or the query leaves the last answer on screen, dimmed, until the next run.
+  // A change to the data, the shapes or the query leaves the last answer on screen, dimmed, until the next run.
   function outdated(tab) {
     state.stale[tab] = true;
-    if (tab === "4") setStatus("q", "", "not run", "Press Run (Ctrl+Enter) to run this query on your file.");
+    if (tab === "4") setStatus("q", "", "not run", "Press Run (Ctrl+Enter) to run this query on the data above.");
     if (state.tab === tab) renderResult();
   }
 
@@ -719,7 +804,7 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
     out.classList.toggle("stale", Boolean(r) && ((tab === "3" || tab === "4") ? state.stale[tab] : (tab === "1" || tab === "2") && !state.fileOk));
     resLabel();
     if (!r) {
-      const text = tab === "3" ? "Press Validate (Ctrl+Enter) to check your file against the shapes in it."
+      const text = tab === "3" ? "Press Validate (Ctrl+Enter) to check the data against the shapes."
         : tab === "4" ? "Press Run (Ctrl+Enter) to see the answer."
         : tab === "class" ? (inRoom() ? "No triples to merge yet: the tables' files are empty, or none is ticked." : "Join the class as teacher to see the files of the tables.")
         : "The drawing of your file appears here as you type.";
@@ -727,9 +812,9 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
       return;
     }
     if (r.kind === "msg") { out.replaceChildren(el("div", { class: "empty" }, r.text)); return; }
-    if (r.kind === "report" && r.conforms) { out.replaceChildren(el("div", { class: "verdict" }, el("b", {}, "✓ Conforms"), el("span", {}, "Your file breaks none of the shapes in it."))); return; }
+    if (r.kind === "report" && r.conforms) { out.replaceChildren(el("div", { class: "verdict" }, el("b", {}, "✓ Conforms"), el("span", {}, "The data breaks none of the shapes."))); return; }
     if (r.kind === "ask") { out.replaceChildren(el("div", { class: `bool ${r.boolean ? "t" : "f"}` }, r.boolean ? "true" : "false")); return; }
-    if (!r.rows.length) { out.replaceChildren(el("div", { class: "empty" }, "The query is valid and matches nothing in your file. Does it need the example recipes?")); return; }
+    if (!r.rows.length) { out.replaceChildren(el("div", { class: "empty" }, "The query is valid and matches nothing in the data. Does it need the example recipes?")); return; }
     if (r.kind === "report") { out.replaceChildren(reportView(r)); return; }
     const view = state.views[tab];
     out.replaceChildren(view === "graph" ? graphView(r) : view === "classes" ? classesView(r) : view === "cards" ? cardsView(r) : view === "map" ? mapView(r) : tableView(r));
@@ -739,7 +824,7 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
     let text = "", kind = "";
     if (state.tab === "3" && r && r.kind === "report" && !state.stale["3"]) {
       [text, kind] = r.conforms ? ["✓ conforms", "ok"] : [`✗ ${plural(r.rows.length, "result", "results")} · ${plural(r.nodes, "node breaks", "nodes break")} the shapes`, "err"];
-    } else if (state.tab === "3") text = state.stale["3"] && r ? "your file changed: validate again" : "";
+    } else if (state.tab === "3") text = state.stale["3"] && r ? "the data or the shapes changed: validate again" : "";
     else if (state.tab === "class" && state.merged) text = `${plural(state.merged.tables, "table", "tables")} merged · ${plural(state.merged.count, "triple", "triples")}`;
     l.textContent = text;
     l.className = `label ${kind}`;
@@ -767,7 +852,7 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
       const sev = level(row), jump = row.shape && row.shape.kind === "iri";
       return el("li", {
         class: [sev === "Warning" ? "warn" : sev === "Info" ? "info" : "", jump ? "jump" : ""].join(" ").trim(),
-        ...(jump ? { title: "Show the shape in your file", onclick: (e) => { if (!e.target.closest("a")) showShapes([row.shape.value]); } } : {}),
+        ...(jump ? { title: "Show the shape in the shapes window", onclick: (e) => { if (!e.target.closest("a")) showShapes([row.shape.value]); } } : {}),
       },
         el("div", { class: "where" }, el("span", { class: "sev" }, sev), termNode(row.focus, r.px), row.path ? termNode(row.path, r.px) : null),
         row.message ? el("div", { class: "msg" }, row.message.value) : null,
@@ -946,7 +1031,7 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
     : btn(`Add the ${BLOCKS[k].label}`, () => toggleBlock(k), { "data-block": k });
   const starterBtn = (n) => {
     const there = $("f").value.includes(starterLine(n));
-    return btn(there ? "The starter is in your file" : "Insert the starter", () => appendText(STARTERS[n]), { disabled: there, "data-starter": n });
+    return btn(there ? "The starter is in your file" : "Insert the starter", () => appendText("f", STARTERS[n]), { disabled: there, "data-starter": n });
   };
   const queryBtn = (id) => { const ex = LAB.examples.find((e) => e.id === id); return ex ? btn([el("code", {}, ex.id), ex.title], () => loadQuery(ex), { "data-query": id }) : null; };
   const STEPS = {
@@ -961,8 +1046,8 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
       el("li", {}, b("Then the terms:"), " define every class and property your data uses. ", b("By class"), " lists them as tables.")),
     el("div", { class: "acts" }, starterBtn(2))],
     3: () => [el("h1", {}, "Hands-on 3 · Generate, validate, repair"), el("ol", {},
-      el("li", {}, "Copy the LLM prompt into an LLM chat, with your cuisine: it asks for recipes and the shapes that check them."),
-      el("li", {}, "Add the example recipes. Paste the LLM's recipes and shapes at the end of your file and press ", b("Validate"), "."),
+      el("li", {}, "Copy the LLM prompt into an LLM chat, with your cuisine: it asks for recipes with four mistakes in them, and shapes that catch them."),
+      el("li", {}, "Add the example recipes. Paste the LLM's recipes at the end of ", b("Data"), " and its shapes in ", b("SHACL shapes"), ", and press ", b("Validate"), "."),
       el("li", {}, "Send the report back with the repair prompt, at most three rounds. Was the recipe wrong, or the shape?"),
       el("li", {}, "Add the course shapes and validate again: what did the LLM's shapes miss?")),
     el("div", { class: "acts" },
@@ -973,9 +1058,9 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
     el("p", { class: "sub" }, "No LLM?"),
     el("p", { class: "note" }, "Add the LLM's first attempt and the course shapes, and fix what Validate reports."),
     el("div", { class: "acts" }, blockBtn("attempt")),
-    el("p", { class: "note" }, "A row of the report shows its shape in your file when you click it.")],
+    el("p", { class: "note" }, "Click a row of the report to see its shape.")],
     4: () => [el("h1", {}, "Hands-on 4 · Ask the recipe graph"),
-      hasBlock("recipes") ? null : el("p", { class: "hint" }, "The course queries need the example recipes in your file."),
+      hasBlock("recipes") ? null : el("p", { class: "hint" }, "The course queries need the example recipes in your data."),
       el("ol", {},
         el("li", {}, "Load ", b("q04"), ": recipes under 30 minutes. Predict the answer, then press ", b("Run"), "."),
         el("li", {}, "Load ", b("q09"), ": a vegetarian, gluten-free guest. Predict, then run."),
@@ -1009,14 +1094,14 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
           el("small", { class: st && !st.ok ? "bad" : "" }, `${meta}${here.length ? ` · ${here.map((p) => p.name).join(", ")}` : ""}`)));
     };
     return [el("h1", {}, `Class · ${api.room}`),
-      el("p", { class: "note" }, `${plural(people.length, "person", "people")} online · ${plural(files.length, "table", "tables")}. Tick the tables to merge; click one to read its file.`),
+      el("p", { class: "note" }, `${plural(people.length, "person", "people")} online · ${plural(files.length, "table", "tables")}. Tick the tables to merge; click one to read its data and shapes.`),
       files.length ? el("ul", { class: "files" }, files.map(row)) : el("p", { class: "hint" }, "No table has a file yet."),
       el("label", { class: "chk" }, el("input", { type: "checkbox", id: "class-recipes", checked: room.withRecipes, onchange: (e) => { room.withRecipes = e.target.checked; buildMerged(); } }), "with the example recipes"),
       el("div", { class: "acts" },
         btn("Put the merged graph in my file", mergedToFile, { disabled: !(state.merged && state.merged.graph) }),
         btn("Download the merged graph", () => state.merged && state.merged.graph && save(`${api.room}-merged`, "ttl", toTurtle(state.merged.graph))
           , { disabled: !(state.merged && state.merged.graph) })),
-      el("p", { class: "note" }, "Each table's file is read on its own: a mistake leaves out only that table. The example recipes and course shapes in a file are left out of the merge.")];
+      el("p", { class: "note" }, "Each table's file is read on its own: a mistake leaves out only that table. Shapes are not merged, and the example recipes in a file are left out.")];
   }
   let recipesNq = null;
   const classSoon = throttle(() => buildMerged(), 600);
@@ -1024,7 +1109,7 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
   async function buildMerged() {
     const api = room.api, mine = ++mergeNo;
     if (!api || !room.teacher || !room.ready) return;
-    const files = api.files().map((f) => ({ id: f.key, text: stripBlocks(f.text.toString()) }));
+    const files = api.files().map((f) => ({ id: f.key, text: withoutBlock(f.text.toString(), "recipes") }));
     const { statuses } = await labRoom.unionSections(files, rete, room.cacheAll);
     const picked = files.filter((f) => !room.off.has(f.id));
     let { nq } = await labRoom.unionSections(picked, rete, room.cacheSel);
@@ -1038,20 +1123,25 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
     if (state.tab === "class") { renderSteps(); showClassFile(); renderResult(); }
   }
   function showClassFile() {
-    const f = room.api && room.api.files().find((x) => x.key === room.view), ta = $("v"), top = ta.scrollTop, text = f ? f.text.toString() : "";
-    if (ta.value !== text) { ta.value = text; ta.scrollTop = top; }
+    const f = room.api && room.api.files().find((x) => x.key === room.view);
+    const show = (id, text) => { const ta = $(id), top = ta.scrollTop; if (ta.value !== text) { ta.value = text; ta.scrollTop = top; } };
+    show("v", f ? f.text.toString() : "");
+    show("w", f ? f.shapes.toString() : "");
+    $("w-win").hidden = !$("w").value.trim();
+    paint("w");
     const st = f && room.statuses.get(f.key);
     if (!f) setStatus("v", "", "no table", "Click a table on the left to read its file.");
     else if (st && !st.ok) setStatus("v", "err", "✗ not valid", st.error);
     else setStatus("v", st && st.triples ? "ok" : "", st && st.triples ? "✓ valid Turtle" : "empty", st ? plural(st.triples, "triple", "triples") : "");
-    if (state.tab === "class") edBar();
+    $("v-title").textContent = f ? `${f.name}'s file` : "A table's file";
+    $("v-who").textContent = f ? "read only, live" : "";
   }
   function mergedToFile() {
     const m = state.merged;
     if (!m || !m.graph) return;
-    const where = room.binding ? `${room.table.name}'s file` : "your file";
-    if (!confirm(`Replace the text of ${where} with the merged graph (${plural(m.count, "triple", "triples")})? Then validate it in Hands-on 3 or query it in Hands-on 4.`)) return;
-    editFile(0, $("f").value.length, toTurtle(m.graph));
+    const where = room.bindings ? `${room.table.name}'s data` : "your data";
+    if (!confirm(`Replace ${where} with the merged graph (${plural(m.count, "triple", "triples")})? Then validate it in Hands-on 3 or query it in Hands-on 4.`)) return;
+    editText("f", 0, $("f").value.length, toTurtle(m.graph));
   }
   // Write a graph out as Turtle, subject by subject, declaring only the prefixes it uses.
   function toTurtle(graph) {
@@ -1105,34 +1195,27 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
     $("app").classList.toggle("about-on", about);
     $("about").hidden = !about;
     if (about) { $("about").scrollTop = 0; writeHash(); return; }
-    const ed = tab === "4" ? "q" : tab === "class" ? "v" : "f";
-    for (const id of ["f", "q", "v"]) { $(`${id}-ed`).hidden = id !== ed; $(`${id}-status`).hidden = id !== ed; }
-    $("validate").hidden = tab !== "3";
-    $("run").hidden = $("prefixes").hidden = tab !== "4";
+    for (const id of EDITORS) $(`${id}-win`).hidden = !WINDOWS[tab].includes(id);
     if (tab === "class") showClassFile();
-    renderSteps(); edBar(); setView(state.views[tab]); paint(ed); tellFocus(); writeHash();
+    renderSteps(); edBar(); setView(state.views[tab]); WINDOWS[tab].forEach(paint); tellFocus(); writeHash();
   }
+  // The bars of the data and the shapes: whose they are, and who else types in them.
   function edBar() {
-    const title = $("ed-title"), who = $("file-who"), tab = state.tab, restore = $("restore");
-    who.className = "who";
-    restore.hidden = true;
-    if (tab === "4") {
-      title.textContent = "SPARQL query";
-      who.textContent = !state.fileOk ? "runs on your file, which is not valid now" : state.graph ? `runs on your file · ${plural(state.count, "triple", "triples")}` : "runs on your file, which is empty";
-    } else if (tab === "class") {
-      const f = room.api && room.api.files().find((x) => x.key === room.view);
-      title.textContent = f ? `${f.name}'s file` : "A table's file";
-      who.textContent = f ? "read only, live" : "";
-    } else if (room.binding) {
-      restore.hidden = Boolean($("f").value.trim()) || !(stored(tableCopyKey()) || "").trim();
-      const others = room.api.people().filter((p) => !p.me && p.focus && p.focus.section === room.table.key).map((p) => p.name);
-      title.textContent = `${room.table.name}'s file`;
-      who.textContent = room.api.status.state !== "online" ? `· ${room.api.status.state}` : others.length ? `· shared live with ${others.join(", ")}` : "· shared live with your table";
-      who.classList.toggle("shared", room.api.status.state === "online");
-    } else {
-      title.textContent = "Your file";
-      who.textContent = inRoom() && room.table && !room.ready ? "· connecting to your table…" : "· only in this browser";
+    for (const [id, { restore }] of Object.entries(TEXTS)) {
+      $(restore).hidden = !room.bindings || Boolean($(id).value.trim()) || !(stored(tableCopyKey(id)) || "").trim();
     }
+    const online = Boolean(room.bindings) && room.api.status.state === "online";
+    let name = "Your file", who = inRoom() && room.table && !room.ready ? "connecting to your table…" : "only in this browser";
+    if (room.bindings) {
+      const others = room.api.people().filter((p) => !p.me && p.focus && p.focus.section === room.table.key).map((p) => p.name);
+      name = `${room.table.name}'s file`;
+      who = !online ? room.api.status.state : others.length ? `shared live with ${others.join(", ")}` : "shared live with your table";
+    }
+    const two = WINDOWS[state.tab]?.length > 1; // next to the shapes or the query, the file is called by what it holds
+    $("ed-title").textContent = two ? "Data" : name;
+    $("file-who").textContent = `${two ? `${name} ` : ""}· ${who}`;
+    $("shapes-who").textContent = `· ${who}`;
+    for (const id of ["file-who", "shapes-who"]) $(id).classList.toggle("shared", online);
   }
   function link() {
     const p = new URLSearchParams();
@@ -1150,27 +1233,33 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
   const storedPassword = () => { try { return sessionStorage.getItem(PASSWORD_KEY) || ""; } catch { return ""; } };
   const storePassword = (key) => { try { if (key) sessionStorage.setItem(PASSWORD_KEY, key); else sessionStorage.removeItem(PASSWORD_KEY); } catch { /* asked again after a reload */ } };
   function tellFocus() { if (inRoom()) room.api.setFocus({ mode: state.tab, section: room.table ? room.table.key : null }); }
-  // Show the table's file in the editor; the person's own file is kept aside until they leave.
+  // Show the table's data and shapes in the editors; the person's own are kept aside until they leave.
   function bindTable() {
-    if (!inRoom() || !room.ready || !room.table || room.binding) return;
-    room.priv = $("f").value;
-    room.binding = labRoom.bindTextarea($("f"), room.api.file(room.table.key, room.table.name), { onRemote: () => { paintSoon("f"); buildSoon(); } });
-    $("f").scrollTop = 0;
-    paint("f"); buildFile(); tellFocus();
+    if (!inRoom() || !room.ready || !room.table || room.bindings) return;
+    const { key, name } = room.table;
+    const bind = (id, text) => {
+      const buildSoon = throttle(() => upToDate(id), 400);
+      return labRoom.bindTextarea($(id), text, { onRemote: () => { paintSoon(id); buildSoon(); } });
+    };
+    room.priv = { f: $("f").value, s: $("s").value };
+    room.bindings = [bind("f", room.api.file(key, name)), bind("s", room.api.shapes(key))];
+    showTexts(); tellFocus();
   }
   function unbindTable() {
-    if (!room.binding) return;
-    room.binding.destroy();
-    room.binding = null;
-    $("f").value = room.priv;
-    room.priv = "";
-    $("f").scrollTop = 0;
-    paint("f"); buildFile();
+    if (!room.bindings) return;
+    for (const binding of room.bindings) binding.destroy();
+    room.bindings = null;
+    for (const id of Object.keys(TEXTS)) $(id).value = room.priv[id];
+    room.priv = null;
+    showTexts();
+  }
+  function showTexts() {
+    for (const id of Object.keys(TEXTS)) { $(id).scrollTop = 0; paint(id); keepText(id); upToDate(id); }
   }
   function renderRoom() {
     const b = $("room-btn"), api = room.api;
     $("tab-class").hidden = !(api && room.teacher);
-    if (!api) { b.replaceChildren("Join your table"); b.title = "Work in one file with your table; your teacher sees it"; return; }
+    if (!api) { b.replaceChildren("Join your table"); b.title = "Work on the same data and shapes with your table; your teacher sees them"; return; }
     const who = room.table ? room.table.name : "Teacher";
     b.replaceChildren(el("i", { class: `dot ${api.status.state}` }), `${who} · ${api.room}`);
     b.title = `Room ${api.room}: ${api.status.state}${api.status.state === "closed" ? ` (${api.status.detail})` : ""}, ${plural(api.people().length, "person", "people")} online. Press to change table or leave.`;
@@ -1231,7 +1320,9 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
     renderRoom(); edBar(); syncHash();
   }
   $("room-btn").onclick = () => openRoomDialog();
-  $("restore").onclick = () => { const copy = stored(tableCopyKey()); if (room.binding && copy && !$("f").value.trim()) editFile(0, 0, copy); };
+  for (const [id, { restore }] of Object.entries(TEXTS)) {
+    $(restore).onclick = () => { const copy = room.bindings && stored(tableCopyKey(id)); if (copy && !$(id).value.trim()) editText(id, 0, 0, copy); };
+  }
   $("room-make").onclick = (e) => { e.preventDefault(); $("room-name").value = labRoom.newRoomName(); };
   $("room-join").onclick = () => {
     const short = $("room-dlg").classList.contains("invite");
@@ -1279,18 +1370,26 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
   // ---- wiring ------------------------------------------------------------------------------
   for (const t of document.querySelectorAll("[data-tab]")) t.onclick = () => setTab(t.dataset.tab);
   $("views").onclick = (e) => { if (e.target.dataset.view) { setView(e.target.dataset.view); syncHash(); } };
-  $("f").addEventListener("input", () => { paint("f"); keepFile($("f").value); });
-  $("f").addEventListener("input", debounce(buildFile, 300));
+  for (const id of Object.keys(TEXTS)) {
+    $(id).addEventListener("input", () => { paint(id); keepText(id); });
+    $(id).addEventListener("input", debounce(() => upToDate(id), 300));
+  }
   $("q").addEventListener("input", () => { paint("q"); store(QUERY_LS, $("q").value); outdated("4"); syncHash(); });
-  for (const id of ["f", "q", "v"]) $(id).addEventListener("scroll", () => follow(id));
-  for (const id of ["f", "q"]) $(id).addEventListener("keydown", (e) => {
+  for (const id of EDITORS) $(id).addEventListener("scroll", () => follow(id));
+  for (const id of ["f", "s", "q"]) $(id).addEventListener("keydown", (e) => {
     const ta = e.target;
     if (e.key === "Tab" && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); ta.setRangeText("  ", ta.selectionStart, ta.selectionEnd, "end"); ta.dispatchEvent(new Event("input")); }
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (state.tab === "3") $("validate").click(); if (state.tab === "4") runQuery(); }
   });
   $("validate").onclick = validate;
   $("run").onclick = async () => { await runQuery(); syncHash(); };
-  $("prefixes").onclick = () => { const ta = $("q"); ta.setRangeText(`${prefixBlock}\n\n`, 0, 0, "preserve"); ta.dispatchEvent(new Event("input")); };
+  $("prefixes").onclick = () => editText("q", 0, 0, `${prefixBlock}\n\n`);
+  // the shapes need the prefixes of the data they check, also those of a person's own model
+  $("prefixes-s").onclick = () => {
+    const have = filePrefixes($("s").value), want = { sh: SH, xsd: XSD, ...filePrefixes($("f").value) };
+    const lines = Object.entries(want).filter(([p]) => !(p in have)).map(([p, ns]) => `@prefix ${p}: <${ns}> .`);
+    if (lines.length) editText("s", 0, 0, `${lines.join("\n")}\n\n`);
+  };
   $("copy-report").onclick = (e) => copyText(reportText(), e.currentTarget);
   for (const [id, text] of [["p-own", LAB.promptOwnModel], ["p-fix", LAB.promptFix], ["p-generate", LAB.promptGenerate]]) $(id).textContent = text;
   for (const c of document.querySelectorAll("[data-copy]")) c.onclick = () => copyText($(c.dataset.copy).textContent, c);
@@ -1310,7 +1409,14 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
 
   (async () => {
     // the file of an earlier visit (also of the lab before it had one file); on a first visit, the hands-on 1 starter
-    $("f").value = stored(FILE_LS) ?? stored("rete-lab-data") ?? LAB.handsOn1;
+    $("f").value = stored(TEXTS.f.own) ?? stored("rete-lab-data") ?? LAB.handsOn1;
+    $("s").value = stored(TEXTS.s.own) ?? "";
+    // a file from before the shapes had their own window may hold the course shapes: move them there
+    const old = blockRange($("f").value, "shapes");
+    if (old && !$("s").value.trim()) {
+      $("s").value = $("f").value.slice(...old).trimStart();
+      $("f").value = withoutBlock($("f").value, "shapes");
+    }
     const p = new URLSearchParams(location.hash.slice(1));
     const q04 = LAB.examples.find((e) => e.id === "q04");
     $("q").value = p.get("q") ?? stored(QUERY_LS) ?? (q04 ? q04.query : "");
@@ -1319,7 +1425,7 @@ dialog .btn.primary { background: var(--primary); border-color: var(--primary); 
     const tab = { welcome: "1", create: "2", validate: "3", query: "4", guide: "about" }[p.get("tab")] || p.get("tab");
     setTab(p.has("q") ? "4" : tab || "1");
     renderRoom();
-    await buildFile();
+    await Promise.all([upToDate("f"), upToDate("s")]);
     if (p.get("room")) openRoomDialog(p.get("room"), p.get("server"));
   })();
 })();
