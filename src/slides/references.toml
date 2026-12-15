@@ -496,6 +496,14 @@ url = "https://github.com/oxigraph/oxigraph"
 text = "OpenLink Software. Virtuoso Open-Source Edition, GNU GPL version 2."
 url = "https://github.com/openlink/virtuoso-opensource/blob/HEAD/LICENSE"
 
+["Stardog inference"]
+text = "Stardog. Inference Engine: reasoning at query time. Stardog documentation, read December 2026."
+url = "https://docs.stardog.com/inference-engine/"
+
+["Virtuoso inference"]
+text = "OpenLink Software. Enabling Inferencing: rule sets named in a SPARQL query. Virtuoso documentation, read December 2026."
+url = "https://docs.openlinksw.com/virtuoso/rdfsparqlruleenableinfr"
+
 ["Neo4j licence"]
 text = "Neo4j. Community edition licence, GNU GPL version 3."
 url = "https://github.com/neo4j/neo4j/blob/HEAD/LICENSE.txt"

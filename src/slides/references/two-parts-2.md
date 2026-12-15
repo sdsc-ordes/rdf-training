@@ -74,16 +74,16 @@ class: references
 <ul class="refs">
   <li><b>schema.org Recipe</b> · schema.org. Recipe type. <a href="https://schema.org/Recipe">schema.org/Recipe</a></li>
   <li><b>SIB RDF Group 2024</b> · SIB Swiss Institute of Bioinformatics RDF Group Members. The SIB Swiss Institute of Bioinformatics Semantic Web of data. Nucleic Acids Research 52(D1), D44-D51, 2024. <a href="https://doi.org/10.1093/nar/gkad902">doi.org/10.1093/nar/gkad902</a></li>
+  <li><b>Stardog inference</b> · Stardog. Inference Engine: reasoning at query time. Stardog documentation, read December 2026. <a href="https://docs.stardog.com/inference-engine/">docs.stardog.com/inference-engine/</a></li>
   <li><b>Sullivan 2020</b> · D. Sullivan. A reintroduction to our Knowledge Graph and knowledge panels. Google blog, 20 May 2020. <a href="https://blog.google/products/search/about-knowledge-graph-and-knowledge-panels/">blog.google/products/search/about-knowledge-graph-and-knowledge-panels/</a></li>
   <li><b>Tentris</b> · Tentris: a disk-based RDF graph database with SPARQL. Documentation, 2026. <a href="https://docs.tentris.io/">docs.tentris.io/</a></li>
   <li><b>Touré et al. 2023</b> · V. Touré et al. FAIRification of health-related data using semantic web technologies in the Swiss Personalized Health Network. Scientific Data 10, 2023. <a href="https://doi.org/10.1038/s41597-023-02028-y">doi.org/10.1038/s41597-023-02028-y</a></li>
   <li><b>UniProt SPARQL 2026</b> · UniProt Consortium. UniProt SPARQL endpoint, release 2026_04. <a href="https://sparql.uniprot.org/">sparql.uniprot.org/</a></li>
+  <li><b>Virtuoso inference</b> · OpenLink Software. Enabling Inferencing: rule sets named in a SPARQL query. Virtuoso documentation, read December 2026. <a href="https://docs.openlinksw.com/virtuoso/rdfsparqlruleenableinfr">docs.openlinksw.com/virtuoso/rdfsparqlruleenableinfr</a></li>
   <li><b>Vrandečić &amp; Krötzsch 2014</b> · D. Vrandečić, M. Krötzsch. Wikidata: a free collaborative knowledgebase. Communications of the ACM 57(10), 2014. <a href="https://doi.org/10.1145/2629489">doi.org/10.1145/2629489</a></li>
   <li><b>W3C JSON-LD 1.1</b> · JSON-LD 1.1, and JSON-LD 1.1 Processing Algorithms and API. W3C Recommendations, 2020. <a href="https://www.w3.org/TR/json-ld11/">www.w3.org/TR/json-ld11/</a></li>
   <li><b>W3C KGC RML</b> · RML-Core: the RDF Mapping Language. W3C Knowledge Graph Construction Community Group report. <a href="https://w3id.org/rml/core/spec">w3id.org/rml/core/spec</a></li>
   <li><b>W3C SPARQL 1.1</b> · SPARQL 1.1 Query Language, Federated Query and Protocol. W3C Recommendations, 2013. <a href="https://www.w3.org/TR/sparql11-overview/">www.w3.org/TR/sparql11-overview/</a></li>
-  <li><b>W3C SPARQL 1.2</b> · SPARQL 1.2 Query Language. W3C Working Draft, 1 November 2026. <a href="https://www.w3.org/TR/sparql12-query/">www.w3.org/TR/sparql12-query/</a></li>
-  <li><b>Wikidata Statistics 2026</b> · Wikidata. Statistics, read 13 December 2026. <a href="https://www.wikidata.org/wiki/Wikidata:Statistics">www.wikidata.org/wiki/Wikidata:Statistics</a></li>
 </ul>
 
 ---
@@ -93,6 +93,8 @@ class: references
 # References (5/5)
 
 <ul class="refs">
+  <li><b>W3C SPARQL 1.2</b> · SPARQL 1.2 Query Language. W3C Working Draft, 1 November 2026. <a href="https://www.w3.org/TR/sparql12-query/">www.w3.org/TR/sparql12-query/</a></li>
+  <li><b>Wikidata Statistics 2026</b> · Wikidata. Statistics, read 13 December 2026. <a href="https://www.wikidata.org/wiki/Wikidata:Statistics">www.wikidata.org/wiki/Wikidata:Statistics</a></li>
   <li><b>Wikidata WDQS 2026</b> · Wikidata. WDQS backend update: replacing Blazegraph with QLever. 2026. <a href="https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Backend_Replacement">www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Backend_Replacement</a></li>
   <li><b>Wikidata WDQS graph split</b> · Wikidata. WDQS graph split. 2025. <a href="https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split">www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split</a></li>
   <li><b>Zheng et al. 2023</b> · L. Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. NeurIPS 2023. <a href="https://arxiv.org/abs/2306.05685">arxiv.org/abs/2306.05685</a></li>

@@ -96,8 +96,6 @@ html.dark { --rule-ok: #A9D77F; --rule-no: #E57373; --rule-warn: #EDB459; }
 /* The path query popup: a long SPARQL listing, so the popup starts under the title. */
 .path-popup { top: 4.8rem; bottom: auto; --slidev-code-font-size: 0.5rem; --slidev-code-line-height: 12px; }
 .popup-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.3rem; }
-/* A discussion question at the foot of a code popup. */
-.code-popup .sdsc-takeaway { margin: 0.6rem 0 0; }
 .slidev-layout .code-popup p.lbl { margin-top: 0.2rem; font-size: 0.7rem; color: var(--sdsc-text-grey); }
 .slidev-layout .code-popup :is(pre, code) { white-space: pre-wrap; overflow-wrap: anywhere; }
 .slidev-layout .code-popup .line { display: inline-block; vertical-align: top; padding-left: 2em; text-indent: -2em; }
@@ -566,10 +564,9 @@ html.dark .big-kgs { --bar-base: #5E5E5E; }
 .pg-svg text.lb { font-family: var(--sdsc-font-heading); font-size: 19px; font-weight: 600; fill: var(--sdsc-primary); }
 .pg-svg text.pr { font-family: var(--sdsc-font-mono); font-size: 15px; }
 /* JSON-LD next to Turtle: the JSON gets the wider column, since Slidev fixes the code font size. */
-.jsonld-grid { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 1.2rem; margin-top: 0.8rem; }
-.jsonld-grid > div { min-width: 0; }
-.jsonld-grid > div { --slidev-code-font-size: 11px; }
-.jsonld-grid > div + div { --slidev-code-font-size: 10px; }
+/* 10 px code has 6 px wide letters; at 11 px (6.6 px) a browser that rounds letter widths up makes the Turtle too wide. */
+.jsonld-grid { display: grid; grid-template-columns: 0.84fr 1.16fr; gap: 1.2rem; margin-top: 0.8rem; }
+.jsonld-grid > div { min-width: 0; --slidev-code-font-size: 10px; }
 .slidev-layout .jsonld-grid p.lbl { margin: 0 0 0.3rem; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sdsc-text-grey); }
 /* What a knowledge graph contains: each part in plain words, tagged like its box. */
 .kg-says { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 0.4rem; }
@@ -613,3 +610,19 @@ html.dark .big-kgs { --bar-base: #5E5E5E; }
 .lab-ok { margin-right: 0.6rem; font-weight: 700; color: var(--rule-ok); }
 .lab-res { grid-column: 3; grid-row: 2 / 4; background: var(--sdsc-light-blue-bg); }
 .lab-res .spo { font-size: 0.62rem; }
+
+/* Predict the rows: the data as a picture (recipe, food, food inside the food), next to the query. */
+.food-demo { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; align-items: start; margin-top: 0.8rem; --slidev-code-font-size: 0.68rem; }
+.food-demo > div { min-width: 0; }
+.slidev-layout .food-demo table.tight :is(th, td) { padding-top: 0.12rem; padding-bottom: 0.12rem; }
+.slidev-layout .food-demo :is(.swap p, .sdsc-takeaway) { margin-top: 0.8rem; font-size: 0.85rem; line-height: 1.45; }
+.food-map { display: grid; gap: 1.2rem; }
+.food-row { display: grid; grid-template-columns: 5.8rem 5.1rem 5.7rem 6.4rem 5.7rem; align-items: center; }
+.food-box { position: relative; padding: 0.5rem 0.3rem; border: 1px solid var(--sdsc-primary); border-radius: 0.35rem; background: var(--sdsc-light-blue-bg); color: var(--sdsc-content-heading); font-size: 0.82rem; line-height: 1.25; text-align: center; }
+.food-box small { display: block; font-size: 0.7rem; color: var(--sdsc-text); }
+.food-recipe { border-color: var(--sdsc-secondary); background: var(--sdsc-secondary); color: var(--sdsc-text-on-dark); font-weight: 600; }
+.food-recipe i { position: absolute; top: -0.5rem; left: -0.45rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--sdsc-accent-green); color: #000; font-size: 0.75rem; font-style: normal; line-height: 1.15rem; }
+.food-link { position: relative; margin: 0 0.35rem 0.9rem 0.2rem; border-bottom: 2px solid var(--sdsc-primary); color: var(--sdsc-text); font-size: 0.68rem; line-height: 1.5; text-align: center; }
+.food-link::after { content: ""; position: absolute; right: -3px; bottom: -6px; border-left: 8px solid var(--sdsc-primary); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.food-classes { margin-top: 0.5rem; padding-top: 1rem; border-top: 1px dashed var(--sdsc-border); }
+.food-classes .food-box { border-style: dashed; background: var(--sdsc-background); font-size: 0.76rem; }

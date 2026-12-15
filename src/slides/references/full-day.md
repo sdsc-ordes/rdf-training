@@ -164,10 +164,10 @@ class: references
   <li><b>SHACL Play!</b> · Sparna. SHACL Play!: free, open-source SHACL tools (Excel to SHACL, shapes from data, documentation, UML diagrams). <a href="https://shacl-play.sparna.fr/play/">shacl-play.sparna.fr/play/</a></li>
   <li><b>shacl-form</b> · ULB Darmstadt. shacl-form: HTML input forms generated from SHACL shapes. <a href="https://github.com/ULB-Darmstadt/shacl-form">github.com/ULB-Darmstadt/shacl-form</a></li>
   <li><b>SIB RDF Group 2024</b> · SIB Swiss Institute of Bioinformatics RDF Group Members. The SIB Swiss Institute of Bioinformatics Semantic Web of data. Nucleic Acids Research 52(D1), D44-D51, 2024. <a href="https://doi.org/10.1093/nar/gkad902">doi.org/10.1093/nar/gkad902</a></li>
+  <li><b>Stardog inference</b> · Stardog. Inference Engine: reasoning at query time. Stardog documentation, read December 2026. <a href="https://docs.stardog.com/inference-engine/">docs.stardog.com/inference-engine/</a></li>
   <li><b>Stellato et al. 2020</b> · A. Stellato et al. VocBench 3: a collaborative Semantic Web editor for ontologies, thesauri and lexicons. Semantic Web 11(5), 2020. <a href="https://doi.org/10.3233/SW-200370">doi.org/10.3233/SW-200370</a></li>
   <li><b>Sullivan 2020</b> · D. Sullivan. A reintroduction to our Knowledge Graph and knowledge panels. Google blog, 20 May 2020. <a href="https://blog.google/products/search/about-knowledge-graph-and-knowledge-panels/">blog.google/products/search/about-knowledge-graph-and-knowledge-panels/</a></li>
   <li><b>Tentris</b> · Tentris: a disk-based RDF graph database with SPARQL. Documentation, 2026. <a href="https://docs.tentris.io/">docs.tentris.io/</a></li>
-  <li><b>TopBraid EDG</b> · TopQuadrant. TQ Data Foundation (formerly TopBraid EDG) 9.2 documentation: ontology how-to guidance. <a href="https://docs.topquadrant.com/9.2/user_guide/guidance_specific_to_asset_collection_type/working_with_ontologies/ontology_how_to_guidance.html">docs.topquadrant.com/9.2/user_guide/guidance_specific_to_asset_collection_type/working_with_ontologies/ontology_how_to_guidance.html</a></li>
 </ul>
 
 ---
@@ -177,9 +177,11 @@ class: references
 # References (9/11)
 
 <ul class="refs">
+  <li><b>TopBraid EDG</b> · TopQuadrant. TQ Data Foundation (formerly TopBraid EDG) 9.2 documentation: ontology how-to guidance. <a href="https://docs.topquadrant.com/9.2/user_guide/guidance_specific_to_asset_collection_type/working_with_ontologies/ontology_how_to_guidance.html">docs.topquadrant.com/9.2/user_guide/guidance_specific_to_asset_collection_type/working_with_ontologies/ontology_how_to_guidance.html</a></li>
   <li><b>Touré et al. 2023</b> · V. Touré et al. FAIRification of health-related data using semantic web technologies in the Swiss Personalized Health Network. Scientific Data 10, 2023. <a href="https://doi.org/10.1038/s41597-023-02028-y">doi.org/10.1038/s41597-023-02028-y</a></li>
   <li><b>Tudorache et al. 2013</b> · T. Tudorache, C. Nyulas, N. F. Noy, M. A. Musen. WebProtégé: a collaborative ontology editor and knowledge acquisition tool for the Web. Semantic Web 4(1), 2013. <a href="https://doi.org/10.3233/SW-2012-0057">doi.org/10.3233/SW-2012-0057</a></li>
   <li><b>UniProt SPARQL 2026</b> · UniProt Consortium. UniProt SPARQL endpoint, release 2026_04. <a href="https://sparql.uniprot.org/">sparql.uniprot.org/</a></li>
+  <li><b>Virtuoso inference</b> · OpenLink Software. Enabling Inferencing: rule sets named in a SPARQL query. Virtuoso documentation, read December 2026. <a href="https://docs.openlinksw.com/virtuoso/rdfsparqlruleenableinfr">docs.openlinksw.com/virtuoso/rdfsparqlruleenableinfr</a></li>
   <li><b>Virtuoso licence</b> · OpenLink Software. Virtuoso Open-Source Edition, GNU GPL version 2. <a href="https://github.com/openlink/virtuoso-opensource/blob/HEAD/LICENSE">github.com/openlink/virtuoso-opensource/blob/HEAD/LICENSE</a></li>
   <li><b>Vrandečić &amp; Krötzsch 2014</b> · D. Vrandečić, M. Krötzsch. Wikidata: a free collaborative knowledgebase. Communications of the ACM 57(10), 2014. <a href="https://doi.org/10.1145/2629489">doi.org/10.1145/2629489</a></li>
   <li><b>W3C Cool URIs 2008</b> · L. Sauermann, R. Cyganiak. Cool URIs for the Semantic Web. W3C Interest Group Note, 2008. <a href="https://www.w3.org/TR/cooluris/">www.w3.org/TR/cooluris/</a></li>
@@ -187,8 +189,6 @@ class: references
   <li><b>W3C JSON-LD 1.1</b> · JSON-LD 1.1, and JSON-LD 1.1 Processing Algorithms and API. W3C Recommendations, 2020. <a href="https://www.w3.org/TR/json-ld11/">www.w3.org/TR/json-ld11/</a></li>
   <li><b>W3C KGC RML</b> · RML-Core: the RDF Mapping Language. W3C Knowledge Graph Construction Community Group report. <a href="https://w3id.org/rml/core/spec">w3id.org/rml/core/spec</a></li>
   <li><b>W3C OWL 2 Conformance</b> · OWL 2 Web Ontology Language conformance (second edition). W3C Recommendation, 2012. Section 2.1.1: syntactic conformance of OWL 2 DL, EL, QL and RL documents. <a href="https://www.w3.org/TR/owl2-conformance/">www.w3.org/TR/owl2-conformance/</a></li>
-  <li><b>W3C OWL 2 Overview</b> · OWL 2 Web Ontology Language document overview (second edition). W3C Recommendation, 2012. <a href="https://www.w3.org/TR/owl2-overview/">www.w3.org/TR/owl2-overview/</a></li>
-  <li><b>W3C OWL 2 Profiles</b> · OWL 2 Web Ontology Language Profiles (second edition). W3C Recommendation, 2012. Section 4.3: reasoning in OWL 2 RL using rules. <a href="https://www.w3.org/TR/owl2-profiles/">www.w3.org/TR/owl2-profiles/</a></li>
 </ul>
 
 ---
@@ -198,6 +198,8 @@ class: references
 # References (10/11)
 
 <ul class="refs">
+  <li><b>W3C OWL 2 Overview</b> · OWL 2 Web Ontology Language document overview (second edition). W3C Recommendation, 2012. <a href="https://www.w3.org/TR/owl2-overview/">www.w3.org/TR/owl2-overview/</a></li>
+  <li><b>W3C OWL 2 Profiles</b> · OWL 2 Web Ontology Language Profiles (second edition). W3C Recommendation, 2012. Section 4.3: reasoning in OWL 2 RL using rules. <a href="https://www.w3.org/TR/owl2-profiles/">www.w3.org/TR/owl2-profiles/</a></li>
   <li><b>W3C PROV-O</b> · PROV-O: the PROV Ontology. W3C Recommendation, 2013. <a href="https://www.w3.org/TR/prov-o/">www.w3.org/TR/prov-o/</a></li>
   <li><b>W3C RDF 1.1 Concepts</b> · RDF 1.1 Concepts and Abstract Syntax. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf11-concepts/">www.w3.org/TR/rdf11-concepts/</a></li>
   <li><b>W3C RDF 1.1 Semantics</b> · RDF 1.1 Semantics. W3C Recommendation, 2014. <a href="https://www.w3.org/TR/rdf11-mt/">www.w3.org/TR/rdf11-mt/</a></li>
@@ -208,8 +210,6 @@ class: references
   <li><b>W3C SHACL 1.2</b> · SHACL 1.2 Core. W3C Working Draft, 2 November 2026. <a href="https://www.w3.org/TR/shacl12-core/">www.w3.org/TR/shacl12-core/</a></li>
   <li><b>W3C SHACL 1.2 Inference Rules</b> · SHACL 1.2 Inference Rules. W3C Working Draft, 28 October 2026. <a href="https://www.w3.org/TR/shacl12-inference-rules/">www.w3.org/TR/shacl12-inference-rules/</a></li>
   <li><b>W3C SHACL-AF</b> · SHACL Advanced Features (rules, node expressions, functions). W3C Working Group Note, 2017. <a href="https://www.w3.org/TR/shacl-af/">www.w3.org/TR/shacl-af/</a></li>
-  <li><b>W3C SKOS</b> · SKOS Simple Knowledge Organization System Reference. W3C Recommendation, 2009. <a href="https://www.w3.org/TR/skos-reference/">www.w3.org/TR/skos-reference/</a></li>
-  <li><b>W3C SPARQL 1.1</b> · SPARQL 1.1 Query Language, Federated Query and Protocol. W3C Recommendations, 2013. <a href="https://www.w3.org/TR/sparql11-overview/">www.w3.org/TR/sparql11-overview/</a></li>
 </ul>
 
 ---
@@ -219,6 +219,8 @@ class: references
 # References (11/11)
 
 <ul class="refs">
+  <li><b>W3C SKOS</b> · SKOS Simple Knowledge Organization System Reference. W3C Recommendation, 2009. <a href="https://www.w3.org/TR/skos-reference/">www.w3.org/TR/skos-reference/</a></li>
+  <li><b>W3C SPARQL 1.1</b> · SPARQL 1.1 Query Language, Federated Query and Protocol. W3C Recommendations, 2013. <a href="https://www.w3.org/TR/sparql11-overview/">www.w3.org/TR/sparql11-overview/</a></li>
   <li><b>W3C SPARQL 1.2</b> · SPARQL 1.2 Query Language. W3C Working Draft, 1 November 2026. <a href="https://www.w3.org/TR/sparql12-query/">www.w3.org/TR/sparql12-query/</a></li>
   <li><b>W3C SPARQL 1.2 RL</b> · SPARQL 1.2 RL: a Datalog-style rules language for RDF. W3C Working Draft, 31 October 2026. <a href="https://www.w3.org/TR/sparql12-rl/">www.w3.org/TR/sparql12-rl/</a></li>
   <li><b>W3C TR</b> · W3C. Standards and drafts: status and history of RDF, RDFS, OWL, SKOS, SPARQL, JSON-LD and SHACL. <a href="https://www.w3.org/TR/">www.w3.org/TR/</a></li>

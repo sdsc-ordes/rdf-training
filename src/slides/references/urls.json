@@ -122,6 +122,8 @@
   "Jena licence": "https://github.com/apache/jena/blob/HEAD/LICENSE",
   "Oxigraph licence": "https://github.com/oxigraph/oxigraph",
   "Virtuoso licence": "https://github.com/openlink/virtuoso-opensource/blob/HEAD/LICENSE",
+  "Stardog inference": "https://docs.stardog.com/inference-engine/",
+  "Virtuoso inference": "https://docs.openlinksw.com/virtuoso/rdfsparqlruleenableinfr",
   "Neo4j licence": "https://github.com/neo4j/neo4j/blob/HEAD/LICENSE.txt",
   "Memgraph licence": "https://github.com/memgraph/memgraph",
   "JanusGraph licence": "https://github.com/JanusGraph/janusgraph/blob/HEAD/LICENSE.txt",
